@@ -61,6 +61,23 @@ select{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:2p
 .st{font-weight:900}.st.b{color:var(--gem)}.st.k{color:var(--ok)}.st.s{color:var(--mute)}
 table.ant td.w{white-space:normal;min-width:240px}
 .chip{border:2px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1;font-size:.85em;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 2px}
+.fr span:last-child{padding:2px 3px 0}
+.lp{max-width:1000px;margin:0 auto;padding:24px max(3vw,16px)}
+.lpu{border:2px solid var(--line);border-radius:18px;margin-bottom:14px;overflow:hidden}
+.lpu>summary{display:flex;gap:14px;align-items:center;padding:14px 18px;cursor:pointer;list-style:none}
+.lpu>summary::-webkit-details-marker{display:none}
+.lpu>summary .nr{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900}
+.lpu>summary .pijl{margin-left:auto;color:var(--mute);transition:transform .2s}
+.lpu[open]>summary .pijl{transform:rotate(90deg)}
+.lpb{padding:4px 18px 18px;border-top:2px solid var(--line)}
+.lpb h3{font-size:17px;margin:16px 0 8px}
+.lpb ul{margin:0;padding-left:20px}
+.stap{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.stap span{padding:4px 10px;border-radius:999px;background:var(--soft);border:2px solid var(--line);font-size:14px}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--fox);color:#fff;font-size:12px;margin-left:6px;vertical-align:middle}
+table.ant td.ok{color:var(--ok);font-weight:900}
 @media print{header,.wrap>aside,.noprint{display:none!important}.wrap{display:block;padding:0}.box{border:0;padding:0}.card{border:2px dashed #999}}
 </style>
 </head>
@@ -68,6 +85,7 @@ table.ant td.w{white-space:normal;min-width:240px}
 <div id="app"><p style="padding:24px">Laden…</p></div>
 <div id="modal" hidden></div>
 <script src="config.js"></script>
+<script src="lesstof.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -75,7 +93,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CFG=window.SLIMVOS||{};
 const FOX='<svg viewBox="0 0 100 100"><path d="M18 14 46 36 20 56z" fill="#f2731d"/><path d="M82 14 54 36 80 56z" fill="#f2731d"/><ellipse cx="50" cy="60" rx="33" ry="28" fill="#f2731d"/><path d="M17 62Q28 88 50 90 72 88 83 62 66 72 50 67 34 72 17 62z" fill="#fff"/><circle cx="38" cy="56" r="6" fill="#1b1b2f"/><circle cx="62" cy="56" r="6" fill="#1b1b2f"/><ellipse cx="50" cy="70" rx="5.5" ry="4" fill="#1b1b2f"/></svg>';
 const CHN={vos:'Vos',ping:'Pinguïn',panda:'Panda',lama:'Lama',robot:'Robot',octo:'Octopus',haai:'Haai',axo:'Axolotl',een:'Eenhoorn',draak:'Draak',beer:'IJsbeer'};
-let SES=null,KL=[],cur=null,LL=[],newCards=[],view='leerlingen',LV={range:'vandaag',les:[],ant:{},open:new Set(),wie:'',t:null,laatst:null},COL=[];
+let page='klassen',LP={vak:'rek',c:null,seed:{}},SES=null,KL=[],cur=null,LL=[],newCards=[],view='leerlingen',LV={range:'vandaag',les:[],ant:{},open:new Set(),wie:'',t:null,laatst:null},COL=[];
 try{SES=JSON.parse(sessionStorage.getItem('slimvos-leraar')||'null')}catch(e){}
 const keep=()=>{try{sessionStorage.setItem('slimvos-leraar',JSON.stringify(SES))}catch(e){}};
 
@@ -110,10 +128,12 @@ function render(){
   $('#lf').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;$('#er').textContent='';try{await auth({email:$('#em').value,password:$('#pw').value},'password');await loadKl();render()}catch(x){$('#er').textContent='Dat klopt niet: '+x.message;$('#go').disabled=false}};
   return}
  const k=KL.find(x=>x.id===cur);
- $('#app').innerHTML=`<header><div class="logo">${FOX}<span>slimvos</span></div><b>Leraarscherm</b><span class="sp"></span><span class="small">${esc(SES.email||'')}</span><button class="btn ghost sm" id="out">Uitloggen</button></header>
- <div class="wrap"><aside><h2 style="font-size:20px;margin-bottom:10px">Klassen</h2><div class="klassen">${KL.map(x=>`<button class="kl ${x.id===cur?'on':''}" data-k="${x.id}">${esc(x.naam)}<small>${esc(x.code)}</small></button>`).join('')||'<p class="small">Nog geen klassen.</p>'}</div>
+ $('#app').innerHTML=`<header><div class="logo">${FOX}<span>slimvos</span></div><b>Leraarscherm</b><span class="sp"></span><button class="btn ${page==='leerpad'?'':'ghost'} sm" id="lpad">${page==='leerpad'?'Terug naar klassen':'Leerpad bekijken'}</button><span class="small">${esc(SES.email||'')}</span><button class="btn ghost sm" id="out">Uitloggen</button></header>
+ ${page==='leerpad'?leerpadHTML():`<div class="wrap"><aside><h2 style="font-size:20px;margin-bottom:10px">Klassen</h2><div class="klassen">${KL.map(x=>`<button class="kl ${x.id===cur?'on':''}" data-k="${x.id}">${esc(x.naam)}<small>${esc(x.code)}</small></button>`).join('')||'<p class="small">Nog geen klassen.</p>'}</div>
  <form id="nk" style="margin-top:16px"><label for="kn">Nieuwe klas</label><div class="row"><input id="kn" maxlength="40" placeholder="bijv. Groep 8b" required style="flex:1"><button class="btn sm">Maak</button></div></form></aside>
- <main>${k?klasHTML(k):'<div class="box"><h2>Welkom!</h2><p>Maak links een klas aan. Je krijgt dan een klascode. Daarna voeg je de leerlingen toe met een bijnaam, en Slimvos maakt voor iedereen een pincode.</p></div>'}</main></div>`;
+ <main>${k?klasHTML(k):'<div class="box"><h2>Welkom!</h2><p>Maak links een klas aan. Je krijgt dan een klascode. Daarna voeg je de leerlingen toe met een bijnaam, en Slimvos maakt voor iedereen een pincode.</p></div>'}</main></div>`}`;
+ $('#lpad').onclick=async()=>{stopLive();if(page==='leerpad'){page='klassen';render();return}page='leerpad';if(!LP.c){try{LP.c=await fetch('content.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){alertBox('De lesstof kon niet geladen worden.');page='klassen';return}}render();scrollTo(0,0)};
+ if(page==='leerpad'){bindLeerpad();$('#out').onclick=()=>{SES=null;keep();page='klassen';render()};return}
  $('#out').onclick=()=>{stopLive();SES=null;keep();render()};
  document.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{cur=b.dataset.k;newCards=[];stopLive();view='leerlingen';await loadLL();render()});
  $('#nk').onsubmit=async e=>{e.preventDefault();try{const r=await rpc('leraar_klas_maken',{p_naam:$('#kn').value});await loadKl();cur=r.id;LL=[];newCards=[];render()}catch(x){alertBox(x.message)}};
@@ -180,6 +200,42 @@ function colHTML(k){
 function bindCol(k){
  const f=$('#cf');if(f)f.onsubmit=async e=>{e.preventDefault();try{await rpc('leraar_collega_toevoegen',{p_klas:k.id,p_email:$('#ce').value});await loadCol();render()}catch(x){alertBox(x.message)}};
  document.querySelectorAll('[data-weg]').forEach(b=>b.onclick=async()=>{try{await rpc('leraar_collega_weg',{p_klas:k.id,p_leraar:b.dataset.weg});await loadKl();if(!KL.find(x=>x.id===cur)){cur=KL[0]?.id||null;view='leerlingen'}else await loadCol();render()}catch(x){alertBox(x.message)}});
+}
+
+/* ---------- Leerpad: het hele pad met alle opdrachten ---------- */
+const VAKN={rek:'Rekenen',spe:'Spelling'};
+function lpItem(it,cats){
+ const f=(it.fout||[]).filter(Boolean).map(esc).join(', ')||'–';
+ if(it.type==='werkwoord')return[`${esc(it.zin).replace('_','<b>___</b>')} <span class="small">(${esc(it.ww)})</span>`,esc(it.antwoord),f,'Werkwoord'];
+ if(it.type==='woord'){const c=cats[it.cat];return[`<b>${esc(it.woord)}</b><br><span class="small">${esc(it.zin)}</span>`,esc(it.woord),f,c?'Categorie: '+esc(c.naam):'Woord']}
+ if(it.type==='kies')return[esc(it.vraag),esc(it.antwoord),f,'Meerkeuze'];
+ if(it.type==='som')return[esc(it.vraag),esc(it.antwoord),'–','Rekensom'];
+ return[esc(it.vraag||''),esc(it.antwoord),'–','Open vraag'];
+}
+function lpGen(g){
+ const gens=(window.SV&&SV.G[g])||[];
+ return gens.map(fn=>{const q=fn();const opts=q.k==='choice'?(q.o||[]).map(o=>String(o)===String(q.a)?`<b style="color:var(--ok)">${o}</b>`:o).join(' · '):'';
+  return`<tr><td class="w"><span class="small">${q.s}</span><br>${q.p||''}${opts?`<br><span class="small">Kies uit: ${opts}</span>`:''}</td><td class="ok">${esc(q.show??q.a)}</td><td class="w small">${q.t||''}</td></tr>`}).join('');
+}
+function leerpadHTML(){
+ const c=LP.c;if(!c)return'<p class="lp">Laden…</p>';
+ const v=c.vakken[LP.vak];const cats=c.categorieen||{};
+ return`<div class="lp"><h1 style="font-size:30px">Leerpad</h1>
+ <p>Dit is het hele pad zoals de leerlingen het zien, met alle uitleg en opdrachten. Elke unit heeft vier stappen:</p>
+ <div class="stap"><span>Les 1 · 8 vragen</span><span>Les 2 · 8 vragen</span><span>Schatkist · +10 diamanten</span><span>Unittoets · 10 vragen</span></div>
+ <p class="small">De vragen in een les worden steeds willekeurig gekozen. Spellingwoorden en werkwoorden komen in wisselende vormen terug (typen, kiezen, dictee of categorie). Bij rekenunits met “nieuwe getallen” maakt Slimvos elke keer verse sommen; hieronder zie je van elke soort een voorbeeld.</p>
+ <div class="tabs" role="tablist" style="margin-top:16px">${Object.keys(c.vakken).map(k=>`<button role="tab" aria-selected="${LP.vak===k}" class="tab ${LP.vak===k?'on':''}" data-vak="${k}">${esc(c.vakken[k].naam||VAKN[k]||k)} (${c.vakken[k].units.length} units)</button>`).join('')}</div>
+ ${v.units.map((u,i)=>{const its=u.oefeningen||[];const ng=(window.SV&&SV.G[u.generator]||[]).length;
+  return`<details class="lpu" data-u="${esc(u.id)}" ${LP.open===u.id?'open':''}><summary><span class="nr" style="background:${esc(u.kleur||'#ff6a1f')}">${i+1}</span><div><b style="font-size:18px">${esc(u.titel)}</b>${u.nieuw?'<span class="tag">nieuw</span>':''}<br><span class="small">${esc(u.omschrijving||'')}</span></div><span class="pijl" aria-hidden="true">▶</span></summary>
+  <div class="lpb"><h3>Uitleg (lampje in de app)</h3><ul>${(u.uitleg||[]).map(x=>`<li>${esc(x)}</li>`).join('')||'<li class="small">Geen uitleg.</li>'}</ul>
+  ${ng?`<div class="row" style="justify-content:space-between;align-items:end"><h3>Voorbeelden van de ${ng} soorten sommen (elke keer nieuwe getallen)</h3><button class="btn ghost sm" data-nieuw="${esc(u.id)}">Andere voorbeelden</button></div><div class="scroll"><table class="ant"><thead><tr><th>Vraag</th><th>Antwoord</th><th>Uitleg bij fout</th></tr></thead><tbody>${lpGen(u.generator)}</tbody></table></div>`:''}
+  ${its.length?`<h3>${ng?'Vaste opdrachten':'Alle opdrachten'} (${its.length})</h3><div class="scroll"><table class="ant"><thead><tr><th>#</th><th>Opdracht</th><th>Goed antwoord</th><th>Foute opties</th><th>Vorm</th></tr></thead><tbody>${its.map((it,j)=>{const r=lpItem(it,cats);return`<tr><td>${j+1}</td><td class="w">${r[0]}</td><td class="ok">${r[1]}</td><td>${r[2]}</td><td class="small">${r[3]}</td></tr>`}).join('')}</tbody></table></div>`:''}
+  </div></details>`}).join('')}</div>`;
+}
+function bindLeerpad(){
+ document.querySelectorAll('[data-vak]').forEach(b=>b.onclick=()=>{LP.vak=b.dataset.vak;LP.open=null;render()});
+ document.querySelectorAll('.lpu').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){LP.open=d.dataset.u;document.querySelectorAll('.lpu').forEach(o=>{if(o!==d)o.open=false})}}));
+ document.querySelectorAll('[data-nieuw]').forEach(b=>b.onclick=()=>{const tb=b.closest('.lpb').querySelector('tbody');const u=LP.c.vakken[LP.vak].units.find(x=>x.id===b.dataset.nieuw);tb.innerHTML=lpGen(u.generator)});
 }
 function monday(){const d=new Date();const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function alertBox(msg){modal(`<h2>Dat lukte niet</h2><p>${esc(msg)}</p><button class="btn" id="mc">Oké</button>`);$('#mc').onclick=close}

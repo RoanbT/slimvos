@@ -1,310 +1,2693 @@
 {
-"versie": 2,
-"_uitleg": "Leerstof van Slimvos. Nieuwe oefeningen: voeg een regel toe aan 'oefeningen' van een unit. Nieuwe unit: kopieer een unit-blok en geef het een nieuw, uniek id. Soorten oefeningen staan onderaan in '_soorten'.",
-"_soorten": {
- "werkwoord": "zin met _ op de plek van het werkwoord, ww = hele werkwoord, antwoord, fout = foute opties, uitleg. Wordt automatisch: kiezen, typen of dictee (zin wordt voorgelezen).",
- "woord": "spellingwoord met zin, cat = categorie, fout = foute schrijfwijzen (mag leeg). Wordt automatisch: dictee, goed geschreven kiezen of categorie herkennen.",
- "kies": "meerkeuzevraag: vraag, antwoord, fout, uitleg.",
- "typ": "open vraag: vraag, antwoord, uitleg.",
- "som": "rekenvraag met getal als antwoord: vraag, antwoord (getal), uitleg."
-},
-"categorieen": {
- "1": {"naam": "Hakwoord", "regel": "Schrijf het woord zoals je het hoort. Bij een speciaal hakwoord hoor je soms een u-klank tussen twee medeklinkers, maar die schrijf je niet (film, melk)."},
- "2": {"naam": "Zingwoord", "regel": "Je hoort de klank van zingen: schrijf ng."},
- "3": {"naam": "Luchtwoord", "regel": "Korte klank + cht: schrijf ch, zoals in lucht. Let op: hij ligt, hij legt, hij zegt."},
- "4": {"naam": "Plankwoord", "regel": "Je hoort nk: daar komt niets tussen, geen g."},
- "5": {"naam": "Eer-oor-eur-eel-woord", "regel": "Voor een r of l klinkt de klank anders, maar je schrijft gewoon ee, oo of eu."},
- "6": {"naam": "Aai-ooi-oei-woord", "regel": "Na aa, oo of oe hoor je een j-klank, maar je schrijft i."},
- "7": {"naam": "Eeuw-ieuw-woord", "regel": "Je hoort het niet goed, maar er komt een u in: eeuw, ieuw."},
- "8": {"naam": "Langermaakwoord", "regel": "Hoor je een /t/ aan het eind? Maak het woord langer, dan hoor je of het een d of t is (hond → honden). Ook voor b: web → webben."},
- "9": {"naam": "Voorvoegsel", "regel": "be-, ge-, ver-, te-, ont-, her-: je hoort een stomme e, je schrijft e."},
- "10": {"naam": "Klankgroepenwoord", "regel": "Hak in klankgroepen. Eindigt de klankgroep met een korte klank? Dan schrijf je de medeklinker dubbel (bak-ker). Lange klank aan het eind? Dan schrijf je hem met één letter (bo-men)."},
- "10b": {"naam": "Stoffelijk bijvoeglijk naamwoord", "regel": "Waar is het van gemaakt? Dan schrijf je -en: een gouden ring, een houten stoel."},
- "11": {"naam": "Verkleinwoord", "regel": "Zoek het grondwoord en plak er je, tje, pje, etje of kje achter. Lange klank aan het eind: dubbel (auto → autootje)."},
- "12": {"naam": "Achtervoegsel", "regel": "Je hoort /ug/: schrijf ig. Je hoort /luk/: schrijf lijk."},
- "13": {"naam": "Kilowoord", "regel": "Je hoort ie aan het eind van een klankgroep, maar je schrijft i."},
- "14": {"naam": "Apostrof-s-woord", "regel": "Eerst de apostrof, dan de s: 's avonds."},
- "15": {"naam": "Centwoord", "regel": "Je hoort een s, maar je schrijft c."},
- "16": {"naam": "Apostrof-s-meervoud en bezit", "regel": "Eindigt het woord op een lange klank a, i, o, u of y? Dan meervoud of bezit met apostrof-s: auto's, oma's fiets."},
- "17": {"naam": "T(s)iewoord", "regel": "Je hoort (t)sie, je schrijft tie."},
- "18": {"naam": "Colawoord", "regel": "Je hoort een k, maar je schrijft c."},
- "19": {"naam": "Isch-woord", "regel": "Je hoort /ies/ aan het eind: schrijf isch."},
- "20": {"naam": "Taxiwoord", "regel": "Je hoort /ks/: schrijf x."},
- "21": {"naam": "Chefwoord", "regel": "Je hoort /sj/: schrijf ch."},
- "22": {"naam": "Theewoord", "regel": "Je hoort een t, maar je schrijft th."},
- "23": {"naam": "Caféwoord", "regel": "Je hoort een lange /ee/ aan het eind: é met een streepje."},
- "24": {"naam": "Cadeauwoord", "regel": "Je hoort /oo/, je schrijft eau."},
- "25": {"naam": "Routewoord", "regel": "Je hoort /oe/, je schrijft ou."},
- "26": {"naam": "Garagewoord", "regel": "Je hoort /zj/, je schrijft g."},
- "27": {"naam": "Griekse-y-woord", "regel": "Je hoort i of ie, je schrijft y."},
- "28": {"naam": "Tremawoord", "regel": "Twee klinkers die je los uitspreekt: puntjes op de tweede (ruïne)."},
- "29": {"naam": "Airwoord", "regel": "Je hoort /èr/, je schrijft air."},
- "30": {"naam": "Leenwoord", "regel": "Een woord uit een andere taal: je schrijft het zoals in die taal."},
- "31": {"naam": "Koppelteken", "regel": "Samenstelling waarbij twee klinkers botsen: zet er een koppelteken tussen (zee-egel)."},
- "32": {"naam": "Trottoirwoord", "regel": "Je hoort /waar/, je schrijft oir."},
- "33": {"naam": "Tussen-e(n)", "regel": "Samenstelling met een tussenklank: kijk of het eerste deel een meervoud op -en heeft (pannen → pannenkoek). Anders alleen -e (zonnebloem)."},
- "34": {"naam": "Trema-meervoud", "regel": "Meervoud op -en na ee of ie: met trema (zeeën, knieën). Behalve bij bacteriën, koloniën, oliën, poriën, financiën."},
- "35": {"naam": "Latijns voorvoegsel", "regel": "ab-, ad-, ob-, sub-: je hoort soms een p of t, maar je schrijft b of d."},
- "ei": {"naam": "Ei-ij", "regel": "Ei-woorden moet je leren (de ei-lijst). Twijfel? Zoek op."},
- "au": {"naam": "Au-ou", "regel": "Au-woorden moet je leren (de au-lijst). Twijfel? Zoek op."},
- "uw": {"naam": "Uw-woord", "regel": "Na een u hoor je een w: schrijf uw (duw, ruw, zwaluw)."},
- "eren": {"naam": "Woord met -eren, -elen, -enen", "regel": "Je hoort /urun/, /ulun/ of /unun/: schrijf twee keer e (luisteren, wandelen, tekenen)."},
- "te": {"naam": "Grondwoord + te/ste", "regel": "Zoek het grondwoord en schrijf er te of ste achter (hoog → hoogte, mooi → mooiste)."},
- "gids": {"naam": "Gids-woord", "regel": "Je hoort een t, maar je schrijft d (gids, steeds, sinds)."}
-},
-"vakken": {
-"spe": {"naam": "Spelling", "units": [
-{"id": "ww-tt", "titel": "Werkwoorden: tegenwoordige tijd", "omschrijving": "ik-vorm of ik-vorm + t", "kleur": "#ec4899",
- "uitleg": ["Zoek de persoonsvorm. Staat de zin in de tegenwoordige tijd?", "ik, en jij/je áchter de persoonsvorm: ik-vorm (ik vind, vind jij?).", "jij/je vóór de persoonsvorm, u, hij, zij, het: ik-vorm + t (hij vindt, jij wordt).", "wij, jullie, zij (meer dan één): hele werkwoord (wij vinden).", "Gebiedende wijs: ik-vorm (Word niet boos!).", "Is ‘je’ van iemand, zoals ‘je broer’? Dan wél ik-vorm + t: Vindt je broer het leuk?"],
- "oefeningen": [
- {"type": "werkwoord", "zin": "Hij _ het boek erg spannend.", "ww": "vinden", "antwoord": "vindt", "fout": ["vind", "vint"], "uitleg": "Hij: ik-vorm + t. vind + t = vindt."},
- {"type": "werkwoord", "zin": "_ jij je gum nog terug?", "ww": "vinden", "antwoord": "Vind", "fout": ["Vindt", "Vint"], "uitleg": "Jij staat áchter de persoonsvorm: alleen de ik-vorm."},
- {"type": "werkwoord", "zin": "Jij _ steeds beter in rekenen.", "ww": "worden", "antwoord": "wordt", "fout": ["word", "wort"], "uitleg": "Jij vóór de persoonsvorm: ik-vorm + t. word + t = wordt."},
- {"type": "werkwoord", "zin": "_ jij later juf of meester?", "ww": "worden", "antwoord": "Word", "fout": ["Wordt", "Wort"], "uitleg": "Jij áchter de persoonsvorm: ik-vorm."},
- {"type": "werkwoord", "zin": "_ het morgen mooi weer?", "ww": "worden", "antwoord": "Wordt", "fout": ["Word", "Wort"], "uitleg": "Alleen bij jij of je áchter de persoonsvorm valt de t weg. Bij ‘het’ niet: wordt het."},
- {"type": "werkwoord", "zin": "Het vliegtuig _ om vijf uur op Schiphol.", "ww": "landen", "antwoord": "landt", "fout": ["land", "lant"], "uitleg": "Het vliegtuig = het. ik-vorm + t: landt."},
- {"type": "werkwoord", "zin": "Ik _ niet van spruitjes.", "ww": "houden", "antwoord": "houd", "fout": ["houdt", "hout"], "uitleg": "Bij ik schrijf je de ik-vorm: ik houd."},
- {"type": "werkwoord", "zin": "Tim _ elke dag op zijn fiets naar school.", "ww": "rijden", "antwoord": "rijdt", "fout": ["rijd", "rijt"], "uitleg": "Tim = hij. ik-vorm + t: rijdt."},
- {"type": "werkwoord", "zin": "Jullie _ goed in de Engelse les.", "ww": "antwoorden", "antwoord": "antwoorden", "fout": ["antwoordt", "antwoord"], "uitleg": "Jullie = meer dan één: hele werkwoord."},
- {"type": "werkwoord", "zin": "Het kampvuur _ de hele nacht.", "ww": "branden", "antwoord": "brandt", "fout": ["brand", "brant"], "uitleg": "Het kampvuur = het. ik-vorm + t: brandt."},
- {"type": "werkwoord", "zin": "Ik _ dat jij wint!", "ww": "wedden", "antwoord": "wed", "fout": ["wedt", "wedd"], "uitleg": "De ik-vorm van wedden is wed."},
- {"type": "werkwoord", "zin": "Wat _ jij van deze film?", "ww": "vinden", "antwoord": "vind", "fout": ["vindt", "vint"], "uitleg": "Jij áchter de persoonsvorm: ik-vorm."},
- {"type": "werkwoord", "zin": "Mijn broer _ alles wat hij hoort.", "ww": "onthouden", "antwoord": "onthoudt", "fout": ["onthoud", "onthout"], "uitleg": "Mijn broer = hij. ik-vorm + t: onthoudt."},
- {"type": "werkwoord", "zin": "Het meisje _ geduldig in de rij.", "ww": "wachten", "antwoord": "wacht", "fout": ["wachtt", "wachd"], "uitleg": "De ik-vorm eindigt al op een t. Er komt geen tweede t bij."},
- {"type": "werkwoord", "zin": "_ je moeder het goed dat je komt?", "ww": "vinden", "antwoord": "Vindt", "fout": ["Vind", "Vint"], "uitleg": "‘Je moeder’: je is hier van iemand (bezittelijk). Dan wél ik-vorm + t."},
- {"type": "werkwoord", "zin": "_ je zus ook twaalf?", "ww": "worden", "antwoord": "Wordt", "fout": ["Word", "Wort"], "uitleg": "‘Je zus’: je is bezittelijk. Dus ik-vorm + t."},
- {"type": "werkwoord", "zin": "_ je wel eens wakker van onweer?", "ww": "worden", "antwoord": "Word", "fout": ["Wordt", "Wort"], "uitleg": "Je áchter de persoonsvorm (en niet van iemand): ik-vorm."},
- {"type": "werkwoord", "zin": "_ niet zo boos, het was een grapje!", "ww": "worden", "antwoord": "Word", "fout": ["Wordt", "Worden"], "uitleg": "Gebiedende wijs (een opdracht): ik-vorm."},
- {"type": "werkwoord", "zin": "_ de deur even open, alsjeblieft.", "ww": "houden", "antwoord": "Houd", "fout": ["Houdt", "Hout"], "uitleg": "Gebiedende wijs: ik-vorm."},
- {"type": "werkwoord", "zin": "De koning _ een brief naar het hele land.", "ww": "zenden", "antwoord": "zendt", "fout": ["zend", "zent"], "uitleg": "De koning = hij. ik-vorm + t: zendt."}
- ]},
-{"id": "ww-vt-zwak", "titel": "Verleden tijd: zwakke werkwoorden", "omschrijving": "’t Kofschip-x: -te(n) of -de(n)", "kleur": "#2f7cf6",
- "uitleg": ["Zwak werkwoord: de klank blijft hetzelfde (fietsen, fietste).", "Neem het hele werkwoord en haal er -en af.", "Staat de laatste letter in ’t kofschip-x (t, k, f, s, ch, p, x)? Ja: ik-vorm + te(n). Nee: ik-vorm + de(n).", "Let op: leven → lev → v staat er niet in → leefde. verhuizen → verhuiz → verhuisde.", "Meer dan één (wij, jullie, zij): -ten of -den."],
- "oefeningen": [
- {"type": "werkwoord", "zin": "Gisteren _ ik naar de bibliotheek.", "ww": "fietsen", "antwoord": "fietste", "fout": ["fietsde", "fietsten"], "uitleg": "fietsen min -en = fiets. De s staat in ’t kofschip-x: -te."},
- {"type": "werkwoord", "zin": "Wij _ de hele middag buiten.", "ww": "spelen", "antwoord": "speelden", "fout": ["speelten", "speelde"], "uitleg": "spelen min -en = spel. De l staat niet in ’t kofschip-x: -den (meer dan één)."},
- {"type": "werkwoord", "zin": "Mijn moeder _ een taart voor mijn verjaardag.", "ww": "bakken", "antwoord": "bakte", "fout": ["bakde", "bakten"], "uitleg": "bakken min -en = bakk. De k staat in ’t kofschip-x: -te."},
- {"type": "werkwoord", "zin": "De hond _ de hele nacht.", "ww": "blaffen", "antwoord": "blafte", "fout": ["blafde", "blaften"], "uitleg": "blaffen min -en = blaff. De f staat in ’t kofschip-x: -te."},
- {"type": "werkwoord", "zin": "Vroeger _ hier een boer met tien koeien.", "ww": "leven", "antwoord": "leefde", "fout": ["leefte", "leefden"], "uitleg": "leven min -en = lev. De v staat niet in ’t kofschip-x: -de."},
- {"type": "werkwoord", "zin": "Mijn opa _ het hek blauw.", "ww": "verven", "antwoord": "verfde", "fout": ["verfte", "verfden"], "uitleg": "verven min -en = verv. De v staat er niet in: -de."},
- {"type": "werkwoord", "zin": "Vorig jaar _ wij naar Utrecht.", "ww": "verhuizen", "antwoord": "verhuisden", "fout": ["verhuisten", "verhuisde"], "uitleg": "verhuizen min -en = verhuiz. De z staat niet in ’t kofschip-x: -den."},
- {"type": "werkwoord", "zin": "Hij _ met de trein door heel Europa.", "ww": "reizen", "antwoord": "reisde", "fout": ["reiste", "reisden"], "uitleg": "reizen min -en = reiz. De z staat er niet in: -de."},
- {"type": "werkwoord", "zin": "Zij _ de bal precies in de goal.", "ww": "trappen", "antwoord": "trapte", "fout": ["trapde", "trapten"], "uitleg": "trappen min -en = trapp. De p staat erin: -te."},
- {"type": "werkwoord", "zin": "De kinderen _ hard om de grap.", "ww": "lachen", "antwoord": "lachten", "fout": ["lachden", "lachte"], "uitleg": "lachen min -en = lach. De ch staat erin: -ten."},
- {"type": "werkwoord", "zin": "Het _ de hele zaterdag.", "ww": "regenen", "antwoord": "regende", "fout": ["regente", "regenden"], "uitleg": "regenen min -en = regen. De n staat er niet in: -de."},
- {"type": "werkwoord", "zin": "Vroeger _ mijn opa elke dag een brief naar kantoor.", "ww": "faxen", "antwoord": "faxte", "fout": ["faxde", "faxten"], "uitleg": "faxen min -en = fax. De x staat in ’t kofschip-x: -te."},
- {"type": "werkwoord", "zin": "Wij _ tot laat in de moestuin.", "ww": "werken", "antwoord": "werkten", "fout": ["werkden", "werkte"], "uitleg": "werken min -en = werk. De k staat erin: -ten."},
- {"type": "werkwoord", "zin": "De baby _ de hele nacht.", "ww": "huilen", "antwoord": "huilde", "fout": ["huilte", "huilden"], "uitleg": "huilen min -en = huil. De l staat er niet in: -de."},
- {"type": "werkwoord", "zin": "Zij _ meteen op mijn vraag.", "ww": "antwoorden", "antwoord": "antwoordde", "fout": ["antwoorde", "antwoordte"], "uitleg": "ik-vorm antwoord + de = antwoordde. Twee d’s!"},
- {"type": "werkwoord", "zin": "Hij _ tijdens de hele les.", "ww": "praten", "antwoord": "praatte", "fout": ["praate", "praatde"], "uitleg": "ik-vorm praat, de t staat erin: praat + te = praatte."},
- {"type": "werkwoord", "zin": "Het vliegtuig _ precies op tijd.", "ww": "landen", "antwoord": "landde", "fout": ["lande", "landte"], "uitleg": "ik-vorm land + de = landde."},
- {"type": "werkwoord", "zin": "Ik _ mijn kamer op zaterdag.", "ww": "stofzuigen", "antwoord": "stofzuigde", "fout": ["stofzuigte", "stofzuigden"], "uitleg": "stofzuigen min -en = stofzuig. De g staat er niet in: -de."},
- {"type": "kies", "vraag": "verhuizen min -en = verhuiz. Staat de z in ’t kofschip-x?", "antwoord": "Nee, dus -de: verhuisde", "fout": ["Ja, dus -te: verhuiste"], "uitleg": "’t kofschip-x: t, k, f, s, ch, p, x. De z hoort er niet bij."},
- {"type": "kies", "vraag": "boksen min -en = boks. Staat de s in ’t kofschip-x?", "antwoord": "Ja, dus -te: bokste", "fout": ["Nee, dus -de: boksde"], "uitleg": "De s staat in ’t kofschip-x: bokste."}
- ]},
-{"id": "ww-vt-sterk", "titel": "Verleden tijd: sterke werkwoorden", "omschrijving": "De klank verandert: lopen, liep", "kleur": "#14a06a",
- "uitleg": ["Sterk werkwoord: de klank verandert in de verleden tijd (lopen → liep, zwemmen → zwom).", "Zwak werkwoord: de klank blijft hetzelfde (fietsen → fietste).", "Bij een sterk werkwoord gebruik je géén ’t kofschip-x. Je schrijft wat je hoort (en denkt aan de categoriekaart).", "Meer dan één: + en (liepen, zwommen)."],
- "oefeningen": [
- {"type": "werkwoord", "zin": "Gisteren _ ik een heel boek uit.", "ww": "lezen", "antwoord": "las", "fout": ["leesde", "laste"], "uitleg": "Lezen is sterk: de klank verandert. lezen → las."},
- {"type": "werkwoord", "zin": "Hij _ zo snel als hij kon naar huis.", "ww": "lopen", "antwoord": "liep", "fout": ["loopte", "liept"], "uitleg": "Sterk: lopen → liep."},
- {"type": "werkwoord", "zin": "Wij _ zaterdag naar de film.", "ww": "gaan", "antwoord": "gingen", "fout": ["gaanden", "gongen"], "uitleg": "Sterk: gaan → ging, meer dan één: gingen."},
- {"type": "werkwoord", "zin": "Zij _ een lange brief aan haar oma.", "ww": "schrijven", "antwoord": "schreef", "fout": ["schrijfde", "schreev"], "uitleg": "Sterk: schrijven → schreef. Aan het eind hoor je een f."},
- {"type": "werkwoord", "zin": "De jongens _ in het meer.", "ww": "zwemmen", "antwoord": "zwommen", "fout": ["zwemden", "zwomen"], "uitleg": "Sterk: zwemmen → zwom → zwommen (korte klank: dubbel m)."},
- {"type": "werkwoord", "zin": "Ik _ het antwoord niet meer.", "ww": "weten", "antwoord": "wist", "fout": ["weette", "wiste"], "uitleg": "Sterk: weten → wist."},
- {"type": "werkwoord", "zin": "De keeper _ de bal met één hand.", "ww": "vangen", "antwoord": "ving", "fout": ["vangde", "vong"], "uitleg": "Sterk: vangen → ving."},
- {"type": "werkwoord", "zin": "Wij _ samen een liedje voor de juf.", "ww": "zingen", "antwoord": "zongen", "fout": ["zingden", "zonge"], "uitleg": "Sterk: zingen → zong → zongen."},
- {"type": "werkwoord", "zin": "Mijn zus _ het brood in plakjes.", "ww": "snijden", "antwoord": "sneed", "fout": ["snijdde", "sneet"], "uitleg": "Sterk: snijden → sneed. Langer maken: sneden, dus een d."},
- {"type": "werkwoord", "zin": "Hij _ de deur op slot.", "ww": "doen", "antwoord": "deed", "fout": ["doede", "deet"], "uitleg": "Sterk: doen → deed. Langer maken: deden, dus een d."},
- {"type": "werkwoord", "zin": "Jullie _ veel te laat binnen.", "ww": "komen", "antwoord": "kwamen", "fout": ["komden", "kwammen"], "uitleg": "Sterk: komen → kwam → kwamen."},
- {"type": "werkwoord", "zin": "De vogel _ over het dak weg.", "ww": "vliegen", "antwoord": "vloog", "fout": ["vliegde", "vlooch"], "uitleg": "Sterk: vliegen → vloog."},
- {"type": "werkwoord", "zin": "De zon _ de hele vakantie.", "ww": "schijnen", "antwoord": "scheen", "fout": ["schijnde", "schijnte"], "uitleg": "Sterk: schijnen → scheen."},
- {"type": "werkwoord", "zin": "Wij _ op kamp in een tent.", "ww": "slapen", "antwoord": "sliepen", "fout": ["slaapten", "slapen"], "uitleg": "Sterk: slapen → sliep → sliepen."},
- {"type": "werkwoord", "zin": "Ze viel en _ haar arm.", "ww": "breken", "antwoord": "brak", "fout": ["breekte", "brakt"], "uitleg": "Sterk: breken → brak."},
- {"type": "werkwoord", "zin": "Hij _ een groot glas water.", "ww": "drinken", "antwoord": "dronk", "fout": ["drinkte", "dronkt"], "uitleg": "Sterk: drinken → dronk."},
- {"type": "kies", "vraag": "Is ‘lopen’ een sterk of een zwak werkwoord?", "antwoord": "Sterk (lopen, liep)", "fout": ["Zwak (lopen, loopte)"], "uitleg": "De klank verandert: klankveranderend, dus sterk."},
- {"type": "kies", "vraag": "Is ‘fietsen’ een sterk of een zwak werkwoord?", "antwoord": "Zwak (fietsen, fietste)", "fout": ["Sterk (fietsen, fots)"], "uitleg": "De klank blijft hetzelfde: klankvast, dus zwak."},
- {"type": "kies", "vraag": "Is ‘zwemmen’ een sterk of een zwak werkwoord?", "antwoord": "Sterk (zwemmen, zwom)", "fout": ["Zwak (zwemmen, zwemde)"], "uitleg": "De klank verandert: sterk."},
- {"type": "kies", "vraag": "Is ‘spelen’ een sterk of een zwak werkwoord?", "antwoord": "Zwak (spelen, speelde)", "fout": ["Sterk (spelen, spool)"], "uitleg": "De klank blijft hetzelfde: zwak."}
- ]},
-{"id": "ww-vd", "titel": "Voltooid deelwoord", "omschrijving": "ge- + ik-vorm + t of d, ook Engelse werkwoorden", "kleur": "#ff6a1f",
- "uitleg": ["Voltooide tijd: er staat een hulpwerkwoord (heb, is, ben…) en een voltooid deelwoord.", "Zwak werkwoord: ge + ik-vorm + t of d. Gebruik ’t kofschip-x: gefietst, gespeeld.", "Twijfel tussen t en d? Maak het woord langer: gefietst → de gefietste route.", "Begint het werkwoord met be-, ge-, her-, ont- of ver-? Dan komt er geen ge- voor: verhuisd, beantwoord.", "Engelse werkwoorden: luister naar de laatste klank. updaten → geüpdatet, barbecueën → gebarbecued."],
- "oefeningen": [
- {"type": "werkwoord", "zin": "Ik heb de hele dag _.", "ww": "fietsen", "antwoord": "gefietst", "fout": ["gefietsd", "gefiets"], "uitleg": "fiets: s staat in ’t kofschip-x, dus t."},
- {"type": "werkwoord", "zin": "Wij hebben de dans goed _.", "ww": "oefenen", "antwoord": "geoefend", "fout": ["geoefent", "geoeffend"], "uitleg": "oefen: n staat er niet in, dus d."},
- {"type": "werkwoord", "zin": "Het oude huis is helemaal _.", "ww": "verbouwen", "antwoord": "verbouwd", "fout": ["verbouwt", "geverbouwd"], "uitleg": "Ver- aan het begin: geen ge-. verbouw + d."},
- {"type": "werkwoord", "zin": "Heb jij de vraag al _?", "ww": "beantwoorden", "antwoord": "beantwoord", "fout": ["beantwoordt", "beantwoordd"], "uitleg": "Be- aan het begin: geen ge-. De ik-vorm eindigt al op d: er komt niets bij."},
- {"type": "werkwoord", "zin": "De pizza is _.", "ww": "verbranden", "antwoord": "verbrand", "fout": ["verbrandt", "geverbrand"], "uitleg": "Ver-: geen ge-. verbrand eindigt al op d."},
- {"type": "werkwoord", "zin": "Hij is vorige maand _ naar Rotterdam.", "ww": "verhuizen", "antwoord": "verhuisd", "fout": ["verhuist", "verhuizd"], "uitleg": "verhuiz: z staat niet in ’t kofschip-x, dus d."},
- {"type": "werkwoord", "zin": "Wat is er gisteren _?", "ww": "gebeuren", "antwoord": "gebeurd", "fout": ["gebeurt", "gegebeurd"], "uitleg": "Het ge- hoort al bij het werkwoord. gebeur + d."},
- {"type": "werkwoord", "zin": "Mijn tablet is _.", "ww": "crashen", "antwoord": "gecrasht", "fout": ["gecrashd", "gecrashed"], "uitleg": "Je hoort een sj-klank aan het eind: die telt als ’t kofschip-x. Dus t."},
- {"type": "werkwoord", "zin": "Ik heb de hele avond met mijn nicht _.", "ww": "chatten", "antwoord": "gechat", "fout": ["gechatt", "gechatted"], "uitleg": "chat eindigt al op t: er komt niets bij."},
- {"type": "werkwoord", "zin": "Heb jij je game al _?", "ww": "updaten", "antwoord": "geüpdatet", "fout": ["geüpdated", "geupdate"], "uitleg": "Je zegt ‘updeet’: een t-klank. ge + update + t."},
- {"type": "werkwoord", "zin": "Wij hebben in de tuin _.", "ww": "barbecueën", "antwoord": "gebarbecued", "fout": ["gebarbecuet", "gebarbecueëd"], "uitleg": "Barbecue eindigt op een klinkerklank: niet in ’t kofschip-x, dus d."},
- {"type": "werkwoord", "zin": "Het pakketje is vanochtend _.", "ww": "bezorgen", "antwoord": "bezorgd", "fout": ["bezorgt", "gebezorgd"], "uitleg": "Be-: geen ge-. bezorg + d."},
- {"type": "werkwoord", "zin": "Ik heb mijn kamer _.", "ww": "opruimen", "antwoord": "opgeruimd", "fout": ["opgeruimt", "geopruimd"], "uitleg": "Scheidbaar werkwoord: op + ge + ruim + d."},
- {"type": "werkwoord", "zin": "We hebben vandaag hard _.", "ww": "werken", "antwoord": "gewerkt", "fout": ["gewerkd", "gewerk"], "uitleg": "werk: k staat erin, dus t."},
- {"type": "werkwoord", "zin": "Ik heb meteen _.", "ww": "antwoorden", "antwoord": "geantwoord", "fout": ["geantwoordt", "geantwoordd"], "uitleg": "antwoord eindigt al op d: er komt niets bij."},
- {"type": "werkwoord", "zin": "Wij hebben de hele middag _.", "ww": "zwemmen", "antwoord": "gezwommen", "fout": ["gezwemd", "gezwomen"], "uitleg": "Sterk werkwoord: het voltooid deelwoord eindigt op -en. zwemmen → gezwommen."},
- {"type": "werkwoord", "zin": "Heb jij dat boek al _?", "ww": "lezen", "antwoord": "gelezen", "fout": ["geleesd", "geleest"], "uitleg": "Sterk werkwoord: gelezen."}
- ]},
-{"id": "ww-bn", "titel": "Voltooid deelwoord als bijvoeglijk naamwoord", "omschrijving": "de verbrande taart, de gestolen fiets", "kleur": "#a24de0",
- "uitleg": ["Staat het voltooid deelwoord vóór een zelfstandig naamwoord? Dan is het een bijvoeglijk naamwoord.", "Denk eerst aan het voltooid deelwoord: verbrand. Dan + e: de verbrande taart.", "Eindigt het voltooid deelwoord op -en? Dan blijft het zo: de gestolen fiets.", "Bij een het-woord met ‘een’ komt er geen -e: een gekookt ei."],
- "oefeningen": [
- {"type": "werkwoord", "zin": "De _ taart smaakte bitter.", "ww": "verbranden", "antwoord": "verbrande", "fout": ["verbrandde", "verbrandte"], "uitleg": "verbrand + e = verbrande."},
- {"type": "werkwoord", "zin": "Alle _ vragen leverden een punt op.", "ww": "beantwoorden", "antwoord": "beantwoorde", "fout": ["beantwoordde", "beantwoordte"], "uitleg": "beantwoord + e = beantwoorde."},
- {"type": "werkwoord", "zin": "Het _ huis staat te koop.", "ww": "verbouwen", "antwoord": "verbouwde", "fout": ["verbouwden", "verbouwte"], "uitleg": "verbouwd + e = verbouwde."},
- {"type": "werkwoord", "zin": "De _ pakketjes lagen in de gang.", "ww": "bezorgen", "antwoord": "bezorgde", "fout": ["bezorgte", "bezorgden"], "uitleg": "bezorgd + e = bezorgde."},
- {"type": "werkwoord", "zin": "Ik eet een _ boterham met kaas.", "ww": "beleggen", "antwoord": "belegde", "fout": ["belegte", "belegdde"], "uitleg": "belegd + e = belegde."},
- {"type": "werkwoord", "zin": "De _ ramen glommen in de zon.", "ww": "poetsen", "antwoord": "gepoetste", "fout": ["gepoetsde", "gepoetsten"], "uitleg": "gepoetst + e = gepoetste."},
- {"type": "werkwoord", "zin": "Het _ boek was erg spannend.", "ww": "vertalen", "antwoord": "vertaalde", "fout": ["vertaalden", "vertaalte"], "uitleg": "vertaald + e = vertaalde."},
- {"type": "werkwoord", "zin": "Ik eet als ontbijt een _ ei.", "ww": "koken", "antwoord": "gekookt", "fout": ["gekookte", "gekookd"], "uitleg": "Een het-woord met ‘een’: geen -e. een gekookt ei."},
- {"type": "werkwoord", "zin": "De _ fiets is teruggevonden.", "ww": "stelen", "antwoord": "gestolen", "fout": ["gestolene", "gesteelde"], "uitleg": "Het voltooid deelwoord eindigt op -en: dan blijft het gestolen."},
- {"type": "werkwoord", "zin": "Voorzichtig met die _ vaas!", "ww": "breken", "antwoord": "gebroken", "fout": ["gebrokene", "gebreekte"], "uitleg": "Eindigt op -en: gebroken."},
- {"type": "werkwoord", "zin": "De _ kilometers staan in mijn app.", "ww": "fietsen", "antwoord": "gefietste", "fout": ["gefietsde", "gefiets"], "uitleg": "gefietst + e = gefietste."}
- ]},
-{"id": "ww-tijden", "titel": "Tijden herkennen", "omschrijving": "Tegenwoordige, verleden en voltooide tijd", "kleur": "#e5484d",
- "uitleg": ["Tegenwoordige tijd: het gebeurt nu (of straks).", "Verleden tijd: het gebeurde al eerder. Eén werkwoord: fietste, liep.", "Voltooide tijd: een hulpwerkwoord (heb, is, ben…) en een voltooid deelwoord: heeft gefietst."],
- "oefeningen": [
- {"type": "kies", "vraag": "‘Wij hebben de hele dag gefietst.’ In welke tijd staat deze zin?", "antwoord": "Voltooide tijd", "fout": ["Tegenwoordige tijd", "Verleden tijd"], "uitleg": "Hulpwerkwoord hebben + voltooid deelwoord gefietst."},
- {"type": "kies", "vraag": "‘Hij fietste snel naar huis.’ In welke tijd staat deze zin?", "antwoord": "Verleden tijd", "fout": ["Tegenwoordige tijd", "Voltooide tijd"], "uitleg": "Het gebeurde eerder, en er is geen hulpwerkwoord."},
- {"type": "kies", "vraag": "‘Morgen fiets ik naar oma.’ In welke tijd staat deze zin?", "antwoord": "Tegenwoordige tijd", "fout": ["Verleden tijd", "Voltooide tijd"], "uitleg": "De persoonsvorm fiets staat in de tegenwoordige tijd."},
- {"type": "kies", "vraag": "‘De hond is weggelopen.’ In welke tijd staat deze zin?", "antwoord": "Voltooide tijd", "fout": ["Verleden tijd", "Tegenwoordige tijd"], "uitleg": "Hulpwerkwoord is + voltooid deelwoord weggelopen."},
- {"type": "kies", "vraag": "‘Ik vond het een mooie film.’ In welke tijd staat deze zin?", "antwoord": "Verleden tijd", "fout": ["Tegenwoordige tijd", "Voltooide tijd"], "uitleg": "vond = verleden tijd van vinden."},
- {"type": "kies", "vraag": "‘Wordt het morgen warm?’ In welke tijd staat deze zin?", "antwoord": "Tegenwoordige tijd", "fout": ["Verleden tijd", "Voltooide tijd"], "uitleg": "wordt = tegenwoordige tijd."},
- {"type": "kies", "vraag": "Wat is de persoonsvorm in: ‘Gisteren heeft mijn broer de afwas gedaan.’", "antwoord": "heeft", "fout": ["gedaan", "broer"], "uitleg": "Maak de zin vragend: Heeft mijn broer…? Het woord vooraan is de persoonsvorm."},
- {"type": "kies", "vraag": "Wat is de persoonsvorm in: ‘De kinderen speelden buiten.’", "antwoord": "speelden", "fout": ["kinderen", "buiten"], "uitleg": "Vragend: Speelden de kinderen buiten?"}
- ]},
-{"id": "cat-1-8", "titel": "Categorie 1 t/m 8", "omschrijving": "Hakwoord tot langermaakwoord", "kleur": "#2f7cf6",
- "uitleg": ["1 Hakwoord: schrijf wat je hoort. Speciaal hakwoord: geen u ertussen (film).", "2 Zingwoord: ng.  3 Luchtwoord: korte klank + cht.  4 Plankwoord: nk, niets ertussen.", "5 Eer-oor-eur-eel: gewoon ee, oo, eu.  6 Aai-ooi-oei: schrijf i.  7 Eeuw-ieuw: denk aan de u.", "8 Langermaakwoord: hoor je /t/ aan het eind? Maak het langer: hond → honden."],
- "oefeningen": [
- {"type": "woord", "woord": "film", "zin": "We kijken vanavond een film.", "cat": "1", "fout": ["fillum", "fiellm"]},
- {"type": "woord", "woord": "melk", "zin": "Ik drink een glas melk.", "cat": "1", "fout": ["mellek", "melluk"]},
- {"type": "woord", "woord": "wolk", "zin": "Er schuift een wolk voor de zon.", "cat": "1", "fout": ["wollek", "wolluk"]},
- {"type": "woord", "woord": "stoep", "zin": "De kat zit op de stoep.", "cat": "1", "fout": []},
- {"type": "woord", "woord": "koning", "zin": "De koning woont in een paleis.", "cat": "2", "fout": ["konink", "konig"]},
- {"type": "woord", "woord": "slang", "zin": "In de dierentuin zag ik een slang.", "cat": "2", "fout": ["slank", "slagn"]},
- {"type": "woord", "woord": "lucht", "zin": "De lucht is vandaag helemaal blauw.", "cat": "3", "fout": ["lugt", "luct"]},
- {"type": "woord", "woord": "nacht", "zin": "Uilen jagen in de nacht.", "cat": "3", "fout": ["nagt", "nakt"]},
- {"type": "woord", "woord": "ligt", "zin": "Het boek ligt op tafel.", "cat": "3", "fout": ["licht", "ligd"]},
- {"type": "woord", "woord": "plank", "zin": "Mijn pet ligt op de plank.", "cat": "4", "fout": ["plangk", "plang"]},
- {"type": "woord", "woord": "drinken", "zin": "Na de gym moet je veel drinken.", "cat": "4", "fout": ["dringken", "drinnken"]},
- {"type": "woord", "woord": "kleur", "zin": "Wat is jouw lievelingskleur?", "cat": "5", "fout": ["kleuer", "kleuhr"]},
- {"type": "woord", "woord": "spoor", "zin": "De trein rijdt over het spoor.", "cat": "5", "fout": ["spoer", "spor"]},
- {"type": "woord", "woord": "geel", "zin": "Een banaan is geel.", "cat": "5", "fout": ["gel", "geil"]},
- {"type": "woord", "woord": "haai", "zin": "Een haai heeft scherpe tanden.", "cat": "6", "fout": ["haaj", "haay"]},
- {"type": "woord", "woord": "mooi", "zin": "Wat een mooi schilderij!", "cat": "6", "fout": ["mooj", "mooie"]},
- {"type": "woord", "woord": "groei", "zin": "Ik zit midden in de groei.", "cat": "6", "fout": ["groej", "groeij"]},
- {"type": "woord", "woord": "sneeuw", "zin": "In de winter valt er sneeuw.", "cat": "7", "fout": ["sneew", "sneeu"]},
- {"type": "woord", "woord": "nieuw", "zin": "Ik heb een nieuw schrift.", "cat": "7", "fout": ["niew", "nieu"]},
- {"type": "woord", "woord": "leeuw", "zin": "De leeuw is de koning van de dieren.", "cat": "7", "fout": ["leew", "leeu"]},
- {"type": "woord", "woord": "hond", "zin": "De hond blaft naar de postbode.", "cat": "8", "fout": ["hont", "hondt"]},
- {"type": "woord", "woord": "paard", "zin": "Zij rijdt elke week op een paard.", "cat": "8", "fout": ["paart", "paardt"]},
- {"type": "woord", "woord": "brood", "zin": "Ik eet brood met kaas.", "cat": "8", "fout": ["broot", "broodt"]},
- {"type": "woord", "woord": "web", "zin": "De spin maakt een web.", "cat": "8", "fout": ["wep", "webb"]}
- ]},
-{"id": "cat-9-17", "titel": "Categorie 9 t/m 17", "omschrijving": "Voorvoegsel tot t(s)iewoord", "kleur": "#14a06a",
- "uitleg": ["9 Voorvoegsel: be-, ge-, ver-: schrijf e.  10 Klankgroepen: korte klank dubbel, lange klank enkel. Stoffelijk: -en.", "11 Verkleinwoord: grondwoord + je/tje/pje/etje/kje.  12 Achtervoegsel: -ig, -lijk.", "13 Kilowoord: je hoort ie, schrijf i.  14 ’s avonds.  15 Centwoord: c als s.", "16 Apostrof-s: auto’s, oma’s fiets.  17 T(s)iewoord: tie."],
- "oefeningen": [
- {"type": "woord", "woord": "gebak", "zin": "Bij de koffie eten we gebak.", "cat": "9", "fout": ["gubak", "gibak"]},
- {"type": "woord", "woord": "verhaal", "zin": "De juf leest een spannend verhaal voor.", "cat": "9", "fout": ["vurhaal", "verhal"]},
- {"type": "woord", "woord": "bezoek", "zin": "Oma komt op bezoek.", "cat": "9", "fout": ["buzoek", "bezoeck"]},
- {"type": "woord", "woord": "bakker", "zin": "De bakker bakt vers brood.", "cat": "10", "fout": ["baker", "bakkr"]},
- {"type": "woord", "woord": "bomen", "zin": "In het bos staan hoge bomen.", "cat": "10", "fout": ["boomen", "bommen"]},
- {"type": "woord", "woord": "lepel", "zin": "Ik eet mijn soep met een lepel.", "cat": "10", "fout": ["leepel", "leppel"]},
- {"type": "woord", "woord": "kikker", "zin": "De kikker springt in de sloot.", "cat": "10", "fout": ["kiker", "kieker"]},
- {"type": "woord", "woord": "houten", "zin": "We zitten aan een houten tafel.", "cat": "10b", "fout": ["houte", "hauten"]},
- {"type": "woord", "woord": "gouden", "zin": "De winnaar krijgt een gouden medaille.", "cat": "10b", "fout": ["goude", "gauden"]},
- {"type": "woord", "woord": "balletje", "zin": "De hond speelt met een balletje.", "cat": "11", "fout": ["baltje", "baletje"]},
- {"type": "woord", "woord": "autootje", "zin": "Mijn broertje speelt met een autootje.", "cat": "11", "fout": ["autotje", "autoatje"]},
- {"type": "woord", "woord": "koninkje", "zin": "In het sprookje woonde een klein koninkje.", "cat": "11", "fout": ["koningkje", "koningje"]},
- {"type": "woord", "woord": "boompje", "zin": "In de tuin staat een klein boompje.", "cat": "11", "fout": ["boomtje", "boompjen"]},
- {"type": "woord", "woord": "gezellig", "zin": "Het was een gezellig feest.", "cat": "12", "fout": ["gezellug", "gezelig"]},
- {"type": "woord", "woord": "vrolijk", "zin": "Zij zingt een vrolijk liedje.", "cat": "12", "fout": ["vroluk", "vrolek"]},
- {"type": "woord", "woord": "kilo", "zin": "Ik koop een kilo appels.", "cat": "13", "fout": ["kielo", "killo"]},
- {"type": "woord", "woord": "piloot", "zin": "De piloot landt het vliegtuig.", "cat": "13", "fout": ["pieloot", "pilood"]},
- {"type": "woord", "woord": "'s avonds", "zin": "'s Avonds lees ik in bed.", "cat": "14", "fout": ["s'avonds", "savonds"]},
- {"type": "woord", "woord": "'s morgens", "zin": "'s Morgens eet ik een boterham.", "cat": "14", "fout": ["s'morgens", "smorgens"]},
- {"type": "woord", "woord": "cirkel", "zin": "Teken een cirkel op je blad.", "cat": "15", "fout": ["sirkel", "cierkel"]},
- {"type": "woord", "woord": "citroen", "zin": "Een citroen is zuur.", "cat": "15", "fout": ["sitroen", "citroenn"]},
- {"type": "woord", "woord": "pizza's", "zin": "We bestellen twee pizza's.", "cat": "16", "fout": ["pizzas", "pizza'tjes"]},
- {"type": "woord", "woord": "baby's", "zin": "In het ziekenhuis liggen drie baby's.", "cat": "16", "fout": ["babys", "baby'es"]},
- {"type": "woord", "woord": "politie", "zin": "De politie regelt het verkeer.", "cat": "17", "fout": ["polietsie", "politsie"]},
- {"type": "woord", "woord": "vakantie", "zin": "In de vakantie gaan we kamperen.", "cat": "17", "fout": ["vakansie", "vakantsie"]}
- ]},
-{"id": "cat-18-27", "titel": "Categorie 18 t/m 27", "omschrijving": "Colawoord tot Griekse-y-woord", "kleur": "#ff6a1f",
- "uitleg": ["18 Colawoord: c als k.  19 Isch-woord.  20 Taxiwoord: x.", "21 Chefwoord: ch als sj.  22 Theewoord: th.  23 Caféwoord: é.", "24 Cadeauwoord: eau.  25 Routewoord: ou als oe.  26 Garagewoord: g als zj.  27 Griekse y."],
- "oefeningen": [
- {"type": "woord", "woord": "camping", "zin": "We slapen op een camping in Frankrijk.", "cat": "18", "fout": ["kamping", "campink"]},
- {"type": "woord", "woord": "computer", "zin": "Ik maak mijn werkstuk op de computer.", "cat": "18", "fout": ["kompjoeter", "computter"]},
- {"type": "woord", "woord": "logisch", "zin": "Dat antwoord is logisch.", "cat": "19", "fout": ["logies", "logiesch"]},
- {"type": "woord", "woord": "fantastisch", "zin": "Het schoolkamp was fantastisch.", "cat": "19", "fout": ["fantasties", "fantastiesch"]},
- {"type": "woord", "woord": "taxi", "zin": "We nemen een taxi naar het station.", "cat": "20", "fout": ["taksi", "tacksi"]},
- {"type": "woord", "woord": "examen", "zin": "Mijn zus heeft morgen examen.", "cat": "20", "fout": ["eksamen", "exsamen"]},
- {"type": "woord", "woord": "machine", "zin": "Die machine maakt veel lawaai.", "cat": "21", "fout": ["masjine", "machiene"]},
- {"type": "woord", "woord": "douche", "zin": "Na het sporten ga ik onder de douche.", "cat": "21", "fout": ["doesj", "douse"]},
- {"type": "woord", "woord": "thee", "zin": "Wil je een kopje thee?", "cat": "22", "fout": ["tee", "thé"]},
- {"type": "woord", "woord": "apotheek", "zin": "Mama haalt medicijnen bij de apotheek.", "cat": "22", "fout": ["apoteek", "apotheck"]},
- {"type": "woord", "woord": "café", "zin": "Op de hoek zit een klein café.", "cat": "23", "fout": ["cafee", "kafee"]},
- {"type": "woord", "woord": "comité", "zin": "Het comité regelt het feest.", "cat": "23", "fout": ["comitee", "komitee"]},
- {"type": "woord", "woord": "cadeau", "zin": "Ik krijg een cadeau voor mijn verjaardag.", "cat": "24", "fout": ["kado", "cado"]},
- {"type": "woord", "woord": "bureau", "zin": "Mijn schriften liggen op mijn bureau.", "cat": "24", "fout": ["buro", "bureaux"]},
- {"type": "woord", "woord": "route", "zin": "Welke route nemen we naar huis?", "cat": "25", "fout": ["roete", "rout"]},
- {"type": "woord", "woord": "souvenir", "zin": "Ik neem een souvenir mee uit Spanje.", "cat": "25", "fout": ["soevenier", "suvenir"]},
- {"type": "woord", "woord": "garage", "zin": "De auto staat in de garage.", "cat": "26", "fout": ["garaasje", "garazje"]},
- {"type": "woord", "woord": "bagage", "zin": "Onze bagage past niet in de kofferbak.", "cat": "26", "fout": ["bagaasje", "bagazje"]},
- {"type": "woord", "woord": "pony", "zin": "Mijn nichtje rijdt op een pony.", "cat": "27", "fout": ["ponie", "ponny"]},
- {"type": "woord", "woord": "gym", "zin": "Op dinsdag hebben we gym.", "cat": "27", "fout": ["gim", "jim"]},
- {"type": "woord", "woord": "symbool", "zin": "Een hartje is een symbool voor liefde.", "cat": "27", "fout": ["simbool", "symbol"]}
- ]},
-{"id": "cat-28-35", "titel": "Categorie 28 t/m 35", "omschrijving": "Tremawoord tot Latijns voorvoegsel", "kleur": "#a24de0",
- "uitleg": ["28 Tremawoord: puntjes op de tweede klinker (ruïne).  29 Airwoord: air.  30 Leenwoord: zoals in de andere taal.", "31 Koppelteken bij klinkerbotsing in een samenstelling (zee-egel).  32 Trottoirwoord: oir.", "33 Tussen-e(n): meervoud op -en? Dan -en (pannenkoek). Anders -e (zonnebloem).", "34 Trema-meervoud: zeeën, knieën (niet bij bacteriën).  35 Latijns voorvoegsel: ab, ad, ob, sub."],
- "oefeningen": [
- {"type": "woord", "woord": "ruïne", "zin": "Op de heuvel staat de ruïne van een kasteel.", "cat": "28", "fout": ["ruine", "ruïene"]},
- {"type": "woord", "woord": "egoïst", "zin": "Een egoïst denkt alleen aan zichzelf.", "cat": "28", "fout": ["egoist", "egooïst"]},
- {"type": "woord", "woord": "populair", "zin": "Dat spel is heel populair.", "cat": "29", "fout": ["populèr", "populer"]},
- {"type": "woord", "woord": "militair", "zin": "Mijn oom werkt als militair.", "cat": "29", "fout": ["militèr", "militer"]},
- {"type": "woord", "woord": "weekend", "zin": "In het weekend slaap ik uit.", "cat": "30", "fout": ["wiekend", "weekent"]},
- {"type": "woord", "woord": "croissant", "zin": "Op zondag eet ik een croissant.", "cat": "30", "fout": ["kroessant", "croisant"]},
- {"type": "woord", "woord": "zee-egel", "zin": "Pas op voor de zee-egel op het strand.", "cat": "31", "fout": ["zeeëgel", "zeeegel"]},
- {"type": "woord", "woord": "auto-ongeluk", "zin": "Gelukkig raakte niemand gewond bij het auto-ongeluk.", "cat": "31", "fout": ["autoongeluk", "autoöngeluk"]},
- {"type": "woord", "woord": "zonne-energie", "zin": "Ons huis draait op zonne-energie.", "cat": "31", "fout": ["zonneënergie", "zonneenergie"]},
- {"type": "woord", "woord": "trottoir", "zin": "Fiets niet op het trottoir.", "cat": "32", "fout": ["trottwaar", "trotoir"]},
- {"type": "woord", "woord": "pannenkoek", "zin": "Ik eet een pannenkoek met stroop.", "cat": "33", "fout": ["pannekoek", "pankoek"]},
- {"type": "woord", "woord": "zonnebloem", "zin": "De zonnebloem draait naar de zon.", "cat": "33", "fout": ["zonnenbloem", "zonbloem"]},
- {"type": "woord", "woord": "kippensoep", "zin": "Als ik ziek ben, eet ik kippensoep.", "cat": "33", "fout": ["kippesoep", "kipsoep"]},
- {"type": "woord", "woord": "zeeën", "zin": "Er zijn veel zeeën op de wereld.", "cat": "34", "fout": ["zeeen", "zeeëen"]},
- {"type": "woord", "woord": "knieën", "zin": "Na de val deden mijn knieën pijn.", "cat": "34", "fout": ["knieen", "knien"]},
- {"type": "woord", "woord": "bacteriën", "zin": "Was je handen tegen bacteriën.", "cat": "34", "fout": ["bacterieën", "bacterien"]},
- {"type": "woord", "woord": "absurd", "zin": "Dat is een absurd verhaal.", "cat": "35", "fout": ["apsurd", "absurt"]},
- {"type": "woord", "woord": "advies", "zin": "De dokter geeft me een goed advies.", "cat": "35", "fout": ["atvies", "advis"]},
- {"type": "woord", "woord": "object", "zin": "Wat is dat vreemde object in de lucht?", "cat": "35", "fout": ["opject", "objekt"]}
- ]},
-{"id": "extra-regels", "titel": "Extra regels", "omschrijving": "ei/ij, au/ou, uw, -eren, te/ste, gids-woorden", "kleur": "#e09a00",
- "uitleg": ["Ei of ij, au of ou: dat moet je leren. Twijfel? Zoek het op.", "Uw-woord: duw, ruw, zwaluw.", "-eren, -elen, -enen: twee keer e (luisteren, wandelen, tekenen).", "Grondwoord + te of ste: hoog → hoogte, mooi → mooiste.", "Gids-woorden: je hoort t, je schrijft d (gids, steeds, sinds)."],
- "oefeningen": [
- {"type": "woord", "woord": "trein", "zin": "De trein vertrekt om acht uur.", "cat": "ei", "fout": ["trijn"]},
- {"type": "woord", "woord": "prijs", "zin": "Ik heb een prijs gewonnen!", "cat": "ei", "fout": ["preis"]},
- {"type": "woord", "woord": "saus", "zin": "Wil je saus bij je patat?", "cat": "au", "fout": ["sous"]},
- {"type": "woord", "woord": "goud", "zin": "De ring is van goud.", "cat": "au", "fout": ["gaud", "gout"]},
- {"type": "woord", "woord": "zwaluw", "zin": "Een zwaluw vliegt laag over het water.", "cat": "uw", "fout": ["zwaluuw", "zwalu"]},
- {"type": "woord", "woord": "duwen", "zin": "Je mag niet duwen in de rij.", "cat": "uw", "fout": ["duuwen", "dujen"]},
- {"type": "woord", "woord": "luisteren", "zin": "Goed luisteren naar de juf!", "cat": "eren", "fout": ["luistren", "luisturen"]},
- {"type": "woord", "woord": "wandelen", "zin": "Op zondag gaan we wandelen.", "cat": "eren", "fout": ["wandlen", "wandulen"]},
- {"type": "woord", "woord": "tekenen", "zin": "Ik kan goed tekenen.", "cat": "eren", "fout": ["teknen", "tekunen"]},
- {"type": "woord", "woord": "hoogte", "zin": "Het vliegtuig vliegt op grote hoogte.", "cat": "te", "fout": ["hoochte", "hooggte"]},
- {"type": "woord", "woord": "mooiste", "zin": "Dit is de mooiste tekening van de klas.", "cat": "te", "fout": ["moiste", "mooisste"]},
- {"type": "woord", "woord": "gids", "zin": "Een gids laat ons het museum zien.", "cat": "gids", "fout": ["gits", "gidts"]},
- {"type": "woord", "woord": "steeds", "zin": "Het wordt steeds kouder.", "cat": "gids", "fout": ["steets", "steedts"]},
- {"type": "woord", "woord": "sinds", "zin": "Ik woon hier sinds mijn vierde.", "cat": "gids", "fout": ["sints", "sindts"]}
- ]}
-]},
-"rek": {"naam": "Rekenen", "units": [
- {"id": "rek-getallen", "titel": "Grote getallen", "omschrijving": "Afronden, plaatswaarde en cijferen", "kleur": "#2f7cf6", "generator": "big", "uitleg": ["Bij afronden kijk je naar het cijfer rechts van de plek waarop je afrondt: 5 of meer, dan naar boven.", "Splits lastige keersommen: 36 × 25 = 30 × 25 + 6 × 25.", "Een miljoen = 1.000.000 (zes nullen). Een miljard heeft er negen."], "oefeningen": []},
- {"id": "rek-breuken", "titel": "Breuken", "omschrijving": "Deel van een hoeveelheid, vereenvoudigen, optellen", "kleur": "#ff6a1f", "generator": "frac", "uitleg": ["¾ deel van 80: eerst ¼ (80 : 4 = 20), dan × 3 = 60.", "Vereenvoudigen: deel teller en noemer door hetzelfde getal. 12/16 = 3/4.", "Optellen met verschillende noemers: maak eerst de noemers gelijk."], "oefeningen": []},
- {"id": "rek-komma", "titel": "Kommagetallen", "omschrijving": "Rekenen met komma’s, × en : 10, 100, 1000", "kleur": "#14a06a", "generator": "dec", "uitleg": ["× 10, 100, 1000: komma 1, 2 of 3 plaatsen naar rechts.", "Bij optellen en aftrekken zet je de komma’s onder elkaar.", "0,5 is groter dan 0,45: vergelijk eerst de tienden."], "oefeningen": []},
- {"id": "rek-procenten", "titel": "Procenten", "omschrijving": "Procent van, korting, breuk naar procent", "kleur": "#a24de0", "generator": "pct", "uitleg": ["10% = delen door 10. 25% = delen door 4. 50% = de helft.", "Korting: reken het kortingsbedrag uit en haal het van de prijs af.", "¾ = 75%, ⅕ = 20%, ⅛ = 12,5%."], "oefeningen": []},
- {"id": "rek-verhoudingen", "titel": "Verhoudingen", "omschrijving": "Verhoudingstabel, schaal en snelheid", "kleur": "#e5484d", "generator": "ver", "uitleg": ["Verhoudingstabel: reken eerst terug naar 1, dan naar wat je zoekt.", "Schaal 1 : 100.000 betekent: 1 cm op de kaart is 1 km in het echt.", "80 km per uur: in een half uur kom je 40 km ver."], "oefeningen": []},
- {"id": "rek-meten", "titel": "Meten en tijd", "omschrijving": "Maten omrekenen, tijdsduur, omtrek en oppervlakte", "kleur": "#e09a00", "generator": "met", "uitleg": ["km → hm → dam → m: elke stap × 10.", "1 liter = 10 dl = 100 cl = 1000 ml.", "Oppervlakte = lengte × breedte (m²). Omtrek = alle zijden opgeteld (m)."], "oefeningen": []}
-]}
-}
+ "versie": 2,
+ "_uitleg": "Leerstof van Slimvos. Nieuwe oefeningen: voeg een regel toe aan 'oefeningen' van een unit. Nieuwe unit: kopieer een unit-blok en geef het een nieuw, uniek id. Soorten oefeningen staan onderaan in '_soorten'.",
+ "_soorten": {
+  "werkwoord": "zin met _ op de plek van het werkwoord, ww = hele werkwoord, antwoord, fout = foute opties, uitleg. Wordt automatisch: kiezen, typen of dictee (zin wordt voorgelezen).",
+  "woord": "spellingwoord met zin, cat = categorie, fout = foute schrijfwijzen (mag leeg). Wordt automatisch: dictee, goed geschreven kiezen of categorie herkennen.",
+  "kies": "meerkeuzevraag: vraag, antwoord, fout, uitleg.",
+  "typ": "open vraag: vraag, antwoord, uitleg.",
+  "som": "rekenvraag met getal als antwoord: vraag, antwoord (getal), uitleg.",
+  "generator": "Rekenunits kunnen 'generator' hebben (mul, div, fdiv, kdiv, gew, pi, big, frac, dec, pct, ver, met): dan maakt lesstof.js steeds nieuwe sommen."
+ },
+ "categorieen": {
+  "1": {
+   "naam": "Hakwoord",
+   "regel": "Schrijf het woord zoals je het hoort. Bij een speciaal hakwoord hoor je soms een u-klank tussen twee medeklinkers, maar die schrijf je niet (film, melk)."
+  },
+  "2": {
+   "naam": "Zingwoord",
+   "regel": "Je hoort de klank van zingen: schrijf ng."
+  },
+  "3": {
+   "naam": "Luchtwoord",
+   "regel": "Korte klank + cht: schrijf ch, zoals in lucht. Let op: hij ligt, hij legt, hij zegt."
+  },
+  "4": {
+   "naam": "Plankwoord",
+   "regel": "Je hoort nk: daar komt niets tussen, geen g."
+  },
+  "5": {
+   "naam": "Eer-oor-eur-eel-woord",
+   "regel": "Voor een r of l klinkt de klank anders, maar je schrijft gewoon ee, oo of eu."
+  },
+  "6": {
+   "naam": "Aai-ooi-oei-woord",
+   "regel": "Na aa, oo of oe hoor je een j-klank, maar je schrijft i."
+  },
+  "7": {
+   "naam": "Eeuw-ieuw-woord",
+   "regel": "Je hoort het niet goed, maar er komt een u in: eeuw, ieuw."
+  },
+  "8": {
+   "naam": "Langermaakwoord",
+   "regel": "Hoor je een /t/ aan het eind? Maak het woord langer, dan hoor je of het een d of t is (hond → honden). Ook voor b: web → webben."
+  },
+  "9": {
+   "naam": "Voorvoegsel",
+   "regel": "be-, ge-, ver-, te-, ont-, her-: je hoort een stomme e, je schrijft e."
+  },
+  "10": {
+   "naam": "Klankgroepenwoord",
+   "regel": "Hak in klankgroepen. Eindigt de klankgroep met een korte klank? Dan schrijf je de medeklinker dubbel (bak-ker). Lange klank aan het eind? Dan schrijf je hem met één letter (bo-men)."
+  },
+  "10b": {
+   "naam": "Stoffelijk bijvoeglijk naamwoord",
+   "regel": "Waar is het van gemaakt? Dan schrijf je -en: een gouden ring, een houten stoel."
+  },
+  "11": {
+   "naam": "Verkleinwoord",
+   "regel": "Zoek het grondwoord en plak er je, tje, pje, etje of kje achter. Lange klank aan het eind: dubbel (auto → autootje)."
+  },
+  "12": {
+   "naam": "Achtervoegsel",
+   "regel": "Je hoort /ug/: schrijf ig. Je hoort /luk/: schrijf lijk."
+  },
+  "13": {
+   "naam": "Kilowoord",
+   "regel": "Je hoort ie aan het eind van een klankgroep, maar je schrijft i."
+  },
+  "14": {
+   "naam": "Apostrof-s-woord",
+   "regel": "Eerst de apostrof, dan de s: 's avonds."
+  },
+  "15": {
+   "naam": "Centwoord",
+   "regel": "Je hoort een s, maar je schrijft c."
+  },
+  "16": {
+   "naam": "Apostrof-s-meervoud en bezit",
+   "regel": "Eindigt het woord op een lange klank a, i, o, u of y? Dan meervoud of bezit met apostrof-s: auto's, oma's fiets."
+  },
+  "17": {
+   "naam": "T(s)iewoord",
+   "regel": "Je hoort (t)sie, je schrijft tie."
+  },
+  "18": {
+   "naam": "Colawoord",
+   "regel": "Je hoort een k, maar je schrijft c."
+  },
+  "19": {
+   "naam": "Isch-woord",
+   "regel": "Je hoort /ies/ aan het eind: schrijf isch."
+  },
+  "20": {
+   "naam": "Taxiwoord",
+   "regel": "Je hoort /ks/: schrijf x."
+  },
+  "21": {
+   "naam": "Chefwoord",
+   "regel": "Je hoort /sj/: schrijf ch."
+  },
+  "22": {
+   "naam": "Theewoord",
+   "regel": "Je hoort een t, maar je schrijft th."
+  },
+  "23": {
+   "naam": "Caféwoord",
+   "regel": "Je hoort een lange /ee/ aan het eind: é met een streepje."
+  },
+  "24": {
+   "naam": "Cadeauwoord",
+   "regel": "Je hoort /oo/, je schrijft eau."
+  },
+  "25": {
+   "naam": "Routewoord",
+   "regel": "Je hoort /oe/, je schrijft ou."
+  },
+  "26": {
+   "naam": "Garagewoord",
+   "regel": "Je hoort /zj/, je schrijft g."
+  },
+  "27": {
+   "naam": "Griekse-y-woord",
+   "regel": "Je hoort i of ie, je schrijft y."
+  },
+  "28": {
+   "naam": "Tremawoord",
+   "regel": "Twee klinkers die je los uitspreekt: puntjes op de tweede (ruïne)."
+  },
+  "29": {
+   "naam": "Airwoord",
+   "regel": "Je hoort /èr/, je schrijft air."
+  },
+  "30": {
+   "naam": "Leenwoord",
+   "regel": "Een woord uit een andere taal: je schrijft het zoals in die taal."
+  },
+  "31": {
+   "naam": "Koppelteken",
+   "regel": "Samenstelling waarbij twee klinkers botsen: zet er een koppelteken tussen (zee-egel)."
+  },
+  "32": {
+   "naam": "Trottoirwoord",
+   "regel": "Je hoort /waar/, je schrijft oir."
+  },
+  "33": {
+   "naam": "Tussen-e(n)",
+   "regel": "Samenstelling met een tussenklank: kijk of het eerste deel een meervoud op -en heeft (pannen → pannenkoek). Anders alleen -e (zonnebloem)."
+  },
+  "34": {
+   "naam": "Trema-meervoud",
+   "regel": "Meervoud op -en na ee of ie: met trema (zeeën, knieën). Behalve bij bacteriën, koloniën, oliën, poriën, financiën."
+  },
+  "35": {
+   "naam": "Latijns voorvoegsel",
+   "regel": "ab-, ad-, ob-, sub-: je hoort soms een p of t, maar je schrijft b of d."
+  },
+  "ei": {
+   "naam": "Ei-ij",
+   "regel": "Ei-woorden moet je leren (de ei-lijst). Twijfel? Zoek op."
+  },
+  "au": {
+   "naam": "Au-ou",
+   "regel": "Au-woorden moet je leren (de au-lijst). Twijfel? Zoek op."
+  },
+  "uw": {
+   "naam": "Uw-woord",
+   "regel": "Na een u hoor je een w: schrijf uw (duw, ruw, zwaluw)."
+  },
+  "eren": {
+   "naam": "Woord met -eren, -elen, -enen",
+   "regel": "Je hoort /urun/, /ulun/ of /unun/: schrijf twee keer e (luisteren, wandelen, tekenen)."
+  },
+  "te": {
+   "naam": "Grondwoord + te/ste",
+   "regel": "Zoek het grondwoord en schrijf er te of ste achter (hoog → hoogte, mooi → mooiste)."
+  },
+  "gids": {
+   "naam": "Gids-woord",
+   "regel": "Je hoort een t, maar je schrijft d (gids, steeds, sinds)."
+  }
+ },
+ "vakken": {
+  "spe": {
+   "naam": "Spelling",
+   "units": [
+    {
+     "id": "ww-tt",
+     "titel": "Werkwoorden: tegenwoordige tijd",
+     "omschrijving": "ik-vorm of ik-vorm + t",
+     "kleur": "#ec4899",
+     "uitleg": [
+      "Zoek de persoonsvorm. Staat de zin in de tegenwoordige tijd?",
+      "ik, en jij/je áchter de persoonsvorm: ik-vorm (ik vind, vind jij?).",
+      "jij/je vóór de persoonsvorm, u, hij, zij, het: ik-vorm + t (hij vindt, jij wordt).",
+      "wij, jullie, zij (meer dan één): hele werkwoord (wij vinden).",
+      "Gebiedende wijs: ik-vorm (Word niet boos!).",
+      "Is ‘je’ van iemand, zoals ‘je broer’? Dan wél ik-vorm + t: Vindt je broer het leuk?"
+     ],
+     "oefeningen": [
+      {
+       "type": "werkwoord",
+       "zin": "Hij _ het boek erg spannend.",
+       "ww": "vinden",
+       "antwoord": "vindt",
+       "fout": [
+        "vind",
+        "vint"
+       ],
+       "uitleg": "Hij: ik-vorm + t. vind + t = vindt."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "_ jij je gum nog terug?",
+       "ww": "vinden",
+       "antwoord": "Vind",
+       "fout": [
+        "Vindt",
+        "Vint"
+       ],
+       "uitleg": "Jij staat áchter de persoonsvorm: alleen de ik-vorm."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Jij _ steeds beter in rekenen.",
+       "ww": "worden",
+       "antwoord": "wordt",
+       "fout": [
+        "word",
+        "wort"
+       ],
+       "uitleg": "Jij vóór de persoonsvorm: ik-vorm + t. word + t = wordt."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "_ jij later juf of meester?",
+       "ww": "worden",
+       "antwoord": "Word",
+       "fout": [
+        "Wordt",
+        "Wort"
+       ],
+       "uitleg": "Jij áchter de persoonsvorm: ik-vorm."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "_ het morgen mooi weer?",
+       "ww": "worden",
+       "antwoord": "Wordt",
+       "fout": [
+        "Word",
+        "Wort"
+       ],
+       "uitleg": "Alleen bij jij of je áchter de persoonsvorm valt de t weg. Bij ‘het’ niet: wordt het."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Het vliegtuig _ om vijf uur op Schiphol.",
+       "ww": "landen",
+       "antwoord": "landt",
+       "fout": [
+        "land",
+        "lant"
+       ],
+       "uitleg": "Het vliegtuig = het. ik-vorm + t: landt."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Ik _ niet van spruitjes.",
+       "ww": "houden",
+       "antwoord": "houd",
+       "fout": [
+        "houdt",
+        "hout"
+       ],
+       "uitleg": "Bij ik schrijf je de ik-vorm: ik houd."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Tim _ elke dag op zijn fiets naar school.",
+       "ww": "rijden",
+       "antwoord": "rijdt",
+       "fout": [
+        "rijd",
+        "rijt"
+       ],
+       "uitleg": "Tim = hij. ik-vorm + t: rijdt."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Jullie _ goed in de Engelse les.",
+       "ww": "antwoorden",
+       "antwoord": "antwoorden",
+       "fout": [
+        "antwoordt",
+        "antwoord"
+       ],
+       "uitleg": "Jullie = meer dan één: hele werkwoord."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Het kampvuur _ de hele nacht.",
+       "ww": "branden",
+       "antwoord": "brandt",
+       "fout": [
+        "brand",
+        "brant"
+       ],
+       "uitleg": "Het kampvuur = het. ik-vorm + t: brandt."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Ik _ dat jij wint!",
+       "ww": "wedden",
+       "antwoord": "wed",
+       "fout": [
+        "wedt",
+        "wedd"
+       ],
+       "uitleg": "De ik-vorm van wedden is wed."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Wat _ jij van deze film?",
+       "ww": "vinden",
+       "antwoord": "vind",
+       "fout": [
+        "vindt",
+        "vint"
+       ],
+       "uitleg": "Jij áchter de persoonsvorm: ik-vorm."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Mijn broer _ alles wat hij hoort.",
+       "ww": "onthouden",
+       "antwoord": "onthoudt",
+       "fout": [
+        "onthoud",
+        "onthout"
+       ],
+       "uitleg": "Mijn broer = hij. ik-vorm + t: onthoudt."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Het meisje _ geduldig in de rij.",
+       "ww": "wachten",
+       "antwoord": "wacht",
+       "fout": [
+        "wachtt",
+        "wachd"
+       ],
+       "uitleg": "De ik-vorm eindigt al op een t. Er komt geen tweede t bij."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "_ je moeder het goed dat je komt?",
+       "ww": "vinden",
+       "antwoord": "Vindt",
+       "fout": [
+        "Vind",
+        "Vint"
+       ],
+       "uitleg": "‘Je moeder’: je is hier van iemand (bezittelijk). Dan wél ik-vorm + t."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "_ je zus ook twaalf?",
+       "ww": "worden",
+       "antwoord": "Wordt",
+       "fout": [
+        "Word",
+        "Wort"
+       ],
+       "uitleg": "‘Je zus’: je is bezittelijk. Dus ik-vorm + t."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "_ je wel eens wakker van onweer?",
+       "ww": "worden",
+       "antwoord": "Word",
+       "fout": [
+        "Wordt",
+        "Wort"
+       ],
+       "uitleg": "Je áchter de persoonsvorm (en niet van iemand): ik-vorm."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "_ niet zo boos, het was een grapje!",
+       "ww": "worden",
+       "antwoord": "Word",
+       "fout": [
+        "Wordt",
+        "Worden"
+       ],
+       "uitleg": "Gebiedende wijs (een opdracht): ik-vorm."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "_ de deur even open, alsjeblieft.",
+       "ww": "houden",
+       "antwoord": "Houd",
+       "fout": [
+        "Houdt",
+        "Hout"
+       ],
+       "uitleg": "Gebiedende wijs: ik-vorm."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De koning _ een brief naar het hele land.",
+       "ww": "zenden",
+       "antwoord": "zendt",
+       "fout": [
+        "zend",
+        "zent"
+       ],
+       "uitleg": "De koning = hij. ik-vorm + t: zendt."
+      }
+     ]
+    },
+    {
+     "id": "ww-vt-zwak",
+     "titel": "Verleden tijd: zwakke werkwoorden",
+     "omschrijving": "’t Kofschip-x: -te(n) of -de(n)",
+     "kleur": "#2f7cf6",
+     "uitleg": [
+      "Zwak werkwoord: de klank blijft hetzelfde (fietsen, fietste).",
+      "Neem het hele werkwoord en haal er -en af.",
+      "Staat de laatste letter in ’t kofschip-x (t, k, f, s, ch, p, x)? Ja: ik-vorm + te(n). Nee: ik-vorm + de(n).",
+      "Let op: leven → lev → v staat er niet in → leefde. verhuizen → verhuiz → verhuisde.",
+      "Meer dan één (wij, jullie, zij): -ten of -den."
+     ],
+     "oefeningen": [
+      {
+       "type": "werkwoord",
+       "zin": "Gisteren _ ik naar de bibliotheek.",
+       "ww": "fietsen",
+       "antwoord": "fietste",
+       "fout": [
+        "fietsde",
+        "fietsten"
+       ],
+       "uitleg": "fietsen min -en = fiets. De s staat in ’t kofschip-x: -te."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Wij _ de hele middag buiten.",
+       "ww": "spelen",
+       "antwoord": "speelden",
+       "fout": [
+        "speelten",
+        "speelde"
+       ],
+       "uitleg": "spelen min -en = spel. De l staat niet in ’t kofschip-x: -den (meer dan één)."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Mijn moeder _ een taart voor mijn verjaardag.",
+       "ww": "bakken",
+       "antwoord": "bakte",
+       "fout": [
+        "bakde",
+        "bakten"
+       ],
+       "uitleg": "bakken min -en = bakk. De k staat in ’t kofschip-x: -te."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De hond _ de hele nacht.",
+       "ww": "blaffen",
+       "antwoord": "blafte",
+       "fout": [
+        "blafde",
+        "blaften"
+       ],
+       "uitleg": "blaffen min -en = blaff. De f staat in ’t kofschip-x: -te."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Vroeger _ hier een boer met tien koeien.",
+       "ww": "leven",
+       "antwoord": "leefde",
+       "fout": [
+        "leefte",
+        "leefden"
+       ],
+       "uitleg": "leven min -en = lev. De v staat niet in ’t kofschip-x: -de."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Mijn opa _ het hek blauw.",
+       "ww": "verven",
+       "antwoord": "verfde",
+       "fout": [
+        "verfte",
+        "verfden"
+       ],
+       "uitleg": "verven min -en = verv. De v staat er niet in: -de."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Vorig jaar _ wij naar Utrecht.",
+       "ww": "verhuizen",
+       "antwoord": "verhuisden",
+       "fout": [
+        "verhuisten",
+        "verhuisde"
+       ],
+       "uitleg": "verhuizen min -en = verhuiz. De z staat niet in ’t kofschip-x: -den."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Hij _ met de trein door heel Europa.",
+       "ww": "reizen",
+       "antwoord": "reisde",
+       "fout": [
+        "reiste",
+        "reisden"
+       ],
+       "uitleg": "reizen min -en = reiz. De z staat er niet in: -de."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Zij _ de bal precies in de goal.",
+       "ww": "trappen",
+       "antwoord": "trapte",
+       "fout": [
+        "trapde",
+        "trapten"
+       ],
+       "uitleg": "trappen min -en = trapp. De p staat erin: -te."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De kinderen _ hard om de grap.",
+       "ww": "lachen",
+       "antwoord": "lachten",
+       "fout": [
+        "lachden",
+        "lachte"
+       ],
+       "uitleg": "lachen min -en = lach. De ch staat erin: -ten."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Het _ de hele zaterdag.",
+       "ww": "regenen",
+       "antwoord": "regende",
+       "fout": [
+        "regente",
+        "regenden"
+       ],
+       "uitleg": "regenen min -en = regen. De n staat er niet in: -de."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Vroeger _ mijn opa elke dag een brief naar kantoor.",
+       "ww": "faxen",
+       "antwoord": "faxte",
+       "fout": [
+        "faxde",
+        "faxten"
+       ],
+       "uitleg": "faxen min -en = fax. De x staat in ’t kofschip-x: -te."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Wij _ tot laat in de moestuin.",
+       "ww": "werken",
+       "antwoord": "werkten",
+       "fout": [
+        "werkden",
+        "werkte"
+       ],
+       "uitleg": "werken min -en = werk. De k staat erin: -ten."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De baby _ de hele nacht.",
+       "ww": "huilen",
+       "antwoord": "huilde",
+       "fout": [
+        "huilte",
+        "huilden"
+       ],
+       "uitleg": "huilen min -en = huil. De l staat er niet in: -de."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Zij _ meteen op mijn vraag.",
+       "ww": "antwoorden",
+       "antwoord": "antwoordde",
+       "fout": [
+        "antwoorde",
+        "antwoordte"
+       ],
+       "uitleg": "ik-vorm antwoord + de = antwoordde. Twee d’s!"
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Hij _ tijdens de hele les.",
+       "ww": "praten",
+       "antwoord": "praatte",
+       "fout": [
+        "praate",
+        "praatde"
+       ],
+       "uitleg": "ik-vorm praat, de t staat erin: praat + te = praatte."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Het vliegtuig _ precies op tijd.",
+       "ww": "landen",
+       "antwoord": "landde",
+       "fout": [
+        "lande",
+        "landte"
+       ],
+       "uitleg": "ik-vorm land + de = landde."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Ik _ mijn kamer op zaterdag.",
+       "ww": "stofzuigen",
+       "antwoord": "stofzuigde",
+       "fout": [
+        "stofzuigte",
+        "stofzuigden"
+       ],
+       "uitleg": "stofzuigen min -en = stofzuig. De g staat er niet in: -de."
+      },
+      {
+       "type": "kies",
+       "vraag": "verhuizen min -en = verhuiz. Staat de z in ’t kofschip-x?",
+       "antwoord": "Nee, dus -de: verhuisde",
+       "fout": [
+        "Ja, dus -te: verhuiste"
+       ],
+       "uitleg": "’t kofschip-x: t, k, f, s, ch, p, x. De z hoort er niet bij."
+      },
+      {
+       "type": "kies",
+       "vraag": "boksen min -en = boks. Staat de s in ’t kofschip-x?",
+       "antwoord": "Ja, dus -te: bokste",
+       "fout": [
+        "Nee, dus -de: boksde"
+       ],
+       "uitleg": "De s staat in ’t kofschip-x: bokste."
+      }
+     ]
+    },
+    {
+     "id": "ww-vt-sterk",
+     "titel": "Verleden tijd: sterke werkwoorden",
+     "omschrijving": "De klank verandert: lopen, liep",
+     "kleur": "#14a06a",
+     "uitleg": [
+      "Sterk werkwoord: de klank verandert in de verleden tijd (lopen → liep, zwemmen → zwom).",
+      "Zwak werkwoord: de klank blijft hetzelfde (fietsen → fietste).",
+      "Bij een sterk werkwoord gebruik je géén ’t kofschip-x. Je schrijft wat je hoort (en denkt aan de categoriekaart).",
+      "Meer dan één: + en (liepen, zwommen)."
+     ],
+     "oefeningen": [
+      {
+       "type": "werkwoord",
+       "zin": "Gisteren _ ik een heel boek uit.",
+       "ww": "lezen",
+       "antwoord": "las",
+       "fout": [
+        "leesde",
+        "laste"
+       ],
+       "uitleg": "Lezen is sterk: de klank verandert. lezen → las."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Hij _ zo snel als hij kon naar huis.",
+       "ww": "lopen",
+       "antwoord": "liep",
+       "fout": [
+        "loopte",
+        "liept"
+       ],
+       "uitleg": "Sterk: lopen → liep."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Wij _ zaterdag naar de film.",
+       "ww": "gaan",
+       "antwoord": "gingen",
+       "fout": [
+        "gaanden",
+        "gongen"
+       ],
+       "uitleg": "Sterk: gaan → ging, meer dan één: gingen."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Zij _ een lange brief aan haar oma.",
+       "ww": "schrijven",
+       "antwoord": "schreef",
+       "fout": [
+        "schrijfde",
+        "schreev"
+       ],
+       "uitleg": "Sterk: schrijven → schreef. Aan het eind hoor je een f."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De jongens _ in het meer.",
+       "ww": "zwemmen",
+       "antwoord": "zwommen",
+       "fout": [
+        "zwemden",
+        "zwomen"
+       ],
+       "uitleg": "Sterk: zwemmen → zwom → zwommen (korte klank: dubbel m)."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Ik _ het antwoord niet meer.",
+       "ww": "weten",
+       "antwoord": "wist",
+       "fout": [
+        "weette",
+        "wiste"
+       ],
+       "uitleg": "Sterk: weten → wist."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De keeper _ de bal met één hand.",
+       "ww": "vangen",
+       "antwoord": "ving",
+       "fout": [
+        "vangde",
+        "vong"
+       ],
+       "uitleg": "Sterk: vangen → ving."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Wij _ samen een liedje voor de juf.",
+       "ww": "zingen",
+       "antwoord": "zongen",
+       "fout": [
+        "zingden",
+        "zonge"
+       ],
+       "uitleg": "Sterk: zingen → zong → zongen."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Mijn zus _ het brood in plakjes.",
+       "ww": "snijden",
+       "antwoord": "sneed",
+       "fout": [
+        "snijdde",
+        "sneet"
+       ],
+       "uitleg": "Sterk: snijden → sneed. Langer maken: sneden, dus een d."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Hij _ de deur op slot.",
+       "ww": "doen",
+       "antwoord": "deed",
+       "fout": [
+        "doede",
+        "deet"
+       ],
+       "uitleg": "Sterk: doen → deed. Langer maken: deden, dus een d."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Jullie _ veel te laat binnen.",
+       "ww": "komen",
+       "antwoord": "kwamen",
+       "fout": [
+        "komden",
+        "kwammen"
+       ],
+       "uitleg": "Sterk: komen → kwam → kwamen."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De vogel _ over het dak weg.",
+       "ww": "vliegen",
+       "antwoord": "vloog",
+       "fout": [
+        "vliegde",
+        "vlooch"
+       ],
+       "uitleg": "Sterk: vliegen → vloog."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De zon _ de hele vakantie.",
+       "ww": "schijnen",
+       "antwoord": "scheen",
+       "fout": [
+        "schijnde",
+        "schijnte"
+       ],
+       "uitleg": "Sterk: schijnen → scheen."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Wij _ op kamp in een tent.",
+       "ww": "slapen",
+       "antwoord": "sliepen",
+       "fout": [
+        "slaapten",
+        "slapen"
+       ],
+       "uitleg": "Sterk: slapen → sliep → sliepen."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Ze viel en _ haar arm.",
+       "ww": "breken",
+       "antwoord": "brak",
+       "fout": [
+        "breekte",
+        "brakt"
+       ],
+       "uitleg": "Sterk: breken → brak."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Hij _ een groot glas water.",
+       "ww": "drinken",
+       "antwoord": "dronk",
+       "fout": [
+        "drinkte",
+        "dronkt"
+       ],
+       "uitleg": "Sterk: drinken → dronk."
+      },
+      {
+       "type": "kies",
+       "vraag": "Is ‘lopen’ een sterk of een zwak werkwoord?",
+       "antwoord": "Sterk (lopen, liep)",
+       "fout": [
+        "Zwak (lopen, loopte)"
+       ],
+       "uitleg": "De klank verandert: klankveranderend, dus sterk."
+      },
+      {
+       "type": "kies",
+       "vraag": "Is ‘fietsen’ een sterk of een zwak werkwoord?",
+       "antwoord": "Zwak (fietsen, fietste)",
+       "fout": [
+        "Sterk (fietsen, fots)"
+       ],
+       "uitleg": "De klank blijft hetzelfde: klankvast, dus zwak."
+      },
+      {
+       "type": "kies",
+       "vraag": "Is ‘zwemmen’ een sterk of een zwak werkwoord?",
+       "antwoord": "Sterk (zwemmen, zwom)",
+       "fout": [
+        "Zwak (zwemmen, zwemde)"
+       ],
+       "uitleg": "De klank verandert: sterk."
+      },
+      {
+       "type": "kies",
+       "vraag": "Is ‘spelen’ een sterk of een zwak werkwoord?",
+       "antwoord": "Zwak (spelen, speelde)",
+       "fout": [
+        "Sterk (spelen, spool)"
+       ],
+       "uitleg": "De klank blijft hetzelfde: zwak."
+      }
+     ]
+    },
+    {
+     "id": "ww-vd",
+     "titel": "Voltooid deelwoord",
+     "omschrijving": "ge- + ik-vorm + t of d, ook Engelse werkwoorden",
+     "kleur": "#ff6a1f",
+     "uitleg": [
+      "Voltooide tijd: er staat een hulpwerkwoord (heb, is, ben…) en een voltooid deelwoord.",
+      "Zwak werkwoord: ge + ik-vorm + t of d. Gebruik ’t kofschip-x: gefietst, gespeeld.",
+      "Twijfel tussen t en d? Maak het woord langer: gefietst → de gefietste route.",
+      "Begint het werkwoord met be-, ge-, her-, ont- of ver-? Dan komt er geen ge- voor: verhuisd, beantwoord.",
+      "Engelse werkwoorden: luister naar de laatste klank. updaten → geüpdatet, barbecueën → gebarbecued."
+     ],
+     "oefeningen": [
+      {
+       "type": "werkwoord",
+       "zin": "Ik heb de hele dag _.",
+       "ww": "fietsen",
+       "antwoord": "gefietst",
+       "fout": [
+        "gefietsd",
+        "gefiets"
+       ],
+       "uitleg": "fiets: s staat in ’t kofschip-x, dus t."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Wij hebben de dans goed _.",
+       "ww": "oefenen",
+       "antwoord": "geoefend",
+       "fout": [
+        "geoefent",
+        "geoeffend"
+       ],
+       "uitleg": "oefen: n staat er niet in, dus d."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Het oude huis is helemaal _.",
+       "ww": "verbouwen",
+       "antwoord": "verbouwd",
+       "fout": [
+        "verbouwt",
+        "geverbouwd"
+       ],
+       "uitleg": "Ver- aan het begin: geen ge-. verbouw + d."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Heb jij de vraag al _?",
+       "ww": "beantwoorden",
+       "antwoord": "beantwoord",
+       "fout": [
+        "beantwoordt",
+        "beantwoordd"
+       ],
+       "uitleg": "Be- aan het begin: geen ge-. De ik-vorm eindigt al op d: er komt niets bij."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De pizza is _.",
+       "ww": "verbranden",
+       "antwoord": "verbrand",
+       "fout": [
+        "verbrandt",
+        "geverbrand"
+       ],
+       "uitleg": "Ver-: geen ge-. verbrand eindigt al op d."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Hij is vorige maand _ naar Rotterdam.",
+       "ww": "verhuizen",
+       "antwoord": "verhuisd",
+       "fout": [
+        "verhuist",
+        "verhuizd"
+       ],
+       "uitleg": "verhuiz: z staat niet in ’t kofschip-x, dus d."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Wat is er gisteren _?",
+       "ww": "gebeuren",
+       "antwoord": "gebeurd",
+       "fout": [
+        "gebeurt",
+        "gegebeurd"
+       ],
+       "uitleg": "Het ge- hoort al bij het werkwoord. gebeur + d."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Mijn tablet is _.",
+       "ww": "crashen",
+       "antwoord": "gecrasht",
+       "fout": [
+        "gecrashd",
+        "gecrashed"
+       ],
+       "uitleg": "Je hoort een sj-klank aan het eind: die telt als ’t kofschip-x. Dus t."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Ik heb de hele avond met mijn nicht _.",
+       "ww": "chatten",
+       "antwoord": "gechat",
+       "fout": [
+        "gechatt",
+        "gechatted"
+       ],
+       "uitleg": "chat eindigt al op t: er komt niets bij."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Heb jij je game al _?",
+       "ww": "updaten",
+       "antwoord": "geüpdatet",
+       "fout": [
+        "geüpdated",
+        "geupdate"
+       ],
+       "uitleg": "Je zegt ‘updeet’: een t-klank. ge + update + t."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Wij hebben in de tuin _.",
+       "ww": "barbecueën",
+       "antwoord": "gebarbecued",
+       "fout": [
+        "gebarbecuet",
+        "gebarbecueëd"
+       ],
+       "uitleg": "Barbecue eindigt op een klinkerklank: niet in ’t kofschip-x, dus d."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Het pakketje is vanochtend _.",
+       "ww": "bezorgen",
+       "antwoord": "bezorgd",
+       "fout": [
+        "bezorgt",
+        "gebezorgd"
+       ],
+       "uitleg": "Be-: geen ge-. bezorg + d."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Ik heb mijn kamer _.",
+       "ww": "opruimen",
+       "antwoord": "opgeruimd",
+       "fout": [
+        "opgeruimt",
+        "geopruimd"
+       ],
+       "uitleg": "Scheidbaar werkwoord: op + ge + ruim + d."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "We hebben vandaag hard _.",
+       "ww": "werken",
+       "antwoord": "gewerkt",
+       "fout": [
+        "gewerkd",
+        "gewerk"
+       ],
+       "uitleg": "werk: k staat erin, dus t."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Ik heb meteen _.",
+       "ww": "antwoorden",
+       "antwoord": "geantwoord",
+       "fout": [
+        "geantwoordt",
+        "geantwoordd"
+       ],
+       "uitleg": "antwoord eindigt al op d: er komt niets bij."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Wij hebben de hele middag _.",
+       "ww": "zwemmen",
+       "antwoord": "gezwommen",
+       "fout": [
+        "gezwemd",
+        "gezwomen"
+       ],
+       "uitleg": "Sterk werkwoord: het voltooid deelwoord eindigt op -en. zwemmen → gezwommen."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Heb jij dat boek al _?",
+       "ww": "lezen",
+       "antwoord": "gelezen",
+       "fout": [
+        "geleesd",
+        "geleest"
+       ],
+       "uitleg": "Sterk werkwoord: gelezen."
+      }
+     ]
+    },
+    {
+     "id": "ww-bn",
+     "titel": "Voltooid deelwoord als bijvoeglijk naamwoord",
+     "omschrijving": "de verbrande taart, de gestolen fiets",
+     "kleur": "#a24de0",
+     "uitleg": [
+      "Staat het voltooid deelwoord vóór een zelfstandig naamwoord? Dan is het een bijvoeglijk naamwoord.",
+      "Denk eerst aan het voltooid deelwoord: verbrand. Dan + e: de verbrande taart.",
+      "Eindigt het voltooid deelwoord op -en? Dan blijft het zo: de gestolen fiets.",
+      "Bij een het-woord met ‘een’ komt er geen -e: een gekookt ei."
+     ],
+     "oefeningen": [
+      {
+       "type": "werkwoord",
+       "zin": "De _ taart smaakte bitter.",
+       "ww": "verbranden",
+       "antwoord": "verbrande",
+       "fout": [
+        "verbrandde",
+        "verbrandte"
+       ],
+       "uitleg": "verbrand + e = verbrande."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Alle _ vragen leverden een punt op.",
+       "ww": "beantwoorden",
+       "antwoord": "beantwoorde",
+       "fout": [
+        "beantwoordde",
+        "beantwoordte"
+       ],
+       "uitleg": "beantwoord + e = beantwoorde."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Het _ huis staat te koop.",
+       "ww": "verbouwen",
+       "antwoord": "verbouwde",
+       "fout": [
+        "verbouwden",
+        "verbouwte"
+       ],
+       "uitleg": "verbouwd + e = verbouwde."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De _ pakketjes lagen in de gang.",
+       "ww": "bezorgen",
+       "antwoord": "bezorgde",
+       "fout": [
+        "bezorgte",
+        "bezorgden"
+       ],
+       "uitleg": "bezorgd + e = bezorgde."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Ik eet een _ boterham met kaas.",
+       "ww": "beleggen",
+       "antwoord": "belegde",
+       "fout": [
+        "belegte",
+        "belegdde"
+       ],
+       "uitleg": "belegd + e = belegde."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De _ ramen glommen in de zon.",
+       "ww": "poetsen",
+       "antwoord": "gepoetste",
+       "fout": [
+        "gepoetsde",
+        "gepoetsten"
+       ],
+       "uitleg": "gepoetst + e = gepoetste."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Het _ boek was erg spannend.",
+       "ww": "vertalen",
+       "antwoord": "vertaalde",
+       "fout": [
+        "vertaalden",
+        "vertaalte"
+       ],
+       "uitleg": "vertaald + e = vertaalde."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Ik eet als ontbijt een _ ei.",
+       "ww": "koken",
+       "antwoord": "gekookt",
+       "fout": [
+        "gekookte",
+        "gekookd"
+       ],
+       "uitleg": "Een het-woord met ‘een’: geen -e. een gekookt ei."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De _ fiets is teruggevonden.",
+       "ww": "stelen",
+       "antwoord": "gestolen",
+       "fout": [
+        "gestolene",
+        "gesteelde"
+       ],
+       "uitleg": "Het voltooid deelwoord eindigt op -en: dan blijft het gestolen."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "Voorzichtig met die _ vaas!",
+       "ww": "breken",
+       "antwoord": "gebroken",
+       "fout": [
+        "gebrokene",
+        "gebreekte"
+       ],
+       "uitleg": "Eindigt op -en: gebroken."
+      },
+      {
+       "type": "werkwoord",
+       "zin": "De _ kilometers staan in mijn app.",
+       "ww": "fietsen",
+       "antwoord": "gefietste",
+       "fout": [
+        "gefietsde",
+        "gefiets"
+       ],
+       "uitleg": "gefietst + e = gefietste."
+      }
+     ]
+    },
+    {
+     "id": "ww-tijden",
+     "titel": "Tijden herkennen",
+     "omschrijving": "Tegenwoordige, verleden en voltooide tijd",
+     "kleur": "#e5484d",
+     "uitleg": [
+      "Tegenwoordige tijd: het gebeurt nu (of straks).",
+      "Verleden tijd: het gebeurde al eerder. Eén werkwoord: fietste, liep.",
+      "Voltooide tijd: een hulpwerkwoord (heb, is, ben…) en een voltooid deelwoord: heeft gefietst."
+     ],
+     "oefeningen": [
+      {
+       "type": "kies",
+       "vraag": "‘Wij hebben de hele dag gefietst.’ In welke tijd staat deze zin?",
+       "antwoord": "Voltooide tijd",
+       "fout": [
+        "Tegenwoordige tijd",
+        "Verleden tijd"
+       ],
+       "uitleg": "Hulpwerkwoord hebben + voltooid deelwoord gefietst."
+      },
+      {
+       "type": "kies",
+       "vraag": "‘Hij fietste snel naar huis.’ In welke tijd staat deze zin?",
+       "antwoord": "Verleden tijd",
+       "fout": [
+        "Tegenwoordige tijd",
+        "Voltooide tijd"
+       ],
+       "uitleg": "Het gebeurde eerder, en er is geen hulpwerkwoord."
+      },
+      {
+       "type": "kies",
+       "vraag": "‘Morgen fiets ik naar oma.’ In welke tijd staat deze zin?",
+       "antwoord": "Tegenwoordige tijd",
+       "fout": [
+        "Verleden tijd",
+        "Voltooide tijd"
+       ],
+       "uitleg": "De persoonsvorm fiets staat in de tegenwoordige tijd."
+      },
+      {
+       "type": "kies",
+       "vraag": "‘De hond is weggelopen.’ In welke tijd staat deze zin?",
+       "antwoord": "Voltooide tijd",
+       "fout": [
+        "Verleden tijd",
+        "Tegenwoordige tijd"
+       ],
+       "uitleg": "Hulpwerkwoord is + voltooid deelwoord weggelopen."
+      },
+      {
+       "type": "kies",
+       "vraag": "‘Ik vond het een mooie film.’ In welke tijd staat deze zin?",
+       "antwoord": "Verleden tijd",
+       "fout": [
+        "Tegenwoordige tijd",
+        "Voltooide tijd"
+       ],
+       "uitleg": "vond = verleden tijd van vinden."
+      },
+      {
+       "type": "kies",
+       "vraag": "‘Wordt het morgen warm?’ In welke tijd staat deze zin?",
+       "antwoord": "Tegenwoordige tijd",
+       "fout": [
+        "Verleden tijd",
+        "Voltooide tijd"
+       ],
+       "uitleg": "wordt = tegenwoordige tijd."
+      },
+      {
+       "type": "kies",
+       "vraag": "Wat is de persoonsvorm in: ‘Gisteren heeft mijn broer de afwas gedaan.’",
+       "antwoord": "heeft",
+       "fout": [
+        "gedaan",
+        "broer"
+       ],
+       "uitleg": "Maak de zin vragend: Heeft mijn broer…? Het woord vooraan is de persoonsvorm."
+      },
+      {
+       "type": "kies",
+       "vraag": "Wat is de persoonsvorm in: ‘De kinderen speelden buiten.’",
+       "antwoord": "speelden",
+       "fout": [
+        "kinderen",
+        "buiten"
+       ],
+       "uitleg": "Vragend: Speelden de kinderen buiten?"
+      }
+     ]
+    },
+    {
+     "id": "cat-1-8",
+     "titel": "Categorie 1 t/m 8",
+     "omschrijving": "Hakwoord tot langermaakwoord",
+     "kleur": "#2f7cf6",
+     "uitleg": [
+      "1 Hakwoord: schrijf wat je hoort. Speciaal hakwoord: geen u ertussen (film).",
+      "2 Zingwoord: ng.  3 Luchtwoord: korte klank + cht.  4 Plankwoord: nk, niets ertussen.",
+      "5 Eer-oor-eur-eel: gewoon ee, oo, eu.  6 Aai-ooi-oei: schrijf i.  7 Eeuw-ieuw: denk aan de u.",
+      "8 Langermaakwoord: hoor je /t/ aan het eind? Maak het langer: hond → honden."
+     ],
+     "oefeningen": [
+      {
+       "type": "woord",
+       "woord": "film",
+       "zin": "We kijken vanavond een film.",
+       "cat": "1",
+       "fout": [
+        "fillum",
+        "fiellm"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "melk",
+       "zin": "Ik drink een glas melk.",
+       "cat": "1",
+       "fout": [
+        "mellek",
+        "melluk"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "wolk",
+       "zin": "Er schuift een wolk voor de zon.",
+       "cat": "1",
+       "fout": [
+        "wollek",
+        "wolluk"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "stoep",
+       "zin": "De kat zit op de stoep.",
+       "cat": "1",
+       "fout": []
+      },
+      {
+       "type": "woord",
+       "woord": "koning",
+       "zin": "De koning woont in een paleis.",
+       "cat": "2",
+       "fout": [
+        "konink",
+        "konig"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "slang",
+       "zin": "In de dierentuin zag ik een slang.",
+       "cat": "2",
+       "fout": [
+        "slank",
+        "slagn"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "lucht",
+       "zin": "De lucht is vandaag helemaal blauw.",
+       "cat": "3",
+       "fout": [
+        "lugt",
+        "luct"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "nacht",
+       "zin": "Uilen jagen in de nacht.",
+       "cat": "3",
+       "fout": [
+        "nagt",
+        "nakt"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "ligt",
+       "zin": "Het boek ligt op tafel.",
+       "cat": "3",
+       "fout": [
+        "licht",
+        "ligd"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "plank",
+       "zin": "Mijn pet ligt op de plank.",
+       "cat": "4",
+       "fout": [
+        "plangk",
+        "plang"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "drinken",
+       "zin": "Na de gym moet je veel drinken.",
+       "cat": "4",
+       "fout": [
+        "dringken",
+        "drinnken"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "kleur",
+       "zin": "Wat is jouw lievelingskleur?",
+       "cat": "5",
+       "fout": [
+        "kleuer",
+        "kleuhr"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "spoor",
+       "zin": "De trein rijdt over het spoor.",
+       "cat": "5",
+       "fout": [
+        "spoer",
+        "spor"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "geel",
+       "zin": "Een banaan is geel.",
+       "cat": "5",
+       "fout": [
+        "gel",
+        "geil"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "haai",
+       "zin": "Een haai heeft scherpe tanden.",
+       "cat": "6",
+       "fout": [
+        "haaj",
+        "haay"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "mooi",
+       "zin": "Wat een mooi schilderij!",
+       "cat": "6",
+       "fout": [
+        "mooj",
+        "mooie"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "groei",
+       "zin": "Ik zit midden in de groei.",
+       "cat": "6",
+       "fout": [
+        "groej",
+        "groeij"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "sneeuw",
+       "zin": "In de winter valt er sneeuw.",
+       "cat": "7",
+       "fout": [
+        "sneew",
+        "sneeu"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "nieuw",
+       "zin": "Ik heb een nieuw schrift.",
+       "cat": "7",
+       "fout": [
+        "niew",
+        "nieu"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "leeuw",
+       "zin": "De leeuw is de koning van de dieren.",
+       "cat": "7",
+       "fout": [
+        "leew",
+        "leeu"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "hond",
+       "zin": "De hond blaft naar de postbode.",
+       "cat": "8",
+       "fout": [
+        "hont",
+        "hondt"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "paard",
+       "zin": "Zij rijdt elke week op een paard.",
+       "cat": "8",
+       "fout": [
+        "paart",
+        "paardt"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "brood",
+       "zin": "Ik eet brood met kaas.",
+       "cat": "8",
+       "fout": [
+        "broot",
+        "broodt"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "web",
+       "zin": "De spin maakt een web.",
+       "cat": "8",
+       "fout": [
+        "wep",
+        "webb"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cat-9-17",
+     "titel": "Categorie 9 t/m 17",
+     "omschrijving": "Voorvoegsel tot t(s)iewoord",
+     "kleur": "#14a06a",
+     "uitleg": [
+      "9 Voorvoegsel: be-, ge-, ver-: schrijf e.  10 Klankgroepen: korte klank dubbel, lange klank enkel. Stoffelijk: -en.",
+      "11 Verkleinwoord: grondwoord + je/tje/pje/etje/kje.  12 Achtervoegsel: -ig, -lijk.",
+      "13 Kilowoord: je hoort ie, schrijf i.  14 ’s avonds.  15 Centwoord: c als s.",
+      "16 Apostrof-s: auto’s, oma’s fiets.  17 T(s)iewoord: tie."
+     ],
+     "oefeningen": [
+      {
+       "type": "woord",
+       "woord": "gebak",
+       "zin": "Bij de koffie eten we gebak.",
+       "cat": "9",
+       "fout": [
+        "gubak",
+        "gibak"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "verhaal",
+       "zin": "De juf leest een spannend verhaal voor.",
+       "cat": "9",
+       "fout": [
+        "vurhaal",
+        "verhal"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "bezoek",
+       "zin": "Oma komt op bezoek.",
+       "cat": "9",
+       "fout": [
+        "buzoek",
+        "bezoeck"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "bakker",
+       "zin": "De bakker bakt vers brood.",
+       "cat": "10",
+       "fout": [
+        "baker",
+        "bakkr"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "bomen",
+       "zin": "In het bos staan hoge bomen.",
+       "cat": "10",
+       "fout": [
+        "boomen",
+        "bommen"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "lepel",
+       "zin": "Ik eet mijn soep met een lepel.",
+       "cat": "10",
+       "fout": [
+        "leepel",
+        "leppel"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "kikker",
+       "zin": "De kikker springt in de sloot.",
+       "cat": "10",
+       "fout": [
+        "kiker",
+        "kieker"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "houten",
+       "zin": "We zitten aan een houten tafel.",
+       "cat": "10b",
+       "fout": [
+        "houte",
+        "hauten"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "gouden",
+       "zin": "De winnaar krijgt een gouden medaille.",
+       "cat": "10b",
+       "fout": [
+        "goude",
+        "gauden"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "balletje",
+       "zin": "De hond speelt met een balletje.",
+       "cat": "11",
+       "fout": [
+        "baltje",
+        "baletje"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "autootje",
+       "zin": "Mijn broertje speelt met een autootje.",
+       "cat": "11",
+       "fout": [
+        "autotje",
+        "autoatje"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "koninkje",
+       "zin": "In het sprookje woonde een klein koninkje.",
+       "cat": "11",
+       "fout": [
+        "koningkje",
+        "koningje"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "boompje",
+       "zin": "In de tuin staat een klein boompje.",
+       "cat": "11",
+       "fout": [
+        "boomtje",
+        "boompjen"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "gezellig",
+       "zin": "Het was een gezellig feest.",
+       "cat": "12",
+       "fout": [
+        "gezellug",
+        "gezelig"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "vrolijk",
+       "zin": "Zij zingt een vrolijk liedje.",
+       "cat": "12",
+       "fout": [
+        "vroluk",
+        "vrolek"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "kilo",
+       "zin": "Ik koop een kilo appels.",
+       "cat": "13",
+       "fout": [
+        "kielo",
+        "killo"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "piloot",
+       "zin": "De piloot landt het vliegtuig.",
+       "cat": "13",
+       "fout": [
+        "pieloot",
+        "pilood"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "'s avonds",
+       "zin": "'s Avonds lees ik in bed.",
+       "cat": "14",
+       "fout": [
+        "s'avonds",
+        "savonds"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "'s morgens",
+       "zin": "'s Morgens eet ik een boterham.",
+       "cat": "14",
+       "fout": [
+        "s'morgens",
+        "smorgens"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "cirkel",
+       "zin": "Teken een cirkel op je blad.",
+       "cat": "15",
+       "fout": [
+        "sirkel",
+        "cierkel"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "citroen",
+       "zin": "Een citroen is zuur.",
+       "cat": "15",
+       "fout": [
+        "sitroen",
+        "citroenn"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "pizza's",
+       "zin": "We bestellen twee pizza's.",
+       "cat": "16",
+       "fout": [
+        "pizzas",
+        "pizza'tjes"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "baby's",
+       "zin": "In het ziekenhuis liggen drie baby's.",
+       "cat": "16",
+       "fout": [
+        "babys",
+        "baby'es"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "politie",
+       "zin": "De politie regelt het verkeer.",
+       "cat": "17",
+       "fout": [
+        "polietsie",
+        "politsie"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "vakantie",
+       "zin": "In de vakantie gaan we kamperen.",
+       "cat": "17",
+       "fout": [
+        "vakansie",
+        "vakantsie"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cat-18-27",
+     "titel": "Categorie 18 t/m 27",
+     "omschrijving": "Colawoord tot Griekse-y-woord",
+     "kleur": "#ff6a1f",
+     "uitleg": [
+      "18 Colawoord: c als k.  19 Isch-woord.  20 Taxiwoord: x.",
+      "21 Chefwoord: ch als sj.  22 Theewoord: th.  23 Caféwoord: é.",
+      "24 Cadeauwoord: eau.  25 Routewoord: ou als oe.  26 Garagewoord: g als zj.  27 Griekse y."
+     ],
+     "oefeningen": [
+      {
+       "type": "woord",
+       "woord": "camping",
+       "zin": "We slapen op een camping in Frankrijk.",
+       "cat": "18",
+       "fout": [
+        "kamping",
+        "campink"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "computer",
+       "zin": "Ik maak mijn werkstuk op de computer.",
+       "cat": "18",
+       "fout": [
+        "kompjoeter",
+        "computter"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "logisch",
+       "zin": "Dat antwoord is logisch.",
+       "cat": "19",
+       "fout": [
+        "logies",
+        "logiesch"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "fantastisch",
+       "zin": "Het schoolkamp was fantastisch.",
+       "cat": "19",
+       "fout": [
+        "fantasties",
+        "fantastiesch"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "taxi",
+       "zin": "We nemen een taxi naar het station.",
+       "cat": "20",
+       "fout": [
+        "taksi",
+        "tacksi"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "examen",
+       "zin": "Mijn zus heeft morgen examen.",
+       "cat": "20",
+       "fout": [
+        "eksamen",
+        "exsamen"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "machine",
+       "zin": "Die machine maakt veel lawaai.",
+       "cat": "21",
+       "fout": [
+        "masjine",
+        "machiene"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "douche",
+       "zin": "Na het sporten ga ik onder de douche.",
+       "cat": "21",
+       "fout": [
+        "doesj",
+        "douse"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "thee",
+       "zin": "Wil je een kopje thee?",
+       "cat": "22",
+       "fout": [
+        "tee",
+        "thé"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "apotheek",
+       "zin": "Mama haalt medicijnen bij de apotheek.",
+       "cat": "22",
+       "fout": [
+        "apoteek",
+        "apotheck"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "café",
+       "zin": "Op de hoek zit een klein café.",
+       "cat": "23",
+       "fout": [
+        "cafee",
+        "kafee"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "comité",
+       "zin": "Het comité regelt het feest.",
+       "cat": "23",
+       "fout": [
+        "comitee",
+        "komitee"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "cadeau",
+       "zin": "Ik krijg een cadeau voor mijn verjaardag.",
+       "cat": "24",
+       "fout": [
+        "kado",
+        "cado"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "bureau",
+       "zin": "Mijn schriften liggen op mijn bureau.",
+       "cat": "24",
+       "fout": [
+        "buro",
+        "bureaux"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "route",
+       "zin": "Welke route nemen we naar huis?",
+       "cat": "25",
+       "fout": [
+        "roete",
+        "rout"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "souvenir",
+       "zin": "Ik neem een souvenir mee uit Spanje.",
+       "cat": "25",
+       "fout": [
+        "soevenier",
+        "suvenir"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "garage",
+       "zin": "De auto staat in de garage.",
+       "cat": "26",
+       "fout": [
+        "garaasje",
+        "garazje"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "bagage",
+       "zin": "Onze bagage past niet in de kofferbak.",
+       "cat": "26",
+       "fout": [
+        "bagaasje",
+        "bagazje"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "pony",
+       "zin": "Mijn nichtje rijdt op een pony.",
+       "cat": "27",
+       "fout": [
+        "ponie",
+        "ponny"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "gym",
+       "zin": "Op dinsdag hebben we gym.",
+       "cat": "27",
+       "fout": [
+        "gim",
+        "jim"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "symbool",
+       "zin": "Een hartje is een symbool voor liefde.",
+       "cat": "27",
+       "fout": [
+        "simbool",
+        "symbol"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "cat-28-35",
+     "titel": "Categorie 28 t/m 35",
+     "omschrijving": "Tremawoord tot Latijns voorvoegsel",
+     "kleur": "#a24de0",
+     "uitleg": [
+      "28 Tremawoord: puntjes op de tweede klinker (ruïne).  29 Airwoord: air.  30 Leenwoord: zoals in de andere taal.",
+      "31 Koppelteken bij klinkerbotsing in een samenstelling (zee-egel).  32 Trottoirwoord: oir.",
+      "33 Tussen-e(n): meervoud op -en? Dan -en (pannenkoek). Anders -e (zonnebloem).",
+      "34 Trema-meervoud: zeeën, knieën (niet bij bacteriën).  35 Latijns voorvoegsel: ab, ad, ob, sub."
+     ],
+     "oefeningen": [
+      {
+       "type": "woord",
+       "woord": "ruïne",
+       "zin": "Op de heuvel staat de ruïne van een kasteel.",
+       "cat": "28",
+       "fout": [
+        "ruine",
+        "ruïene"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "egoïst",
+       "zin": "Een egoïst denkt alleen aan zichzelf.",
+       "cat": "28",
+       "fout": [
+        "egoist",
+        "egooïst"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "populair",
+       "zin": "Dat spel is heel populair.",
+       "cat": "29",
+       "fout": [
+        "populèr",
+        "populer"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "militair",
+       "zin": "Mijn oom werkt als militair.",
+       "cat": "29",
+       "fout": [
+        "militèr",
+        "militer"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "weekend",
+       "zin": "In het weekend slaap ik uit.",
+       "cat": "30",
+       "fout": [
+        "wiekend",
+        "weekent"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "croissant",
+       "zin": "Op zondag eet ik een croissant.",
+       "cat": "30",
+       "fout": [
+        "kroessant",
+        "croisant"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "zee-egel",
+       "zin": "Pas op voor de zee-egel op het strand.",
+       "cat": "31",
+       "fout": [
+        "zeeëgel",
+        "zeeegel"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "auto-ongeluk",
+       "zin": "Gelukkig raakte niemand gewond bij het auto-ongeluk.",
+       "cat": "31",
+       "fout": [
+        "autoongeluk",
+        "autoöngeluk"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "zonne-energie",
+       "zin": "Ons huis draait op zonne-energie.",
+       "cat": "31",
+       "fout": [
+        "zonneënergie",
+        "zonneenergie"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "trottoir",
+       "zin": "Fiets niet op het trottoir.",
+       "cat": "32",
+       "fout": [
+        "trottwaar",
+        "trotoir"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "pannenkoek",
+       "zin": "Ik eet een pannenkoek met stroop.",
+       "cat": "33",
+       "fout": [
+        "pannekoek",
+        "pankoek"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "zonnebloem",
+       "zin": "De zonnebloem draait naar de zon.",
+       "cat": "33",
+       "fout": [
+        "zonnenbloem",
+        "zonbloem"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "kippensoep",
+       "zin": "Als ik ziek ben, eet ik kippensoep.",
+       "cat": "33",
+       "fout": [
+        "kippesoep",
+        "kipsoep"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "zeeën",
+       "zin": "Er zijn veel zeeën op de wereld.",
+       "cat": "34",
+       "fout": [
+        "zeeen",
+        "zeeëen"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "knieën",
+       "zin": "Na de val deden mijn knieën pijn.",
+       "cat": "34",
+       "fout": [
+        "knieen",
+        "knien"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "bacteriën",
+       "zin": "Was je handen tegen bacteriën.",
+       "cat": "34",
+       "fout": [
+        "bacterieën",
+        "bacterien"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "absurd",
+       "zin": "Dat is een absurd verhaal.",
+       "cat": "35",
+       "fout": [
+        "apsurd",
+        "absurt"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "advies",
+       "zin": "De dokter geeft me een goed advies.",
+       "cat": "35",
+       "fout": [
+        "atvies",
+        "advis"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "object",
+       "zin": "Wat is dat vreemde object in de lucht?",
+       "cat": "35",
+       "fout": [
+        "opject",
+        "objekt"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "extra-regels",
+     "titel": "Extra regels",
+     "omschrijving": "ei/ij, au/ou, uw, -eren, te/ste, gids-woorden",
+     "kleur": "#e09a00",
+     "uitleg": [
+      "Ei of ij, au of ou: dat moet je leren. Twijfel? Zoek het op.",
+      "Uw-woord: duw, ruw, zwaluw.",
+      "-eren, -elen, -enen: twee keer e (luisteren, wandelen, tekenen).",
+      "Grondwoord + te of ste: hoog → hoogte, mooi → mooiste.",
+      "Gids-woorden: je hoort t, je schrijft d (gids, steeds, sinds)."
+     ],
+     "oefeningen": [
+      {
+       "type": "woord",
+       "woord": "trein",
+       "zin": "De trein vertrekt om acht uur.",
+       "cat": "ei",
+       "fout": [
+        "trijn"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "prijs",
+       "zin": "Ik heb een prijs gewonnen!",
+       "cat": "ei",
+       "fout": [
+        "preis"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "saus",
+       "zin": "Wil je saus bij je patat?",
+       "cat": "au",
+       "fout": [
+        "sous"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "goud",
+       "zin": "De ring is van goud.",
+       "cat": "au",
+       "fout": [
+        "gaud",
+        "gout"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "zwaluw",
+       "zin": "Een zwaluw vliegt laag over het water.",
+       "cat": "uw",
+       "fout": [
+        "zwaluuw",
+        "zwalu"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "duwen",
+       "zin": "Je mag niet duwen in de rij.",
+       "cat": "uw",
+       "fout": [
+        "duuwen",
+        "dujen"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "luisteren",
+       "zin": "Goed luisteren naar de juf!",
+       "cat": "eren",
+       "fout": [
+        "luistren",
+        "luisturen"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "wandelen",
+       "zin": "Op zondag gaan we wandelen.",
+       "cat": "eren",
+       "fout": [
+        "wandlen",
+        "wandulen"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "tekenen",
+       "zin": "Ik kan goed tekenen.",
+       "cat": "eren",
+       "fout": [
+        "teknen",
+        "tekunen"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "hoogte",
+       "zin": "Het vliegtuig vliegt op grote hoogte.",
+       "cat": "te",
+       "fout": [
+        "hoochte",
+        "hooggte"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "mooiste",
+       "zin": "Dit is de mooiste tekening van de klas.",
+       "cat": "te",
+       "fout": [
+        "moiste",
+        "mooisste"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "gids",
+       "zin": "Een gids laat ons het museum zien.",
+       "cat": "gids",
+       "fout": [
+        "gits",
+        "gidts"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "steeds",
+       "zin": "Het wordt steeds kouder.",
+       "cat": "gids",
+       "fout": [
+        "steets",
+        "steedts"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "sinds",
+       "zin": "Ik woon hier sinds mijn vierde.",
+       "cat": "gids",
+       "fout": [
+        "sints",
+        "sindts"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "rek": {
+   "naam": "Rekenen",
+   "units": [
+    {
+     "id": "wig-vermenigvuldigen",
+     "titel": "Cijferend vermenigvuldigen",
+     "omschrijving": "Blok nu · doel 1: sommen als 22 × 64, 65 × 36 en 6 × 346",
+     "kleur": "#2f7cf6",
+     "generator": "mul",
+     "nieuw": true,
+     "uitleg": [
+      "Cijferend: zet de getallen onder elkaar. Vermenigvuldig eerst met de eenheden, dan met de tientallen (schrijf een 0 op de eenhedenplek), en tel op.",
+      "Kolomsgewijs: splits de getallen. 22 × 64 = 20 × 64 + 2 × 64 = 1.280 + 128 = 1.408.",
+      "6 × 346 = 6 × 300 + 6 × 40 + 6 × 6 = 1.800 + 240 + 36 = 2.076.",
+      "Schat eerst: 48 × 52 is ongeveer 50 × 50 = 2.500. Klopt je antwoord ongeveer?"
+     ],
+     "oefeningen": []
+    },
+    {
+     "id": "wig-delen",
+     "titel": "Kolomsgewijs delen",
+     "omschrijving": "Blok nu · doel 2: delen met grote happen",
+     "kleur": "#14a06a",
+     "generator": "div",
+     "nieuw": true,
+     "uitleg": [
+      "Kolomsgewijs delen: haal steeds een grote hap weg. Bij 864 : 24 eerst 10 × 24 = 240, nog eens, en nog eens…",
+      "Tel aan het eind alle happen op. Dat is je antwoord.",
+      "Controleer met keer: 36 × 24 = 864.",
+      "Blijft er een rest over? Kijk in de vraag wat je met de rest moet doen. Soms heb je nog een extra bus of doos nodig."
+     ],
+     "oefeningen": []
+    },
+    {
+     "id": "wig-breuk-delen",
+     "titel": "Delen door een breuk",
+     "omschrijving": "Blok nu · doel 3: breuken en gemengde getallen delen door een breuk",
+     "kleur": "#ff6a1f",
+     "generator": "fdiv",
+     "nieuw": true,
+     "uitleg": [
+      "4 : ¼ betekent: hoe vaak past ¼ in 4? In 1 past ¼ vier keer, dus in 4 past ¼ zestien keer.",
+      "6 : ¾: ¼ past 24 keer in 6. ¾ is drie keer zo groot, dus 24 : 3 = 8.",
+      "2½ : ½: ½ past 5 keer in 2½.",
+      "¾ : ⅛: maak de noemers gelijk. ¾ = 6/8, dus ⅛ past er 6 keer in."
+     ],
+     "oefeningen": []
+    },
+    {
+     "id": "wig-komma-delen",
+     "titel": "Delen met kommagetallen",
+     "omschrijving": "Blok nu · doel 4: 3,5 : 0,5 met verhoudingen, 16,2 : 3 met splitsen",
+     "kleur": "#a24de0",
+     "generator": "kdiv",
+     "nieuw": true,
+     "uitleg": [
+      "3,5 : 0,5: maak beide getallen 10 keer zo groot. 35 : 5 = 7. De uitkomst blijft hetzelfde.",
+      "16,2 : 3: splits in 15 : 3 = 5 en 1,2 : 3 = 0,4. Samen 5,4.",
+      "18,6 kg : 3 = 18 : 3 + 0,6 : 3 = 6 + 0,2 = 6,2 kg."
+     ],
+     "oefeningen": []
+    },
+    {
+     "id": "wig-gewicht",
+     "titel": "Maten voor gewicht",
+     "omschrijving": "Blok nu · doel 5: herleiden en rekenen met prijzen en gewichten",
+     "kleur": "#e09a00",
+     "generator": "gew",
+     "nieuw": true,
+     "uitleg": [
+      "kg → hg → dag → g → dg → cg → mg: elke stap 10 keer zo klein.",
+      "1 ton = 1.000 kg. 1 kg = 1.000 g. 1 g = 1.000 mg.",
+      "Prijzen en gewichten: maak een verhoudingstabel. 250 g kost € 2,00, dus 1.000 g kost 4 × € 2,00 = € 8,00.",
+      "Schat eerst: is het antwoord meer of minder dan de prijs per kilo?"
+     ],
+     "oefeningen": []
+    },
+    {
+     "id": "wig-zon",
+     "titel": "De zon en de zonnewijzer",
+     "omschrijving": "Blok nu · meetkunde: zonnestand en schaduw",
+     "kleur": "#ec4899",
+     "nieuw": true,
+     "uitleg": [
+      "De zon komt op in het oosten, staat rond het middaguur in het zuiden en gaat onder in het westen.",
+      "Een schaduw valt altijd aan de andere kant dan de zon.",
+      "Hoe hoger de zon, hoe korter de schaduw. In de zomer staat de zon hoger dan in de winter.",
+      "Een zonnewijzer gebruikt de schaduw van een staaf om de tijd aan te wijzen."
+     ],
+     "oefeningen": [
+      {
+       "type": "kies",
+       "vraag": "Waar komt de zon op?",
+       "antwoord": "In het oosten",
+       "fout": [
+        "In het westen",
+        "In het noorden"
+       ],
+       "uitleg": "De zon komt op in het oosten en gaat onder in het westen."
+      },
+      {
+       "type": "kies",
+       "vraag": "Waar staat de zon in Nederland rond het middaguur?",
+       "antwoord": "In het zuiden",
+       "fout": [
+        "In het noorden",
+        "In het oosten"
+       ],
+       "uitleg": "Rond het middaguur staat de zon in Nederland in het zuiden, op haar hoogste punt van de dag."
+      },
+      {
+       "type": "kies",
+       "vraag": "Wanneer is je schaduw het kortst?",
+       "antwoord": "Rond het middaguur",
+       "fout": [
+        "Vroeg in de ochtend",
+        "Vlak voor zonsondergang"
+       ],
+       "uitleg": "Dan staat de zon het hoogst. Hoe hoger de zon, hoe korter de schaduw."
+      },
+      {
+       "type": "kies",
+       "vraag": "Het is ’s ochtends. De zon staat in het oosten. Welke kant wijst je schaduw op?",
+       "antwoord": "Naar het westen",
+       "fout": [
+        "Naar het oosten",
+        "Naar het zuiden"
+       ],
+       "uitleg": "Een schaduw valt aan de andere kant dan de zon."
+      },
+      {
+       "type": "kies",
+       "vraag": "Rond het middaguur staat de zon in het zuiden. Welke kant wijst de schaduw op?",
+       "antwoord": "Naar het noorden",
+       "fout": [
+        "Naar het zuiden",
+        "Naar het oosten"
+       ],
+       "uitleg": "Tegenover het zuiden ligt het noorden."
+      },
+      {
+       "type": "kies",
+       "vraag": "Wanneer is je schaduw om 12 uur ’s middags het langst?",
+       "antwoord": "In de winter",
+       "fout": [
+        "In de zomer",
+        "Dat is altijd even lang"
+       ],
+       "uitleg": "In de winter staat de zon lager aan de hemel. Een lage zon geeft een lange schaduw."
+      },
+      {
+       "type": "kies",
+       "vraag": "Wanneer werkt een zonnewijzer niet?",
+       "antwoord": "Als het bewolkt is",
+       "fout": [
+        "In de zomer",
+        "Als het waait"
+       ],
+       "uitleg": "Zonder zon is er geen schaduw, en dus kun je niets aflezen."
+      },
+      {
+       "type": "kies",
+       "vraag": "Waarom beweegt de schaduw van een zonnewijzer in de loop van de dag?",
+       "antwoord": "Omdat de stand van de zon verandert",
+       "fout": [
+        "Omdat de zonnewijzer draait",
+        "Omdat de schaduw groeit"
+       ],
+       "uitleg": "De zon lijkt over de hemel te bewegen, omdat de aarde draait. Daardoor schuift de schaduw mee."
+      },
+      {
+       "type": "kies",
+       "vraag": "In welk seizoen zijn de dagen in Nederland het langst?",
+       "antwoord": "In de zomer",
+       "fout": [
+        "In de winter",
+        "In de herfst"
+       ],
+       "uitleg": "In de zomer komt de zon vroeg op en gaat ze laat onder."
+      },
+      {
+       "type": "kies",
+       "vraag": "De schaduw van een boom wordt in de middag steeds langer. Wat gebeurt er met de zon?",
+       "antwoord": "De zon zakt lager",
+       "fout": [
+        "De zon komt hoger",
+        "De zon staat stil"
+       ],
+       "uitleg": "Hoe lager de zon, hoe langer de schaduw."
+      }
+     ]
+    },
+    {
+     "id": "wig-pi",
+     "titel": "Eureka: het getal pi",
+     "omschrijving": "Blok nu · extra: omtrek en diameter van een cirkel",
+     "kleur": "#e5484d",
+     "generator": "pi",
+     "nieuw": true,
+     "uitleg": [
+      "Bij elke cirkel is de omtrek ongeveer 3,14 keer zo groot als de diameter. Dat getal heet pi (π).",
+      "Omtrek = π × diameter. Een cirkel met een diameter van 10 cm heeft een omtrek van ongeveer 31,4 cm.",
+      "De straal is de helft van de diameter.",
+      "Weet je de omtrek? Dan is de diameter: omtrek : 3,14."
+     ],
+     "oefeningen": []
+    },
+    {
+     "id": "rek-getallen",
+     "titel": "Grote getallen",
+     "omschrijving": "Afronden, plaatswaarde en cijferen",
+     "kleur": "#2f7cf6",
+     "generator": "big",
+     "uitleg": [
+      "Bij afronden kijk je naar het cijfer rechts van de plek waarop je afrondt: 5 of meer, dan naar boven.",
+      "Splits lastige keersommen: 36 × 25 = 30 × 25 + 6 × 25.",
+      "Een miljoen = 1.000.000 (zes nullen). Een miljard heeft er negen."
+     ],
+     "oefeningen": []
+    },
+    {
+     "id": "rek-breuken",
+     "titel": "Breuken",
+     "omschrijving": "Deel van een hoeveelheid, vereenvoudigen, optellen",
+     "kleur": "#ff6a1f",
+     "generator": "frac",
+     "uitleg": [
+      "¾ deel van 80: eerst ¼ (80 : 4 = 20), dan × 3 = 60.",
+      "Vereenvoudigen: deel teller en noemer door hetzelfde getal. 12/16 = 3/4.",
+      "Optellen met verschillende noemers: maak eerst de noemers gelijk."
+     ],
+     "oefeningen": []
+    },
+    {
+     "id": "rek-komma",
+     "titel": "Kommagetallen",
+     "omschrijving": "Rekenen met komma’s, × en : 10, 100, 1000",
+     "kleur": "#14a06a",
+     "generator": "dec",
+     "uitleg": [
+      "× 10, 100, 1000: komma 1, 2 of 3 plaatsen naar rechts.",
+      "Bij optellen en aftrekken zet je de komma’s onder elkaar.",
+      "0,5 is groter dan 0,45: vergelijk eerst de tienden."
+     ],
+     "oefeningen": []
+    },
+    {
+     "id": "rek-procenten",
+     "titel": "Procenten",
+     "omschrijving": "Procent van, korting, breuk naar procent",
+     "kleur": "#a24de0",
+     "generator": "pct",
+     "uitleg": [
+      "10% = delen door 10. 25% = delen door 4. 50% = de helft.",
+      "Korting: reken het kortingsbedrag uit en haal het van de prijs af.",
+      "¾ = 75%, ⅕ = 20%, ⅛ = 12,5%."
+     ],
+     "oefeningen": []
+    },
+    {
+     "id": "rek-verhoudingen",
+     "titel": "Verhoudingen",
+     "omschrijving": "Verhoudingstabel, schaal en snelheid",
+     "kleur": "#e5484d",
+     "generator": "ver",
+     "uitleg": [
+      "Verhoudingstabel: reken eerst terug naar 1, dan naar wat je zoekt.",
+      "Schaal 1 : 100.000 betekent: 1 cm op de kaart is 1 km in het echt.",
+      "80 km per uur: in een half uur kom je 40 km ver."
+     ],
+     "oefeningen": []
+    },
+    {
+     "id": "rek-meten",
+     "titel": "Meten en tijd",
+     "omschrijving": "Maten omrekenen, tijdsduur, omtrek en oppervlakte",
+     "kleur": "#e09a00",
+     "generator": "met",
+     "uitleg": [
+      "km → hm → dam → m: elke stap × 10.",
+      "1 liter = 10 dl = 100 cl = 1000 ml.",
+      "Oppervlakte = lengte × breedte (m²). Omtrek = alle zijden opgeteld (m)."
+     ],
+     "oefeningen": []
+    }
+   ]
+  }
+ }
 }
