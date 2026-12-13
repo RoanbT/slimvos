@@ -78,7 +78,7 @@ declare k public.klassen; c text;
 begin
   if auth.uid() is null then raise exception 'niet ingelogd'; end if;
   loop
-    c := upper(substr(translate(encode(extensions.gen_random_bytes(6), 'base64'), '+/=0O1Il', ''), 1, 5));
+    c := substr(translate(upper(encode(extensions.gen_random_bytes(8), 'base64')), '+/=0O1IL', ''), 1, 5);
     exit when char_length(c) = 5 and not exists (select 1 from public.klassen where code = c);
   end loop;
   insert into public.klassen (leraar, naam, code) values (auth.uid(), trim(p_naam), c) returning * into k;

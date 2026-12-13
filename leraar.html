@@ -51,6 +51,16 @@ td.n{font-variant-numeric:tabular-nums}
 #modal{position:fixed;inset:0;background:rgba(10,15,25,.55);display:grid;place-items:center;padding:16px}
 #modal[hidden]{display:none}
 .mbox{background:var(--bg);border-radius:20px;max-width:460px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;gap:8px;margin:-4px 0 18px;flex-wrap:wrap}
+.tab{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:900}
+.tab.on{border-color:var(--fox);color:var(--fox)}
+select{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink);min-height:44px}
+.les{border-top:2px solid var(--line)}
+.lesk{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;width:100%;text-align:left;background:none;border:0;padding:12px 4px}
+.dots{display:flex;flex-wrap:wrap;gap:4px}.dots i{width:14px;height:14px;border-radius:50%;display:block}.dots i.g{background:var(--ok)}.dots i.f{background:var(--bad)}
+.st{font-weight:900}.st.b{color:var(--gem)}.st.k{color:var(--ok)}.st.s{color:var(--mute)}
+table.ant td.w{white-space:normal;min-width:240px}
+.chip{border:2px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
 @media print{header,.wrap>aside,.noprint{display:none!important}.wrap{display:block;padding:0}.box{border:0;padding:0}.card{border:2px dashed #999}}
 </style>
 </head>
@@ -65,7 +75,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const CFG=window.SLIMVOS||{};
 const FOX='<svg viewBox="0 0 100 100"><path d="M18 14 46 36 20 56z" fill="#f2731d"/><path d="M82 14 54 36 80 56z" fill="#f2731d"/><ellipse cx="50" cy="60" rx="33" ry="28" fill="#f2731d"/><path d="M17 62Q28 88 50 90 72 88 83 62 66 72 50 67 34 72 17 62z" fill="#fff"/><circle cx="38" cy="56" r="6" fill="#1b1b2f"/><circle cx="62" cy="56" r="6" fill="#1b1b2f"/><ellipse cx="50" cy="70" rx="5.5" ry="4" fill="#1b1b2f"/></svg>';
 const CHN={vos:'Vos',ping:'Pinguïn',panda:'Panda',lama:'Lama',robot:'Robot',octo:'Octopus',haai:'Haai',axo:'Axolotl',een:'Eenhoorn',draak:'Draak',beer:'IJsbeer'};
-let SES=null,KL=[],cur=null,LL=[],newCards=[];
+let SES=null,KL=[],cur=null,LL=[],newCards=[],view='leerlingen',LV={range:'vandaag',les:[],ant:{},open:new Set(),wie:'',t:null,laatst:null},COL=[];
 try{SES=JSON.parse(sessionStorage.getItem('slimvos-leraar')||'null')}catch(e){}
 const keep=()=>{try{sessionStorage.setItem('slimvos-leraar',JSON.stringify(SES))}catch(e){}};
 
@@ -104,8 +114,8 @@ function render(){
  <div class="wrap"><aside><h2 style="font-size:20px;margin-bottom:10px">Klassen</h2><div class="klassen">${KL.map(x=>`<button class="kl ${x.id===cur?'on':''}" data-k="${x.id}">${esc(x.naam)}<small>${esc(x.code)}</small></button>`).join('')||'<p class="small">Nog geen klassen.</p>'}</div>
  <form id="nk" style="margin-top:16px"><label for="kn">Nieuwe klas</label><div class="row"><input id="kn" maxlength="40" placeholder="bijv. Groep 8b" required style="flex:1"><button class="btn sm">Maak</button></div></form></aside>
  <main>${k?klasHTML(k):'<div class="box"><h2>Welkom!</h2><p>Maak links een klas aan. Je krijgt dan een klascode. Daarna voeg je de leerlingen toe met een bijnaam, en Slimvos maakt voor iedereen een pincode.</p></div>'}</main></div>`;
- $('#out').onclick=()=>{SES=null;keep();render()};
- document.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{cur=b.dataset.k;newCards=[];await loadLL();render()});
+ $('#out').onclick=()=>{stopLive();SES=null;keep();render()};
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{cur=b.dataset.k;newCards=[];stopLive();view='leerlingen';await loadLL();render()});
  $('#nk').onsubmit=async e=>{e.preventDefault();try{const r=await rpc('leraar_klas_maken',{p_naam:$('#kn').value});await loadKl();cur=r.id;LL=[];newCards=[];render()}catch(x){alertBox(x.message)}};
  if(k)bindKlas(k);
 }
@@ -114,16 +124,69 @@ function stats(l){const d=l.data||{};const t=new Date();const ds=x=>x.getFullYea
  return{xp:d.xp||0,st,les,owned:(d.owned||[]).length,gems:d.gems||0}}
 function klasHTML(k){
  return`<div class="box"><div class="row" style="justify-content:space-between"><div><h1 style="font-size:28px">${esc(k.naam)}</h1><p class="small" style="margin:4px 0 0">Klascode voor het inloggen</p><div class="code">${esc(k.code)}</div></div><button class="btn bad sm noprint" id="delk">Klas verwijderen</button></div></div>
- ${newCards.length?`<div class="box"><div class="row noprint" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:20px">Nieuwe inlogkaartjes</h2><button class="btn sm" id="pr">Printen</button></div><p class="small noprint">Schrijf de pincodes op of print ze nu. Ze worden versleuteld opgeslagen en zijn hierna niet meer te zien. Kwijt? Maak dan een nieuwe pincode.</p><div class="cards">${newCards.map(c=>`<div class="card"><span class="small">Slimvos · klascode</span><b>${esc(k.code)}</b><span class="small">Bijnaam</span><b>${esc(c.n)}</b><span class="small">Pincode</span><div class="pin">${esc(c.p)}</div></div>`).join('')}</div></div>`:''}
+<div class="tabs noprint" role="tablist">${[['leerlingen','Leerlingen'],['live','Live meekijken'],['collegas','Collega’s']].map(t=>`<button role="tab" aria-selected="${view===t[0]}" class="tab ${view===t[0]?'on':''}" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>
+ ${view==='live'?liveHTML():view==='collegas'?colHTML(k):''}${view!=='leerlingen'?'':` ${newCards.length?`<div class="box"><div class="row noprint" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:20px">Nieuwe inlogkaartjes</h2><button class="btn sm" id="pr">Printen</button></div><p class="small noprint">Schrijf de pincodes op of print ze nu. Ze worden versleuteld opgeslagen en zijn hierna niet meer te zien. Kwijt? Maak dan een nieuwe pincode.</p><div class="cards">${newCards.map(c=>`<div class="card"><span class="small">Slimvos · klascode</span><b>${esc(k.code)}</b><span class="small">Bijnaam</span><b>${esc(c.n)}</b><span class="small">Pincode</span><div class="pin">${esc(c.p)}</div></div>`).join('')}</div></div>`:''}
  <div class="box noprint"><h2 style="font-size:20px">Leerlingen toevoegen</h2><p class="small">Eén bijnaam per regel, maximaal 16 tekens. Gebruik geen achternamen.</p><textarea id="nm" rows="5" placeholder="Vosje12&#10;Sterretje&#10;Kaasje"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="add">Toevoegen en pincodes maken</button><span class="small" id="addm"></span></div></div>
  <div class="box noprint"><div class="row" style="justify-content:space-between"><h2 style="font-size:20px">Voortgang (${LL.length})</h2><button class="btn ghost sm" id="ref">Vernieuwen</button></div>
  <div class="scroll"><table><thead><tr><th>Bijnaam</th><th>XP deze week</th><th>XP totaal</th><th>Streak</th><th>Lessen</th><th>Karakters</th><th>Laatst actief</th><th></th></tr></thead><tbody>
  ${LL.map(l=>{const s=stats(l);return`<tr><td>${esc(l.bijnaam)}</td><td class="n">${l.week_start===monday()?l.week_xp:0}</td><td class="n">${s.xp}</td><td class="n">${s.st}</td><td class="n">${s.les}</td><td>${s.owned} (${esc(CHN[l.karakter]||'Vos')})</td><td>${l.bijgewerkt&&l.data&&l.data.v?new Date(l.bijgewerkt).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'nog niet'}</td><td><button class="btn ghost sm" data-pin="${l.id}" data-n="${esc(l.bijnaam)}">Nieuwe pincode</button> <button class="btn ghost sm" data-del="${l.id}" data-n="${esc(l.bijnaam)}">Verwijderen</button></td></tr>`}).join('')}
- </tbody></table></div></div>`;
+ </tbody></table></div></div>`}`;
+}
+/* ---------- live meekijken ---------- */
+function sinds(){const d=new Date();if(LV.range==='week')d.setDate(d.getDate()-7);else if(LV.range==='maand')d.setDate(d.getDate()-30);d.setHours(0,0,0,0);return d.toISOString()}
+async function loadLive(){
+ if(!cur)return;
+ LV.les=await api('/rest/v1/lessen?select=id,leerling,vak,unit,les,gestart,status,einde,xp&klas=eq.'+encodeURIComponent(cur)+'&gestart=gte.'+encodeURIComponent(sinds())+'&order=gestart.desc&limit=150')||[];
+ const ids=LV.les.map(l=>l.id);LV.ant={};
+ for(let i=0;i<ids.length;i+=40){const part=ids.slice(i,i+40);const rows=await api('/rest/v1/antwoorden?select=les,nr,vraag,gegeven,juist,goed,tijd&les=in.('+part.join(',')+')&order=nr')||[];rows.forEach(r=>(LV.ant[r.les]=LV.ant[r.les]||[]).push(r))}
+ LV.laatst=new Date();
+}
+function startLive(){stopLive();LV.t=setInterval(async()=>{if(document.hidden||view!=='live'||!SES)return;try{await loadLive();const y=scrollY;render();scrollTo(0,y)}catch(e){}},6000)}
+function stopLive(){clearInterval(LV.t);LV.t=null}
+const naam=id=>(LL.find(l=>l.id===id)||{}).bijnaam||'?';
+const tijd=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
+const dag=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?'vandaag '+tijd(t):d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+' '+tijd(t)};
+function dots(a){return`<span class="dots">${a.map(x=>`<i class="${x.goed?'g':'f'}" title="${x.goed?'goed':'fout'}"></i>`).join('')}</span>`}
+function liveHTML(){
+ const ls=LV.les.filter(l=>!LV.wie||l.leerling===LV.wie);
+ const actief=ls.filter(l=>l.status==='bezig'&&Date.now()-new Date((LV.ant[l.id]||[]).slice(-1)[0]?.tijd||l.gestart)<15*60000);
+ const row=l=>{const a=LV.ant[l.id]||[],g=a.filter(x=>x.goed).length,open=LV.open.has(l.id);
+  return`<div class="les"><button class="lesk" data-open="${l.id}" aria-expanded="${open}"><span><b>${esc(naam(l.leerling))}</b> <span class="small">${esc(l.vak)} · ${esc(l.unit)} · ${esc(l.les)}</span></span><span class="small">${dag(l.gestart)} · ${l.status==='bezig'?'<span class="st b">bezig</span>':l.status==='klaar'?'<span class="st k">klaar</span>':'<span class="st s">gestopt</span>'} · ${g} van ${a.length} goed</span>${dots(a)}</button>
+  ${open?`<div class="scroll"><table class="ant"><thead><tr><th>#</th><th>Vraag</th><th>Antwoord</th><th>Juist</th><th></th></tr></thead><tbody>${a.map((x,i)=>`<tr><td>${i+1}</td><td class="w">${esc(x.vraag)}</td><td>${esc(x.gegeven)}</td><td>${esc(x.juist)}</td><td>${x.goed?'<b style="color:var(--ok)">goed</b>':'<b style="color:var(--bad)">fout</b>'}</td></tr>`).join('')||'<tr><td colspan="5" class="small">Nog geen antwoorden.</td></tr>'}</tbody></table></div>`:''}</div>`};
+ const fouten={};ls.forEach(l=>(LV.ant[l.id]||[]).filter(x=>!x.goed).forEach(x=>{const k=x.juist;fouten[k]=(fouten[k]||0)+1}));
+ const top=Object.entries(fouten).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ return`<div class="box"><div class="row" style="justify-content:space-between"><h2 style="font-size:20px">Nu bezig (${actief.length})</h2><span class="small">Ververst elke paar seconden${LV.laatst?' · '+tijd(LV.laatst):''}</span></div>
+  ${actief.length?actief.map(row).join(''):'<p class="small">Er is nu niemand met een les bezig.</p>'}</div>
+ <div class="box"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="font-size:20px">Gemaakte lessen</h2>
+  <div class="row"><select id="wie" aria-label="Leerling"><option value="">Alle leerlingen</option>${LL.map(l=>`<option value="${l.id}" ${LV.wie===l.id?'selected':''}>${esc(l.bijnaam)}</option>`).join('')}</select>
+  <select id="rng" aria-label="Periode">${[['vandaag','Vandaag'],['week','Afgelopen 7 dagen'],['maand','Afgelopen 30 dagen']].map(o=>`<option value="${o[0]}" ${LV.range===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div></div>
+  ${ls.length?ls.map(row).join(''):'<p class="small">Geen lessen in deze periode.</p>'}</div>
+ ${top.length?`<div class="box"><h2 style="font-size:20px;margin-bottom:8px">Vaak fout gemaakt</h2><p class="small">Juiste antwoorden die in deze periode het vaakst fout gingen.</p><div class="row">${top.map(([w,n])=>`<span class="chip">${esc(w)} <b>${n}×</b></span>`).join('')}</div></div>`:''}
+ <p class="small">Antwoorden worden 30 dagen bewaard en daarna automatisch gewist.</p>`;
+}
+function bindLive(){
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const id=b.dataset.open;LV.open.has(id)?LV.open.delete(id):LV.open.add(id);render()});
+ $('#wie').onchange=e=>{LV.wie=e.target.value;render()};
+ $('#rng').onchange=async e=>{LV.range=e.target.value;await loadLive();render()};
+}
+/* ---------- collega's ---------- */
+async function loadCol(){COL=await rpc('leraar_collegas',{p_klas:cur})||[]}
+function colHTML(k){
+ const ikMaker=COL.some(c=>c.maker&&c.email===SES.email);
+ return`<div class="box"><h2 style="font-size:20px">Collega’s bij ${esc(k.naam)}</h2><p class="small">Collega’s zien dezelfde leerlingen en voortgang, en kunnen leerlingen toevoegen. Alleen wie de klas heeft gemaakt, kan collega’s toevoegen en de klas verwijderen.</p>
+ <table><tbody>${COL.map(c=>`<tr><td>${esc(c.email)}</td><td class="small">${c.maker?'maker van de klas':'collega'}</td><td>${!c.maker&&(ikMaker||c.email===SES.email)?`<button class="btn ghost sm" data-weg="${c.id}">${c.email===SES.email?'Mezelf verwijderen':'Verwijderen'}</button>`:''}</td></tr>`).join('')}</tbody></table>
+ ${ikMaker?`<form id="cf" style="margin-top:14px"><label for="ce">E-mailadres van je collega</label><div class="row"><input id="ce" type="email" required style="flex:1" placeholder="collega@school.nl"><button class="btn sm">Toevoegen</button></div><p class="small">Je collega heeft eerst een leraar-account nodig. Dat maak je in Supabase bij Authentication, Users, Add user.</p></form>`:''}</div>`;
+}
+function bindCol(k){
+ const f=$('#cf');if(f)f.onsubmit=async e=>{e.preventDefault();try{await rpc('leraar_collega_toevoegen',{p_klas:k.id,p_email:$('#ce').value});await loadCol();render()}catch(x){alertBox(x.message)}};
+ document.querySelectorAll('[data-weg]').forEach(b=>b.onclick=async()=>{try{await rpc('leraar_collega_weg',{p_klas:k.id,p_leraar:b.dataset.weg});await loadKl();if(!KL.find(x=>x.id===cur)){cur=KL[0]?.id||null;view='leerlingen'}else await loadCol();render()}catch(x){alertBox(x.message)}});
 }
 function monday(){const d=new Date();const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function alertBox(msg){modal(`<h2>Dat lukte niet</h2><p>${esc(msg)}</p><button class="btn" id="mc">Oké</button>`);$('#mc').onclick=close}
 function bindKlas(k){
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{view=b.dataset.v;stopLive();if(view==='live'){await loadLive()}if(view==='collegas'){await loadCol()}render();if(view==='live')startLive()});
+ if(view==='live'){bindLive();return}
+ if(view==='collegas'){bindCol(k);return}
  const pr=$('#pr');if(pr)pr.onclick=()=>window.print();
  $('#ref').onclick=async()=>{await loadLL();render()};
  $('#add').onclick=async()=>{const names=[...new Set($('#nm').value.split('\n').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean))];if(!names.length)return;

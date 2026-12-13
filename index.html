@@ -505,7 +505,7 @@ const PAGES={
   <h2 class="secth">Mijn verzameling</h2>
   <div class="grid">${CH.filter(c=>S.owned.includes(c.id)).map(c=>`<div class="char ${S.char===c.id?'eq':''}">${av(c.id)}<b>${c.n}</b><span class="rar" style="background:${RAR[c.r][1]}">${RAR[c.r][0]}</span></div>`).join('')}</div>
   <div class="demo"><div class="row"><button class="btn ghost" id="dOut">Uitloggen</button></div></div>
-  <div class="note" style="margin-top:16px">${I.shield}<span>Slimvos bewaart alleen je bijnaam en je voortgang. Je juf of meester kan je voortgang zien.</span></div>`;
+  <div class="note" style="margin-top:16px">${I.shield}<span>Slimvos bewaart alleen je bijnaam en je voortgang. Je juf of meester kan zien wat je in een les hebt gedaan.</span></div>`;
  }
 };
 const BIND={
@@ -586,7 +586,8 @@ function makeQs(sj,ui,n){
 }
 function startLesson(sj,ui,n){
  const qs=makeQs(sj,ui,n);
- L={sj,ui,n,qs,i:0,uniq:qs.length,okFirst:0,okCount:0,combo:0,best:0,miss:0,state:'ask',sel:null,t0:Date.now(),wrongSet:new Set()};
+ L={sj,ui,n,qs,i:0,uniq:qs.length,okFirst:0,okCount:0,combo:0,best:0,miss:0,state:'ask',sel:null,t0:Date.now(),wrongSet:new Set(),sid:uuid()};
+ const u=SUBJ[sj].units[ui];live('leerling_les_start',{p_les:L.sid,p_vak:SUBJ[sj].n,p_unit:u.t,p_les_naam:n===3?'Unittoets':'Les '+(n+1)});
  $('#lesson').hidden=false;document.body.style.overflow='hidden';drawQ();
 }
 function promptHTML(q){
@@ -606,7 +607,7 @@ function drawQ(){
  if(L.state==='ask')foot=`<div class="lfoot"><div class="lfin"><button class="btn ghost" id="skip">Weet ik niet</button><button class="btn ${L.ready?'ok':''}" id="go" ${L.ready?'':'disabled'}>Controleer</button></div></div>`;
  else{const g=L.state==='good';foot=`<div class="lfoot ${g?'good':'wrong'}"><div class="lfin"><div class="fb"><span class="ring">${g?I.check.replace('stroke="#fff"','stroke="#14a06a"').replace('<svg','<svg width="36" height="36"'):I.x.replace('currentColor','#e5484d')}</span><div><h3>${g?pick(['Goed zo!','Top!','Helemaal goed!','Knap!']):'Juiste antwoord:'}</h3>${g?(L.combo>=3?`<p>${L.combo} goed op een rij!</p>`:''):`<p><b>${q.sent&&q.sent.startsWith('_')?cap(q.show):q.show}</b></p><p>${q.t}</p>`}</div></div><button class="btn ${g?'ok':'bad'}" id="go">Verder</button></div></div>`}
  $('#lesson').innerHTML=`<div class="lhead"><button class="x" id="quit" aria-label="Stoppen">${I.x}</button><div class="lprog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%;background:${u.c}"></i></div><span class="combo">${L.combo>=2?I.flame.replace('class="ic"','class="ic" style="width:20px;height:20px;display:inline-block;vertical-align:-3px"')+' '+L.combo:''}</span></div><div class="lbody"><div class="lwrap">${body}</div></div>${foot}`;
- $('#quit').onclick=()=>{modal(`<h2>Wacht, niet stoppen!</h2><p>Als je nu stopt, ben je je voortgang van deze les kwijt.</p><button class="btn wide" id="mc">Doorgaan met leren</button><button class="btn ghost wide" id="mq">Stoppen</button>`);$('#mc').onclick=closeModal;$('#mq').onclick=()=>{closeModal();endLesson()}};
+ $('#quit').onclick=()=>{modal(`<h2>Wacht, niet stoppen!</h2><p>Als je nu stopt, ben je je voortgang van deze les kwijt.</p><button class="btn wide" id="mc">Doorgaan met leren</button><button class="btn ghost wide" id="mq">Stoppen</button>`);$('#mc').onclick=closeModal;$('#mq').onclick=()=>{live('leerling_les_einde',{p_les:L.sid,p_status:'gestopt',p_xp:0});closeModal();endLesson()}};
  if(q.say){$('#spk').onclick=()=>speak(q.say);$('#slow').onclick=()=>speak(q.say,1);if(L.state==='ask'&&!q.said){q.said=1;setTimeout(()=>speak(q.say),250)}}
  const go=$('#go');go.onclick=()=>L.state==='ask'?check():next();
  const sk=$('#skip');if(sk)sk.onclick=()=>{L.typed='';L.sel=null;check(true)};
@@ -631,12 +632,19 @@ function check(skip){
  const q=L.qs[L.i];const ok=!skip&&judge(q);
  if(ok){L.okCount++;L.combo++;L.best=Math.max(L.best,L.combo);if(!L.wrongSet.has(L.i)&&!q.retry)L.okFirst++}
  else{L.combo=0;L.miss++;L.qs.push({...q,retry:1,said:0,o:q.o?shuffle(q.o):q.o})}
+ live('leerling_antwoord',{p_les:L.sid,p_nr:L.i,p_vraag:qText(q),p_gegeven:skip?'(weet ik niet)':q.k==='choice'?plain(q.o[L.sel]??''):(L.typed||'').trim(),p_juist:plain(q.show??q.a),p_goed:!!ok});
  L.state=ok?'good':'wrong';drawQ();
 }
+/* live meekijken: korte, losse berichten naar de database (alleen bijnaam-account) */
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+let liveQ=Promise.resolve();
+function live(fn,args){if(!TOKEN)return;liveQ=liveQ.then(()=>rpc(fn,{p_token:TOKEN,...args})).catch(()=>{})}
+const plain=h=>String(h??'').replace(/<span class="fr"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,'$1/$2').replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
+function qText(q){let t=q.s+': ';if(q.sent)t+=q.sent.replace('_','…')+' ('+q.v+')';else if(q.say)t+='(dictee) '+(q.full||q.say);else if(q.pv)t+=fmt(+q.pv[0])+' (cijfer '+q.pv[0][q.pv[1]]+')';else t+=plain(q.p||'');return t.slice(0,400)}
 function next(){L.i++;L.state='ask';L.sel=null;L.typed='';L.ready=false;if(L.i>=L.qs.length)finish();else drawQ()}
 function endLesson(){L=null;$('#lesson').hidden=true;document.body.style.overflow='';render()}
 function finish(){
- const perfect=L.miss===0,base=L.n===3?15:10,xp=base+(perfect?5:0);
+ const perfect=L.miss===0,base=L.n===3?15:10,xp=base+(perfect?5:0);live('leerling_les_einde',{p_les:L.sid,p_status:'klaar',p_xp:xp});
  const d=day();const before=claimable();
  d.xp+=xp;d.les++;d.ok+=L.okCount;d.combo=Math.max(d.combo,L.best);if(perfect)d.perf++;
  if(L.sj==='rek')d.rek++;else if(SUBJ.spe.units[L.ui].id.startsWith('ww'))d.ww++;
