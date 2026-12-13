@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slimvos leraarscherm</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121a27);--ink:light-dark(#283042,#eef1f6);--mute:light-dark(#6f7889,#9aa5b8);--line:light-dark(#e5e8ef,#2a3548);--soft:light-dark(#f5f7fb,#1a2435);--fox:#ff6a1f;--foxd:#cc4e0a;--gem:#1ba3e6;--bad:#e5484d;--ok:#14a06a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.5 Nunito,"Segoe UI",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gem);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.15;font-weight:900}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:0;border-radius:14px;background:var(--fox);color:#fff;font-weight:900;box-shadow:0 4px 0 var(--foxd)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--foxd)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btn.ghost{background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.bad{background:var(--bad);box-shadow:0 4px 0 #b22d31}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+input,textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--soft)}
+label{font-weight:900;display:block;margin:12px 0 6px}
+header{display:flex;align-items:center;gap:12px;padding:14px max(3vw,16px);border-bottom:2px solid var(--line);flex-wrap:wrap}
+header .logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:900;color:var(--fox)}
+header .logo svg{width:40px;height:40px}
+header .sp{flex:1}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;padding:24px max(3vw,16px);max-width:1300px;margin:0 auto}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}}
+.klassen{display:flex;flex-direction:column;gap:8px}
+.kl{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);text-align:left;font-weight:900;min-height:52px}
+.kl.on{border-color:var(--fox);color:var(--fox)}
+.kl small{color:var(--mute);font-weight:800}
+.box{border:2px solid var(--line);border-radius:18px;padding:18px;margin-bottom:20px}
+.code{font-size:40px;letter-spacing:.12em;color:var(--fox);font-weight:900}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.small{font-size:14px;color:var(--mute);font-weight:700}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:2px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-size:13px}
+td.n{font-variant-numeric:tabular-nums}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{border:2px dashed var(--line);border-radius:14px;padding:14px;break-inside:avoid}
+.card b{font-size:20px;display:block}
+.card .pin{font-size:26px;letter-spacing:.15em;color:var(--fox)}
+.login{max-width:420px;margin:8vh auto;padding:24px}
+.err{color:var(--bad);min-height:1.5em}
+#modal{position:fixed;inset:0;background:rgba(10,15,25,.55);display:grid;place-items:center;padding:16px}
+#modal[hidden]{display:none}
+.mbox{background:var(--bg);border-radius:20px;max-width:460px;width:100%;padding:22px;display:flex;flex-direction:column;gap:12px}
+@media print{header,.wrap>aside,.noprint{display:none!important}.wrap{display:block;padding:0}.box{border:0;padding:0}.card{border:2px dashed #999}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px">Laden…</p></div>
+<div id="modal" hidden></div>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CFG=window.SLIMVOS||{};
+const FOX='<svg viewBox="0 0 100 100"><path d="M18 14 46 36 20 56z" fill="#f2731d"/><path d="M82 14 54 36 80 56z" fill="#f2731d"/><ellipse cx="50" cy="60" rx="33" ry="28" fill="#f2731d"/><path d="M17 62Q28 88 50 90 72 88 83 62 66 72 50 67 34 72 17 62z" fill="#fff"/><circle cx="38" cy="56" r="6" fill="#1b1b2f"/><circle cx="62" cy="56" r="6" fill="#1b1b2f"/><ellipse cx="50" cy="70" rx="5.5" ry="4" fill="#1b1b2f"/></svg>';
+const CHN={vos:'Vos',ping:'Pinguïn',panda:'Panda',lama:'Lama',robot:'Robot',octo:'Octopus',haai:'Haai',axo:'Axolotl',een:'Eenhoorn',draak:'Draak',beer:'IJsbeer'};
+let SES=null,KL=[],cur=null,LL=[],newCards=[];
+try{SES=JSON.parse(sessionStorage.getItem('slimvos-leraar')||'null')}catch(e){}
+const keep=()=>{try{sessionStorage.setItem('slimvos-leraar',JSON.stringify(SES))}catch(e){}};
+
+async function auth(body,grant){
+ const r=await fetch(CFG.url+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:CFG.key,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(j.error_description||j.msg||'Inloggen mislukt');
+ SES={at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000-60000,email:j.user&&j.user.email};keep();
+}
+async function api(path,opt={}){
+ if(!SES)throw new Error('uit');
+ if(Date.now()>SES.exp){try{await auth({refresh_token:SES.rt},'refresh_token')}catch(e){SES=null;keep();render();throw e}}
+ const r=await fetch(CFG.url+path,{...opt,headers:{apikey:CFG.key,Authorization:'Bearer '+SES.at,'Content-Type':'application/json',...(opt.headers||{})}});
+ if(r.status===401){SES=null;keep();render();throw new Error('uit')}
+ const t=await r.text();const j=t?JSON.parse(t):null;
+ if(!r.ok)throw new Error((j&&j.message)||('Fout '+r.status));
+ return j;
+}
+const rpc=(fn,args)=>api('/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify(args)});
+
+function modal(h){const m=$('#modal');m.innerHTML='<div class="mbox" role="dialog" aria-modal="true">'+h+'</div>';m.hidden=false}
+const close=()=>{$('#modal').hidden=true};
+
+function render(){
+ if(!CFG.url||!CFG.key){$('#app').innerHTML='<p style="padding:24px">Slimvos is nog niet gekoppeld aan de database (config.js).</p>';return}
+ if(!SES){
+  $('#app').innerHTML=`<form class="login" id="lf"><div style="width:90px">${FOX}</div><h1 style="font-size:32px;margin-top:10px">Leraarscherm</h1><p class="small">Log in met het account dat je in Supabase hebt gemaakt.</p>
+  <label for="em">E-mailadres</label><input id="em" type="email" autocomplete="username" required>
+  <label for="pw">Wachtwoord</label><input id="pw" type="password" autocomplete="current-password" required>
+  <p class="err" id="er" role="alert"></p><button class="btn" style="width:100%" id="go">Inloggen</button>
+  <p class="small" style="text-align:center"><a href="./">Naar de leerlingensite</a></p></form>`;
+  $('#lf').onsubmit=async e=>{e.preventDefault();$('#go').disabled=true;$('#er').textContent='';try{await auth({email:$('#em').value,password:$('#pw').value},'password');await loadKl();render()}catch(x){$('#er').textContent='Dat klopt niet: '+x.message;$('#go').disabled=false}};
+  return}
+ const k=KL.find(x=>x.id===cur);
+ $('#app').innerHTML=`<header><div class="logo">${FOX}<span>slimvos</span></div><b>Leraarscherm</b><span class="sp"></span><span class="small">${esc(SES.email||'')}</span><button class="btn ghost sm" id="out">Uitloggen</button></header>
+ <div class="wrap"><aside><h2 style="font-size:20px;margin-bottom:10px">Klassen</h2><div class="klassen">${KL.map(x=>`<button class="kl ${x.id===cur?'on':''}" data-k="${x.id}">${esc(x.naam)}<small>${esc(x.code)}</small></button>`).join('')||'<p class="small">Nog geen klassen.</p>'}</div>
+ <form id="nk" style="margin-top:16px"><label for="kn">Nieuwe klas</label><div class="row"><input id="kn" maxlength="40" placeholder="bijv. Groep 8b" required style="flex:1"><button class="btn sm">Maak</button></div></form></aside>
+ <main>${k?klasHTML(k):'<div class="box"><h2>Welkom!</h2><p>Maak links een klas aan. Je krijgt dan een klascode. Daarna voeg je de leerlingen toe met een bijnaam, en Slimvos maakt voor iedereen een pincode.</p></div>'}</main></div>`;
+ $('#out').onclick=()=>{SES=null;keep();render()};
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=async()=>{cur=b.dataset.k;newCards=[];await loadLL();render()});
+ $('#nk').onsubmit=async e=>{e.preventDefault();try{const r=await rpc('leraar_klas_maken',{p_naam:$('#kn').value});await loadKl();cur=r.id;LL=[];newCards=[];render()}catch(x){alertBox(x.message)}};
+ if(k)bindKlas(k);
+}
+function stats(l){const d=l.data||{};const t=new Date();const ds=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');const y=new Date(t);y.setDate(t.getDate()-1);
+ const st=(d.last===ds(t)||d.last===ds(y))?d.streak||0:0;const les=Object.keys(d.done||{}).length;
+ return{xp:d.xp||0,st,les,owned:(d.owned||[]).length,gems:d.gems||0}}
+function klasHTML(k){
+ return`<div class="box"><div class="row" style="justify-content:space-between"><div><h1 style="font-size:28px">${esc(k.naam)}</h1><p class="small" style="margin:4px 0 0">Klascode voor het inloggen</p><div class="code">${esc(k.code)}</div></div><button class="btn bad sm noprint" id="delk">Klas verwijderen</button></div></div>
+ ${newCards.length?`<div class="box"><div class="row noprint" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:20px">Nieuwe inlogkaartjes</h2><button class="btn sm" id="pr">Printen</button></div><p class="small noprint">Schrijf de pincodes op of print ze nu. Ze worden versleuteld opgeslagen en zijn hierna niet meer te zien. Kwijt? Maak dan een nieuwe pincode.</p><div class="cards">${newCards.map(c=>`<div class="card"><span class="small">Slimvos · klascode</span><b>${esc(k.code)}</b><span class="small">Bijnaam</span><b>${esc(c.n)}</b><span class="small">Pincode</span><div class="pin">${esc(c.p)}</div></div>`).join('')}</div></div>`:''}
+ <div class="box noprint"><h2 style="font-size:20px">Leerlingen toevoegen</h2><p class="small">Eén bijnaam per regel, maximaal 16 tekens. Gebruik geen achternamen.</p><textarea id="nm" rows="5" placeholder="Vosje12&#10;Sterretje&#10;Kaasje"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="add">Toevoegen en pincodes maken</button><span class="small" id="addm"></span></div></div>
+ <div class="box noprint"><div class="row" style="justify-content:space-between"><h2 style="font-size:20px">Voortgang (${LL.length})</h2><button class="btn ghost sm" id="ref">Vernieuwen</button></div>
+ <div class="scroll"><table><thead><tr><th>Bijnaam</th><th>XP deze week</th><th>XP totaal</th><th>Streak</th><th>Lessen</th><th>Karakters</th><th>Laatst actief</th><th></th></tr></thead><tbody>
+ ${LL.map(l=>{const s=stats(l);return`<tr><td>${esc(l.bijnaam)}</td><td class="n">${l.week_start===monday()?l.week_xp:0}</td><td class="n">${s.xp}</td><td class="n">${s.st}</td><td class="n">${s.les}</td><td>${s.owned} (${esc(CHN[l.karakter]||'Vos')})</td><td>${l.bijgewerkt&&l.data&&l.data.v?new Date(l.bijgewerkt).toLocaleDateString('nl-NL',{day:'numeric',month:'short'}):'nog niet'}</td><td><button class="btn ghost sm" data-pin="${l.id}" data-n="${esc(l.bijnaam)}">Nieuwe pincode</button> <button class="btn ghost sm" data-del="${l.id}" data-n="${esc(l.bijnaam)}">Verwijderen</button></td></tr>`}).join('')}
+ </tbody></table></div></div>`;
+}
+function monday(){const d=new Date();const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function alertBox(msg){modal(`<h2>Dat lukte niet</h2><p>${esc(msg)}</p><button class="btn" id="mc">Oké</button>`);$('#mc').onclick=close}
+function bindKlas(k){
+ const pr=$('#pr');if(pr)pr.onclick=()=>window.print();
+ $('#ref').onclick=async()=>{await loadLL();render()};
+ $('#add').onclick=async()=>{const names=[...new Set($('#nm').value.split('\n').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean))];if(!names.length)return;
+  $('#add').disabled=true;const bad=[];
+  for(const n of names){if(n.length>16){bad.push(n+' (te lang)');continue}$('#addm').textContent='Bezig met '+n+'…';try{const p=await rpc('leraar_leerling_maken',{p_klas:k.id,p_bijnaam:n});newCards.push({n,p})}catch(x){bad.push(n+(/duplicate|unique/i.test(x.message)?' (bestaat al)':''))}}
+  await loadLL();render();if(bad.length)alertBox('Niet toegevoegd: '+bad.join(', '))};
+ document.querySelectorAll('[data-pin]').forEach(b=>b.onclick=()=>{modal(`<h2>Nieuwe pincode voor ${esc(b.dataset.n)}?</h2><p>De oude pincode werkt dan niet meer.</p><button class="btn" id="ok">Ja, maak een nieuwe</button><button class="btn ghost" id="mc">Annuleren</button>`);$('#mc').onclick=close;$('#ok').onclick=async()=>{try{const p=await rpc('leraar_nieuwe_pin',{p_leerling:b.dataset.pin});newCards=newCards.filter(c=>c.n!==b.dataset.n);newCards.push({n:b.dataset.n,p});close();render()}catch(x){alertBox(x.message)}}});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{modal(`<h2>${esc(b.dataset.n)} verwijderen?</h2><p>Alle voortgang van deze leerling wordt gewist. Dit kun je niet ongedaan maken.</p><button class="btn bad" id="ok">Ja, verwijderen</button><button class="btn ghost" id="mc">Annuleren</button>`);$('#mc').onclick=close;$('#ok').onclick=async()=>{try{await api('/rest/v1/leerlingen?id=eq.'+encodeURIComponent(b.dataset.del),{method:'DELETE'});close();await loadLL();render()}catch(x){alertBox(x.message)}}});
+ $('#delk').onclick=()=>{modal(`<h2>Klas ${esc(k.naam)} verwijderen?</h2><p>Alle ${LL.length} leerlingen en hun voortgang worden gewist. Dit kun je niet ongedaan maken.</p><button class="btn bad" id="ok">Ja, klas verwijderen</button><button class="btn ghost" id="mc">Annuleren</button>`);$('#mc').onclick=close;$('#ok').onclick=async()=>{try{await api('/rest/v1/klassen?id=eq.'+encodeURIComponent(k.id),{method:'DELETE'});close();cur=null;LL=[];newCards=[];await loadKl();render()}catch(x){alertBox(x.message)}}};
+}
+async function loadKl(){KL=await api('/rest/v1/klassen?select=id,naam,code&order=gemaakt')||[];if(!cur&&KL.length)cur=KL[0].id;if(cur)await loadLL()}
+async function loadLL(){LL=cur?await api('/rest/v1/leerlingen?select=id,bijnaam,data,karakter,week_start,week_xp,bijgewerkt&klas=eq.'+encodeURIComponent(cur)+'&order=bijnaam'):[]}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')close()});
+(async()=>{if(SES){try{await loadKl()}catch(e){}}render()})();
+}
+</script>
+</body>
+</html>

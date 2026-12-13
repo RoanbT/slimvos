@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slimvos</title>
+<meta name="claude:search" content="Een speelse leerwebsite voor groep 8 met rekenen en spelling, vooral werkwoordspelling en spellingcategorieën, met een dicteefunctie die woorden en zinnen voorleest. Leerlingen volgen een leerpad met korte lessen, verdienen XP, houden een dagelijkse reeks bij, halen diamanten met opdrachten en ontgrendelen verzamelkarakters zoals een octopus en een eenhoorn. Lijkt op een taalleer-app met ranglijst en winkel, met een vos als mascotte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121a27);--ink:light-dark(#283042,#eef1f6);--mute:light-dark(#6f7889,#9aa5b8);--line:light-dark(#e5e8ef,#2a3548);--soft:light-dark(#f5f7fb,#1a2435);--card:light-dark(#fff,#172131);--fox:#ff6a1f;--foxd:#cc4e0a;--ok:#14a06a;--okbg:light-dark(#dcf7ea,#12352a);--bad:#e5484d;--badbg:light-dark(#ffe4e4,#3b1d22);--gem:#1ba3e6;--xp:#f5a800;--flame:#ff8a00;--lock:light-dark(#e3e6ed,#2b3547);--lockd:light-dark(#c7ccd7,#1f2838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.5 Nunito,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gem);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:900}
+svg{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border:0;border-radius:16px;background:var(--fox);color:#fff;font-weight:900;font-size:16px;letter-spacing:.02em;box-shadow:0 4px 0 var(--foxd);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--foxd)}
+.btn[disabled]{background:var(--lock)!important;color:var(--mute)!important;box-shadow:0 4px 0 var(--lockd)!important;cursor:default}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.blue{background:var(--gem);box-shadow:0 4px 0 #0f7fb6}
+.btn.ok{background:var(--ok);box-shadow:0 4px 0 #0c7a50}
+.btn.bad{background:var(--bad);box-shadow:0 4px 0 #b22d31}
+.btn.wide{width:100%}
+.ic{width:24px;height:24px;flex:none}
+.stat{display:inline-flex;flex:none;white-space:nowrap;align-items:center;gap:6px;font-weight:900;font-size:17px}
+.stat.f{color:var(--flame)}.stat.g{color:var(--gem)}.stat.xpc{color:var(--xp)}
+.stat.zero{color:var(--mute)}.stat.zero svg{filter:grayscale(1);opacity:.5}
+
+/* login */
+.login{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--fox)}
+.login .hero{display:grid;place-items:center;padding:32px;color:#fff;text-align:center}
+.login .hero svg.big{width:min(300px,60vw);height:auto;filter:drop-shadow(0 12px 0 rgba(0,0,0,.12))}
+.login .hero h1{font-size:clamp(36px,5vw,52px);margin-top:18px}
+.login .hero p{font-size:19px;max-width:30ch;margin:10px auto 0;opacity:.95}
+.login .pane{background:var(--bg);display:grid;align-content:center;padding:32px max(5vw,20px);gap:18px}
+.login label{font-weight:900;font-size:18px}
+.login input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--ink)}
+.profiles{display:flex;flex-wrap:wrap;gap:10px}
+.pchip{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:2px solid var(--line);border-radius:16px;background:var(--card);font-weight:900;min-height:56px;box-shadow:0 3px 0 var(--line)}
+.note{font-size:14px;color:var(--mute);font-weight:700;background:var(--soft);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.note svg{flex:none;margin-top:2px}
+@media(max-width:760px){.login{grid-template-columns:1fr}.login .hero{padding:28px 20px 20px}.login .hero svg.big{width:150px}.login .hero p{font-size:17px}}
+
+/* shell */
+.shell{display:grid;grid-template-columns:230px minmax(0,1fr) 340px;min-height:100%}
+.side{border-right:2px solid var(--line);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:900;color:var(--fox);padding:0 10px 18px}
+.logo svg{width:44px;height:44px}
+.nav{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;border:2px solid transparent;background:none;text-align:left;font-weight:900;font-size:15px;color:var(--mute);min-height:52px;width:100%;letter-spacing:.03em}
+.nav:hover{background:var(--soft)}
+.nav.on{color:var(--gem);background:light-dark(#e3f4fd,#15314a);border-color:light-dark(#a8dcf7,#1f5a85)}
+.nav svg{width:30px;height:30px}
+.nav .dot{margin-left:auto;background:var(--bad);color:#fff;border-radius:99px;font-size:12px;min-width:22px;height:22px;display:grid;place-items:center;padding:0 6px}
+.main{padding:24px clamp(16px,3vw,48px) 120px;max-width:720px;width:100%;margin:0 auto}
+.rail{padding:24px 24px 40px 8px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;align-self:start}
+.box{border:2px solid var(--line);border-radius:18px;padding:18px;background:var(--card)}
+.box h3{font-size:19px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.box h3 a,.link{color:var(--gem);font-size:14px;text-decoration:none;font-weight:900;background:none;border:0;padding:0}
+.statsrow{display:flex;justify-content:space-around;gap:10px;padding:6px 0}
+.topbar{display:none}
+.bottom{display:none}
+@media(max-width:1180px){.shell{grid-template-columns:90px minmax(0,1fr) 320px}.side .lbl,.logo span{display:none}.nav{justify-content:center;padding:10px}.logo{justify-content:center;padding:0 0 18px}.nav .dot{position:absolute;margin:0;transform:translate(14px,-14px)}.nav{position:relative}}
+@media(max-width:980px){.shell{grid-template-columns:90px minmax(0,1fr)}.rail{display:none}.topbar{display:flex}}
+@media(max-width:700px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.bottom{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:2px solid var(--line);justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}.bottom .nav{width:auto;padding:8px;min-height:48px;position:relative}.bottom .lbl{display:none}.bottom .nav .dot{position:absolute;top:0;right:0;margin:0}.main{padding-top:12px}}
+.topbar{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:2px solid var(--line);justify-content:space-between;align-items:center;padding:10px 16px;gap:10px}
+.topbar .av{width:36px;height:36px}
+
+/* path */
+.subj{display:flex;gap:8px;margin-bottom:18px}
+.subj button{flex:1;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:900;box-shadow:0 3px 0 var(--line);display:flex;align-items:center;justify-content:center;gap:8px}
+.subj button.on{border-color:var(--fox);color:var(--fox);box-shadow:0 3px 0 var(--fox)}
+.unit{border-radius:18px;color:#fff;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;box-shadow:0 5px 0 rgba(0,0,0,.18);margin-top:10px}
+.unit small{display:block;opacity:.9;font-size:14px;letter-spacing:.03em}
+.unit h2{font-size:22px;margin:2px 0}
+.unit p{margin:0;font-size:15px;opacity:.95}
+.unit .tipb{flex:none;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;border-radius:14px;min-height:48px;padding:8px 14px;font-weight:900;display:flex;gap:6px;align-items:center}
+.nodes{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px;padding:34px 0 40px}
+.node{position:relative;width:76px;height:70px;border-radius:50%;border:0;background:var(--c);box-shadow:0 7px 0 var(--cd);display:grid;place-items:center;transition:transform .08s}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 var(--cd)}
+.node svg{width:36px;height:36px}
+.node.lock{--c:var(--lock);--cd:var(--lockd)}
+.node.lock svg{opacity:.55}
+.node.done::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:4px solid var(--c);opacity:.3}
+.node.cur{outline:6px solid color-mix(in srgb,var(--c) 30%,transparent);outline-offset:6px}
+.start{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:var(--card);color:var(--c);border:2px solid var(--line);font-weight:900;padding:6px 14px;border-radius:12px;white-space:nowrap;letter-spacing:.06em;animation:bob 1.4s ease-in-out infinite}
+.start::after{content:"";position:absolute;top:100%;left:50%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--line)}
+@keyframes bob{50%{transform:translate(-50%,-6px)}}
+.pathfox{position:absolute;width:120px;opacity:.95}
+
+/* generic lists */
+.pagehead{display:flex;align-items:center;gap:18px;margin-bottom:22px}
+.pagehead h1{font-size:clamp(28px,4vw,38px)}
+.pagehead p{margin:4px 0 0;color:var(--mute)}
+.quest{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:2px solid var(--line)}
+.quest:first-of-type{border-top:0}
+.quest b{display:block;margin-bottom:6px}
+.bar{height:18px;border-radius:99px;background:var(--lock);overflow:hidden;position:relative}
+.bar i{display:block;height:100%;background:var(--xp);border-radius:99px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.08)}
+.bar span{position:absolute;inset:0;font-size:12px;display:grid;place-items:center;color:light-dark(#5b6476,#dfe5ee)}
+.reward{display:flex;align-items:center;gap:4px;color:var(--gem);font-weight:900}
+.qbtn{min-height:44px;padding:6px 14px;font-size:14px}
+.secth{font-size:20px;margin:26px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.secth small{font-size:14px;color:var(--mute)}
+.rank{display:grid;grid-template-columns:34px 48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:14px}
+.rank.me{background:light-dark(#fff1e8,#3a2414);outline:2px solid var(--fox)}
+.rank .n{font-weight:900;text-align:center;color:var(--mute)}
+.rank .n.m1{color:#e0a100}.rank .n.m2{color:#8f9bb0}.rank .n.m3{color:#c0743a}
+.rank .av{width:48px;height:48px}
+.rank small{display:block;color:var(--mute);font-size:13px}
+.av{border-radius:50%;overflow:hidden;flex:none;background:var(--avbg,#ffe6d6)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.char{border:2px solid var(--line);border-radius:18px;padding:14px;text-align:center;background:var(--card);display:flex;flex-direction:column;gap:8px;align-items:center}
+.char .av{width:96px;height:96px}
+.char.lockd .av{opacity:.85}
+.char.eq{border-color:var(--gem);box-shadow:0 4px 0 var(--gem)}
+.rar{font-size:12px;font-weight:900;color:#fff;border-radius:99px;padding:2px 10px}
+.char .who{font-size:13px;color:var(--mute);font-weight:700;line-height:1.3}
+.char .btn{min-height:44px;font-size:14px;padding:6px 12px;width:100%}
+.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center}
+.hero2{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding-bottom:20px;border-bottom:2px solid var(--line)}
+.hero2 .av{width:120px;height:120px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.tile b{font-size:22px;display:block;line-height:1.1}
+.tile small{color:var(--mute);font-size:14px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--mute)}
+.week i{display:grid;place-items:center;width:34px;height:34px;margin:4px auto 0;border-radius:50%;background:var(--lock)}
+.week i.on{background:var(--flame)}
+.week i.today{outline:3px solid var(--flame);outline-offset:2px}
+.demo{margin-top:30px;border:2px dashed var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.demo .row{display:flex;flex-wrap:wrap;gap:10px}
+.demo .btn{min-height:44px;font-size:14px;padding:6px 14px}
+.small{font-size:13px;color:var(--mute);font-weight:700}
+
+/* lesson */
+#lesson{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column}
+#lesson[hidden],#modal[hidden]{display:none}
+.lhead{display:flex;align-items:center;gap:16px;padding:18px max(4vw,16px);max-width:1000px;width:100%;margin:0 auto}
+.x{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
+.lprog{flex:1;height:18px;border-radius:99px;background:var(--lock);overflow:hidden}
+.lprog i{display:block;height:100%;background:var(--fox);border-radius:99px;transition:width .3s;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12)}
+.combo{color:var(--flame);font-weight:900;white-space:nowrap;min-width:60px;text-align:right}
+.lbody{flex:1;overflow:auto;padding:10px max(4vw,16px) 30px}
+.lwrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.lsub{font-size:clamp(22px,3vw,28px);font-weight:900}
+.speech{display:flex;align-items:flex-end;gap:12px}
+.speech svg{width:96px;height:96px;flex:none}
+.bubble{position:relative;border:2px solid var(--line);border-radius:18px;padding:16px 20px;font-size:clamp(20px,3vw,26px);font-weight:800;line-height:1.35}
+.bubble::before{content:"";position:absolute;left:-12px;bottom:22px;border:10px solid transparent;border-right-color:var(--line);border-left:0}
+.blank{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--fox);color:var(--fox);text-align:center;padding:0 4px}
+.hint{color:var(--mute);font-size:.8em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1;font-size:.85em;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px 2px}.fr span:last-child{padding:2px 3px 0}
+.opts{display:grid;gap:12px}
+.opt{display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 4px 0 var(--line);font-size:20px;font-weight:800;text-align:left}
+.opt kbd{font:inherit;font-size:14px;color:var(--mute);border:2px solid var(--line);border-radius:8px;width:30px;height:30px;display:grid;place-items:center;flex:none}
+.opt.sel{border-color:var(--gem);background:light-dark(#e3f4fd,#15314a);box-shadow:0 4px 0 var(--gem);color:light-dark(#0b6c9c,#9fdcff)}
+.ans{width:100%;font:inherit;font-size:22px;font-weight:800;padding:16px 18px;border-radius:16px;border:2px solid var(--line);background:var(--soft);color:var(--ink)}
+.lfoot{border-top:2px solid var(--line);padding:18px max(4vw,16px) calc(18px + env(safe-area-inset-bottom,0px))}
+.lfoot.good{background:var(--okbg);border-color:transparent}
+.lfoot.wrong{background:var(--badbg);border-color:transparent}
+.lfin{max-width:1000px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.fb{display:flex;align-items:center;gap:14px;flex:1 1 300px}
+.fb .ring{width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.fb h3{font-size:22px}
+.good .fb{color:var(--ok)}.wrong .fb{color:var(--bad)}
+.fb p{margin:4px 0 0;font-size:15px;color:var(--ink);font-weight:700}
+.lfin .btn{min-width:160px}
+.endc{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:4vh}
+.endc svg.big{width:170px;height:auto}
+.endc h1{font-size:clamp(30px,5vw,42px);color:var(--xp)}
+.endtiles{display:grid;grid-template-columns:repeat(3,minmax(0,140px));gap:12px;justify-content:center}
+.et{border:2px solid var(--c);border-radius:16px;overflow:hidden;text-align:center}
+.et small{display:block;background:var(--c);color:#fff;font-weight:900;font-size:13px;padding:4px}
+.et b{display:flex;align-items:center;justify-content:center;gap:6px;font-size:22px;padding:10px 6px;color:var(--c)}
+.flamebig{width:150px;height:150px}
+.streakn{font-size:72px;font-weight:900;color:var(--flame);line-height:1}
+
+/* modal + toast */
+#modal{position:fixed;inset:0;z-index:30;background:rgba(10,15,25,.55);display:grid;place-items:center;padding:16px}
+.spk{display:flex;gap:10px;flex-wrap:wrap}.speech .spk svg{width:28px;height:28px}.spk .btn{min-height:52px}
+.mbox{background:var(--bg);border-radius:22px;max-width:520px;width:100%;padding:24px;display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow:auto}
+.mbox h2{font-size:26px}
+.mbox p,.mbox li{font-size:17px;font-weight:700}
+.mbox ul{padding-left:20px;margin:0;display:grid;gap:8px}
+.mbox .ex{background:var(--soft);border-radius:14px;padding:12px 14px}
+#toast{position:fixed;left:50%;top:18px;transform:translate(-50%,-300%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:900;z-index:40;transition:transform .25s;display:flex;gap:8px;align-items:center;max-width:90vw}
+#toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px">Slimvos wordt geladen…</p></div>
+<div id="lesson" hidden></div>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js"></script>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>{const s=(Math.round(n*1e6)/1e6).toString();let [i,d]=s.split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return d?i+','+d:i};
+const money=n=>'€ '+n.toFixed(2).replace('.',',');
+const fr=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ---------- icons ---------- */
+const I={
+ flame:'<svg class="ic" viewBox="0 0 24 24"><path d="M12.5 1.5c.8 4.2 6 5.6 6 11.4a6.5 6.5 0 0 1-13 0c0-2.6 1.3-4.3 2.6-5.3-.1 2.2.8 3.6 2 4-.6-3.9.3-7.6 2.4-10.1z" fill="#ff8a00"/><path d="M12 22a3.6 3.6 0 0 1-3.6-3.6c0-2.3 2-3.2 2.6-5.4 1.8 1.3 4.6 3 4.6 5.4A3.6 3.6 0 0 1 12 22z" fill="#ffd23f"/></svg>',
+ gem:'<svg class="ic" viewBox="0 0 24 24"><path d="M6 3h12l4.5 6L12 21.5 1.5 9z" fill="#1ba3e6"/><path d="M1.5 9h21L12 21.5z" fill="#0f86c4"/><path d="M6 3l2.5 6L12 3l3.5 6L18 3" fill="#7fd3fb"/></svg>',
+ xp:'<svg class="ic" viewBox="0 0 24 24"><path d="M13.5 1.5 4 13.5h7l-1.5 9 10-12.5h-7z" fill="#f5a800"/></svg>',
+ home:'<svg viewBox="0 0 32 32"><path d="M4 15 16 4l12 11v13H20v-8h-8v8H4z" fill="#ff6a1f"/><path d="M12 20h8v8h-8z" fill="#ffc29e"/></svg>',
+ target:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="#e5484d"/><circle cx="16" cy="16" r="9" fill="#fff"/><circle cx="16" cy="16" r="5" fill="#e5484d"/></svg>',
+ trophy:'<svg viewBox="0 0 32 32"><path d="M9 4h14v8a7 7 0 0 1-14 0z" fill="#f5b400"/><path d="M9 6H4v3a5 5 0 0 0 5 5M23 6h5v3a5 5 0 0 1-5 5" fill="none" stroke="#f5b400" stroke-width="2.5"/><path d="M14 18h4v5h-4z" fill="#d79600"/><path d="M9 24h14v4H9z" fill="#a86b00"/></svg>',
+ shop:'<svg viewBox="0 0 32 32"><path d="M5 11h22l-2 17H7z" fill="#1ba3e6"/><path d="M11 13V9a5 5 0 0 1 10 0v4" fill="none" stroke="#0f6f9e" stroke-width="2.5"/></svg>',
+ user:'<svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="6" fill="#a24de0"/><path d="M5 28a11 9 0 0 1 22 0z" fill="#a24de0"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.2 6.6.6-5 4.5 1.5 6.7L12 17l-6 3.5 1.5-6.7-5-4.5 6.6-.6z" fill="#fff"/></svg>',
+ check:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ lock:'<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="#8a93a6"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#8a93a6" stroke-width="2.5"/></svg>',
+ chest:'<svg viewBox="0 0 48 48"><rect x="6" y="20" width="36" height="20" rx="4" fill="#b8692a"/><path d="M6 20a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8z" fill="#d98a3d"/><rect x="6" y="19" width="36" height="4" fill="#ffc83d"/><rect x="20" y="20" width="8" height="10" rx="2" fill="#ffc83d"/></svg>',
+ crown:'<svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="#ffd23f"/></svg>',
+ bulb:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="#fff"/><path d="M9 19h6v2H9z" fill="#fff"/></svg>',
+ shield:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#14a06a"/><path d="M8 12l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ ice:'<svg viewBox="0 0 48 48"><path d="M24 4c3 6 12 8 12 20a12 12 0 0 1-24 0C12 12 21 10 24 4z" fill="#7fd3fb"/><path d="M24 14v22M16 22l16 8M32 22l-16 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>',
+ speaker:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#fff"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ slow:'<svg class="ic" viewBox="0 0 24 24"><ellipse cx="11" cy="14" rx="7" ry="5" fill="#14a06a"/><circle cx="19.5" cy="13" r="2.5" fill="#14a06a"/><path d="M6 18.5v2M15 18.5v2" stroke="#14a06a" stroke-width="2.4" stroke-linecap="round"/><path d="M7 12.5l4-3 4 3" fill="none" stroke="#fff" stroke-width="1.6"/></svg>',
+ x:'<svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>'
+};
+
+/* ---------- characters (eigen tekeningen) ---------- */
+const E=(x,y,s=6)=>`<circle cx="${x}" cy="${y}" r="${s}" fill="#1b1b2f"/><circle cx="${x+s*.35}" cy="${y-s*.35}" r="${s*.33}" fill="#fff"/>`;
+const CK=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="4" fill="#ff7aa8" opacity=".55"/>`;
+const SM=(x,y,w=6)=>`<path d="M${x-w} ${y}Q${x} ${y+w} ${x+w} ${y}" fill="none" stroke="#1b1b2f" stroke-width="2.6" stroke-linecap="round"/>`;
+const ART={
+ vos:`<path d="M18 14 46 36 20 56z" fill="#f2731d"/><path d="M82 14 54 36 80 56z" fill="#f2731d"/><path d="M24 24 38 36 25 47z" fill="#ffd8bf"/><path d="M76 24 62 36 75 47z" fill="#ffd8bf"/><ellipse cx="50" cy="60" rx="33" ry="28" fill="#f2731d"/><path d="M50 32a33 28 0 0 1 33 28 33 28 0 0 1-33 28z" fill="#d95f10" opacity=".35"/><path d="M17 62Q28 88 50 90 72 88 83 62 66 72 50 67 34 72 17 62z" fill="#fff"/>${E(38,56)}${E(62,56)}<ellipse cx="50" cy="70" rx="5.5" ry="4" fill="#1b1b2f"/>${SM(50,76,5)}`,
+ ping:`<ellipse cx="20" cy="62" rx="8" ry="18" fill="#1d2a44" transform="rotate(20 20 62)"/><ellipse cx="80" cy="62" rx="8" ry="18" fill="#1d2a44" transform="rotate(-20 80 62)"/><ellipse cx="50" cy="56" rx="32" ry="38" fill="#26344f"/><ellipse cx="50" cy="64" rx="23" ry="27" fill="#fff"/><ellipse cx="38" cy="95" rx="9" ry="5" fill="#ff9f1c"/><ellipse cx="62" cy="95" rx="9" ry="5" fill="#ff9f1c"/>${E(41,52,5)}${E(59,52,5)}<path d="M42 62h16l-8 9z" fill="#ff9f1c"/>${CK(33,64)}${CK(67,64)}`,
+ panda:`<circle cx="24" cy="26" r="12" fill="#1b1b2f"/><circle cx="76" cy="26" r="12" fill="#1b1b2f"/><circle cx="50" cy="56" r="35" fill="#fff"/><path d="M50 21a35 35 0 0 1 0 70z" fill="#dfe4ee" opacity=".5"/><ellipse cx="37" cy="52" rx="9" ry="12" transform="rotate(30 37 52)" fill="#1b1b2f"/><ellipse cx="63" cy="52" rx="9" ry="12" transform="rotate(-30 63 52)" fill="#1b1b2f"/><circle cx="38" cy="51" r="3.6" fill="#fff"/><circle cx="62" cy="51" r="3.6" fill="#fff"/><ellipse cx="50" cy="66" rx="6" ry="4" fill="#1b1b2f"/>${SM(50,72,5)}${CK(30,68)}${CK(70,68)}`,
+ lama:`<ellipse cx="34" cy="20" rx="5" ry="13" transform="rotate(-18 34 20)" fill="#e2c38d"/><ellipse cx="66" cy="20" rx="5" ry="13" transform="rotate(18 66 20)" fill="#e2c38d"/><rect x="31" y="26" width="38" height="70" rx="19" fill="#f3e2bf"/><circle cx="40" cy="30" r="8" fill="#fff8e6"/><circle cx="50" cy="26" r="9" fill="#fff8e6"/><circle cx="60" cy="30" r="8" fill="#fff8e6"/>${E(42,46,4.5)}${E(58,46,4.5)}<ellipse cx="50" cy="64" rx="15" ry="11" fill="#fff8e6"/><path d="M45 60h2M53 60h2" stroke="#1b1b2f" stroke-width="3" stroke-linecap="round"/>${SM(50,67,4)}<path d="M31 82h38v10H31z" fill="#ff5d8f"/><path d="M31 86h38" stroke="#ffd23f" stroke-width="3"/>`,
+ robot:`<path d="M50 9v13" stroke="#8796ad" stroke-width="4"/><circle cx="50" cy="9" r="6" fill="#ff4d4d"/><rect x="9" y="40" width="10" height="20" rx="4" fill="#8796ad"/><rect x="81" y="40" width="10" height="20" rx="4" fill="#8796ad"/><rect x="17" y="21" width="66" height="58" rx="16" fill="#c3cddc"/><rect x="25" y="30" width="50" height="36" rx="10" fill="#1b2740"/><circle cx="40" cy="46" r="7" fill="#4de1ff"/><circle cx="60" cy="46" r="7" fill="#4de1ff"/><rect x="40" y="56" width="20" height="4" rx="2" fill="#4de1ff"/><rect x="30" y="82" width="40" height="16" rx="6" fill="#9aa8bd"/><circle cx="24" cy="72" r="2.5" fill="#8796ad"/><circle cx="76" cy="72" r="2.5" fill="#8796ad"/>`,
+ octo:`<g fill="none" stroke="#c048dc" stroke-width="9" stroke-linecap="round"><path d="M28 60Q14 76 22 88q8 6 10-2"/><path d="M42 66q-6 16 0 26"/><path d="M58 66q6 16 0 26"/><path d="M72 60q14 16 6 28-8 6-10-2"/></g><path d="M16 58C16 22 84 22 84 58c0 12-68 12-68 0z" fill="#d45ce8"/><path d="M50 24c20 2 34 16 34 34 0 6-14 9-34 9z" fill="#b13fce" opacity=".35"/><circle cx="34" cy="34" r="4" fill="#ec9df5"/><circle cx="66" cy="32" r="5" fill="#ec9df5"/><circle cx="58" cy="26" r="3" fill="#ec9df5"/>${E(40,50)}${E(60,50)}${SM(50,57,5)}${CK(30,57)}${CK(70,57)}`,
+ haai:`<path d="M16 60 2 42l6 18-6 18z" fill="#4a6b8f"/><path d="M42 36 56 10l8 28z" fill="#4a6b8f"/><path d="M10 60C20 32 82 28 96 56 82 78 24 82 10 60z" fill="#6488b0"/><path d="M14 62Q52 84 94 58 62 68 14 62z" fill="#fff"/>${E(70,48,5)}<path d="M64 62l4 4 4-4 4 4 4-5" fill="none" stroke="#1b1b2f" stroke-width="2.2" stroke-linejoin="round"/><path d="M46 46v12M51 45v12M56 45v12" stroke="#4a6b8f" stroke-width="2.5" stroke-linecap="round"/>`,
+ axo:`<g stroke="#ff4fa0" stroke-width="7" stroke-linecap="round"><path d="M26 46 8 30M24 54H4M26 62 8 76M74 46l18-16M76 54h20M74 62l18 14"/></g><ellipse cx="50" cy="56" rx="33" ry="27" fill="#ffb3cf"/><path d="M50 29a33 27 0 0 1 33 27 33 27 0 0 1-33 27z" fill="#f28ab4" opacity=".35"/>${E(34,52,5)}${E(66,52,5)}<path d="M38 64q12 10 24 0" fill="none" stroke="#1b1b2f" stroke-width="2.6" stroke-linecap="round"/>${CK(26,62)}${CK(74,62)}`,
+ een:`<circle cx="30" cy="34" r="10" fill="#ff7eb6"/><circle cx="22" cy="50" r="10" fill="#7cc4ff"/><circle cx="24" cy="66" r="10" fill="#ffd84a"/><circle cx="30" cy="80" r="9" fill="#b89cff"/><path d="M36 30 30 12l14 12z" fill="#fff" stroke="#e6def5" stroke-width="2"/><ellipse cx="54" cy="56" rx="27" ry="31" fill="#fff" stroke="#e6def5" stroke-width="2"/><path d="M50 6l9 26H43z" fill="#ffc83d"/><path d="M46 22l9-3M45 28l11-3" stroke="#e8a400" stroke-width="2"/><ellipse cx="57" cy="76" rx="19" ry="13" fill="#ffe0ef"/><circle cx="51" cy="77" r="2.4" fill="#c46b94"/><circle cx="63" cy="77" r="2.4" fill="#c46b94"/>${E(45,54,5)}${E(66,54,5)}`,
+ draak:`<path d="M18 52 0 30l8 24-6 12z" fill="#b8323a"/><path d="M82 52l18-22-8 24 6 12z" fill="#b8323a"/><path d="M32 32 22 8l18 18z" fill="#ffcf4a"/><path d="M68 32 78 8 60 26z" fill="#ffcf4a"/><path d="M44 28l6-9 6 9z" fill="#ffcf4a"/><ellipse cx="50" cy="56" rx="33" ry="31" fill="#e5484d"/><path d="M50 25a33 31 0 0 1 33 31 33 31 0 0 1-33 31z" fill="#b8323a" opacity=".3"/><ellipse cx="50" cy="73" rx="20" ry="13" fill="#ffd27a"/><circle cx="44" cy="70" r="2.6" fill="#7a2a2f"/><circle cx="56" cy="70" r="2.6" fill="#7a2a2f"/>${E(38,50)}${E(62,50)}${SM(50,78,5)}`,
+ beer:`<circle cx="27" cy="30" r="11" fill="#fff" stroke="#dbe6f2" stroke-width="2"/><circle cx="73" cy="30" r="11" fill="#fff" stroke="#dbe6f2" stroke-width="2"/><circle cx="27" cy="30" r="5" fill="#ffd9e6"/><circle cx="73" cy="30" r="5" fill="#ffd9e6"/><circle cx="50" cy="56" r="33" fill="#fff" stroke="#dbe6f2" stroke-width="2"/><ellipse cx="50" cy="68" rx="15" ry="11" fill="#eef4fb"/><ellipse cx="50" cy="63" rx="6" ry="4" fill="#1b1b2f"/>${SM(50,70,4)}${E(38,52,4.5)}${E(62,52,4.5)}<path d="M22 84q28 12 56 0v9q-28 12-56 0z" fill="#2f7cf6"/>`
+};
+const CH=[
+ {id:'vos',n:'Vos',r:0,p:0,bg:'#ffe6d6'},
+ {id:'ping',n:'Pinguïn',r:0,p:20,bg:'#dff1ff'},
+ {id:'panda',n:'Panda',r:0,p:30,bg:'#e8f6e2'},
+ {id:'lama',n:'Lama',r:0,p:40,bg:'#ffeef5'},
+ {id:'robot',n:'Robot',r:1,p:60,bg:'#e6ecf5'},
+ {id:'octo',n:'Octopus',r:1,p:80,bg:'#d8f3f5'},
+ {id:'haai',n:'Haai',r:1,p:90,bg:'#d6ebff'},
+ {id:'axo',n:'Axolotl',r:2,p:120,bg:'#e4f7f0'},
+ {id:'een',n:'Eenhoorn',r:2,p:150,bg:'#f1e8ff'},
+ {id:'draak',n:'Draak',r:3,p:250,bg:'#fff1cc'},
+ {id:'beer',n:'IJsbeer',r:3,p:null,bg:'#dcefff',how:'Niet te koop: krijg je bij een streak van 7 dagen'}
+];
+const RAR=[['Gewoon','#7d879a'],['Zeldzaam','#2f7cf6'],['Episch','#a24de0'],['Legendarisch','#e09a00']];
+const chr=id=>CH.find(c=>c.id===id)||CH[0];
+const av=(id,cls='')=>`<span class="av ${cls}" style="--avbg:${chr(id).bg}"><svg viewBox="0 0 100 100" width="100%" height="100%">${ART[id]||ART.vos}</svg></span>`;
+const FOX=`<svg viewBox="0 0 100 100" class="big">${ART.vos}</svg>`;
+
+/* ---------- rekenen-generatoren ---------- */
+const G={
+ big:[
+  ()=>{const n=r(12,989)*1000+r(1,999);const a=Math.round(n/1000)*1000;return{s:'Rond af op duizendtallen',p:fmt(n),k:'num',a,show:fmt(a),t:'Kijk naar het honderdtal. Is dat 5 of meer? Dan rond je naar boven af.'}},
+  ()=>{const a=r(13,89),b=r(12,48);return{s:'Reken uit',p:`${a} × ${b}`,k:'num',a:a*b,show:fmt(a*b),t:`Splits het: ${a} × ${b-b%10} + ${a} × ${b%10}.`}},
+  ()=>{const d=r(12,25),q=r(14,48);return{s:'Reken uit',p:`${fmt(d*q)} : ${d}`,k:'num',a:q,show:q,t:`Controleer met keer: ${q} × ${d} = ${fmt(d*q)}.`}},
+  ()=>{let n,s,pos;do{n=r(1000000,9899999);s=String(n);pos=r(0,5)}while(s[pos]==='0'||s.split(s[pos]).length!==2);const d=+s[pos],v=d*10**(6-pos);return{s:'Wat is de waarde van het dikgedrukte cijfer?',p:'',pv:[s,pos],k:'choice',o:shuffle([v,v*10,v/10]).map(fmt),a:fmt(v),t:'Tel de plaatsen vanaf rechts: eenheden, tientallen, honderdtallen, duizendtallen…'}},
+  ()=>{const m=r(1,9),t=pick([[100,'honderd'],[250,'tweehonderdvijftig'],[500,'vijfhonderd'],[750,'zevenhonderdvijftig']]);const w=['één','twee','drie','vier','vijf','zes','zeven','acht','negen'][m-1];const v=m*1e6+t[0]*1000;return{s:'Schrijf in cijfers',p:`${w} miljoen ${t[1]}duizend`,k:'choice',o:shuffle([v,m*1e6+t[0]*100,m*1e7+t[0]*1000]).map(fmt),a:fmt(v),t:'Een miljoen heeft zes nullen: 1.000.000.'}},
+  ()=>{const n=r(100,989)*1000+r(0,999),plus=pick([1000,10000,100000]);return{s:'Welk getal is '+fmt(plus)+' meer?',p:fmt(n)+' + '+fmt(plus),k:'num',a:n+plus,show:fmt(n+plus),t:'Alleen één cijfer verandert (tenzij je over de 9 gaat).'}}
+ ],
+ frac:[
+  ()=>{const d=pick([2,3,4,5,8,10]),n=r(1,d-1),m=r(2,12),tot=d*m;return{s:'Reken uit',p:`${fr(n,d)} deel van ${tot}`,k:'num',a:n*m,show:n*m,t:`Eerst ${fr(1,d)}: ${tot} : ${d} = ${m}. Dan × ${n}.`}},
+  ()=>{const b=pick([[1,2],[1,3],[2,3],[1,4],[3,4],[2,5],[3,5],[4,5],[5,6],[3,8],[5,8]]),k=r(2,6);return{s:'Schrijf zo eenvoudig mogelijk',p:fr(b[0]*k,b[1]*k),k:'frac',exact:true,a:b[0]+'/'+b[1],show:b[0]+'/'+b[1],ph:'bijv. 2/3',t:`Deel teller en noemer door hetzelfde getal: ${k}.`}},
+  ()=>{const d=pick([5,6,7,8,9,10,12]),a=r(1,d-2),b=r(1,d-1-a);return{s:'Reken uit. Typ je antwoord als breuk.',p:`${fr(a,d)} + ${fr(b,d)}`,k:'frac',v:(a+b)/d,show:`${a+b}/${d}`,ph:'bijv. 3/8',t:'Gelijke noemers: tel alleen de tellers op.'}},
+  ()=>{const [d1,d2]=pick([[2,4],[2,8],[4,8],[3,6],[5,10],[2,6],[2,10],[3,9]]);const a=r(1,d1-1),b=r(1,d2-1);const tn=a*d2/d1+b;const g=gcd(tn,d2);return{s:'Reken uit. Typ je antwoord als breuk.',p:`${fr(a,d1)} + ${fr(b,d2)}`,k:'frac',v:a/d1+b/d2,show:`${tn/g}/${d2/g}`,ph:'bijv. 3/4',t:`Maak de noemers gelijk: ${fr(a,d1)} = ${fr(a*d2/d1,d2)}.`}},
+  ()=>{const set=shuffle([[1,2],[2,3],[3,4],[3,5],[5,8],[2,5],[7,10],[1,3]]).slice(0,3);const best=set.reduce((m,x)=>x[0]/x[1]>m[0]/m[1]?x:m);return{s:'Welke breuk is het grootst?',p:'',k:'choice',o:set.map(x=>fr(x[0],x[1])),a:fr(best[0],best[1]),t:'Maak er kommagetallen van, of maak de noemers gelijk.'}},
+  ()=>{const d=pick([4,5,8,10]),n=r(1,d-1),tot=d*r(3,9)*10;return{s:'Hoeveel kinderen?',p:`Van de ${tot} kinderen op school komt ${fr(n,d)} deel met de bus.`,k:'num',a:tot/d*n,show:tot/d*n,t:`${tot} : ${d} × ${n}.`}}
+ ],
+ dec:[
+  ()=>{const x=r(11,999)/100,f=pick([10,100,1000]),m=Math.random()<.5;return{s:'Reken uit',p:`${fmt(x)} ${m?'×':':'} ${fmt(f)}`,k:'num',a:m?x*f:x/f,show:fmt(m?x*f:x/f),t:m?'Bij keer 10, 100, 1000 schuift de komma naar rechts.':'Bij delen door 10, 100, 1000 schuift de komma naar links.'}},
+  ()=>{const a=r(100,999)/100,b=r(10,99)/10;return{s:'Reken uit',p:`${fmt(a)} + ${fmt(b)}`,k:'num',a:a+b,show:fmt(a+b),t:'Zet de komma’s onder elkaar.'}},
+  ()=>{const a=r(500,999)/100,b=r(100,450)/100;return{s:'Reken uit',p:`${fmt(a)} − ${fmt(b)}`,k:'num',a:a-b,show:fmt(a-b),t:'Zet de komma’s onder elkaar.'}},
+  ()=>{const f=pick([[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[1,10],[7,10],[1,8],[1,20]]);return{s:'Schrijf als kommagetal',p:fr(f[0],f[1]),k:'num',a:f[0]/f[1],show:fmt(f[0]/f[1]),t:'Deel de teller door de noemer.'}},
+  ()=>{const t=pick([['0,5','0,45','0,405'],['2,3','2,25','2,099'],['0,7','0,69','0,075'],['1,1','1,08','1,009']]);return{s:'Welk getal is het grootst?',p:'',k:'choice',o:shuffle(t),a:t[0],t:'Vergelijk eerst de tienden, dan de honderdsten. Meer cijfers is niet altijd groter!'}},
+  ()=>{const p=r(12,48)/10,n=r(3,6);return{s:'Hoeveel betaal je?',p:`Een schrift kost ${money(p)}. Je koopt er ${n}.`,k:'num',a:p*n,show:money(p*n),t:`${fmt(p)} × ${n}.`}}
+ ],
+ pct:[
+  ()=>{const p=pick([10,20,25,50,75,5,40,30]),n=r(2,30)*20;return{s:'Reken uit',p:`${p}% van ${n}`,k:'num',a:n*p/100,show:fmt(n*p/100),t:`Eerst 10% of 1% uitrekenen helpt. 10% van ${n} = ${fmt(n/10)}.`}},
+  ()=>{const n=r(2,9)*100,p=r(2,9);return{s:'Reken uit',p:`${p}% van ${fmt(n)}`,k:'num',a:n*p/100,show:fmt(n*p/100),t:`1% van ${fmt(n)} = ${n/100}.`}},
+  ()=>{const p=pick([10,20,25,50]),pr=r(1,10)*20;return{s:'Wat betaal je?',p:`Een skateboard kost ${money(pr)}. Je krijgt ${p}% korting.`,k:'num',a:pr*(1-p/100),show:money(pr*(1-p/100)),t:`Korting: ${p}% van ${pr} = ${fmt(pr*p/100)}. Haal dat van de prijs af.`}},
+  ()=>{const f=pick([[1,2,50],[1,4,25],[3,4,75],[1,5,20],[2,5,40],[1,10,10],[3,10,30],[1,20,5]]);return{s:'Hoeveel procent is dit?',p:fr(f[0],f[1])+' = … %',k:'num',a:f[2],show:f[2]+'%',t:'Maak er honderdsten van: hoeveel van de 100?'}},
+  ()=>{const tot=pick([20,25,50]),part=r(2,tot-2);const a=part*100/tot;return{s:'Hoeveel procent?',p:`In groep 8 zitten ${tot} kinderen. Er komen er ${part} op de fiets.`,k:'num',a,show:a+'%',t:`${tot} kinderen is 100%. Eén kind is ${100/tot}%.`}}
+ ],
+ ver:[
+  ()=>{const n=r(2,4),u=r(6,30)*10,m=n*r(2,4);return{s:'Wat kost het?',p:`${n} pakken sap kosten ${money(n*u/100)}. Wat kosten ${m} pakken?`,k:'num',a:m*u/100,show:money(m*u/100),t:'Maak een verhoudingstabel: eerst 1 pak, dan het aantal dat je zoekt.'}},
+  ()=>{const g=r(2,6)*50,p=pick([2,6,8,10,12]);return{s:'Hoeveel gram?',p:`Voor 4 personen heb je ${g} gram pasta nodig. Hoeveel voor ${p} personen?`,k:'num',a:g*p/4,show:fmt(g*p/4)+' gram',t:`Eerst voor 1 persoon: ${g} : 4 = ${fmt(g/4)} gram.`}},
+  ()=>{const s=pick([[100000,1],[50000,.5],[25000,.25],[200000,2]]),cm=r(2,9);return{s:'Hoeveel km in het echt?',p:`Schaal 1 : ${fmt(s[0])}. Op de kaart is de afstand ${cm} cm.`,k:'num',a:cm*s[1],show:fmt(cm*s[1])+' km',t:`1 cm op de kaart is ${fmt(s[0])} cm = ${fmt(s[1])} km.`}},
+  ()=>{const v=pick([40,60,80,100,120,16]),t=pick([['30 minuten',.5],['1,5 uur',1.5],['2 uur',2],['15 minuten',.25],['45 minuten',.75]]);return{s:'Hoe ver kom je?',p:`Je gaat ${v} km per uur. Hoeveel km leg je af in ${t[0]}?`,k:'num',a:v*t[1],show:fmt(v*t[1])+' km',t:'Een half uur is de helft, een kwartier is een kwart van een uur.'}},
+  ()=>{const a=r(2,5),b=r(2,5)+a,k=r(2,6);return{s:'Vul de verhoudingstabel aan',p:`Voor ${a} glazen limonade heb je ${b} dl water nodig. Hoeveel dl voor ${a*k} glazen?`,k:'num',a:b*k,show:b*k+' dl',t:`${a*k} is ${k} keer zo veel als ${a}.`}}
+ ],
+ met:[
+  ()=>{const c=pick([['km','m',1000],['m','cm',100],['kg','g',1000],['l','ml',1000],['l','dl',10],['m','mm',1000],['cm','mm',10],['l','cl',100]]);if(Math.random()<.5){const x=r(11,99)/10;return{s:'Reken om',p:`${fmt(x)} ${c[0]} = … ${c[1]}`,k:'num',a:x*c[2],show:fmt(x*c[2])+' '+c[1],t:`1 ${c[0]} = ${fmt(c[2])} ${c[1]}.`}}const y=r(2,90)*c[2]/10;return{s:'Reken om',p:`${fmt(y)} ${c[1]} = … ${c[0]}`,k:'num',a:y/c[2],show:fmt(y/c[2])+' '+c[0],t:`1 ${c[0]} = ${fmt(c[2])} ${c[1]}.`}},
+  ()=>{const h=pick([1.5,2.5,.75,3.25,1.25,.25]);return{s:'Hoeveel minuten?',p:`${fmt(h)} uur = … minuten`,k:'num',a:h*60,show:h*60+' minuten',t:'1 uur = 60 minuten. Een kwartier = 15 minuten.'}},
+  ()=>{const h=r(8,15),m=pick([0,15,20,30,45,50]),d=r(7,28)*5;const e=h*60+m+d;const tt=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0');return{s:'Hoe lang duurt het?',p:`De film begint om ${tt(h*60+m)} en is klaar om ${tt(e)}. Hoeveel minuten duurt de film?`,k:'num',a:d,show:d+' minuten',t:'Tel eerst door tot het hele uur, dan verder.'}},
+  ()=>{const l=r(3,12),b=r(2,9);return{s:'Oppervlakte',p:`Een moestuin is ${l} m lang en ${b} m breed. Hoeveel m² is de oppervlakte?`,k:'num',a:l*b,show:l*b+' m²',t:'Oppervlakte = lengte × breedte.'}},
+  ()=>{const l=r(3,15),b=r(2,9);return{s:'Omtrek',p:`Om een veld van ${l} m bij ${b} m komt een hek. Hoeveel meter hek is dat?`,k:'num',a:2*(l+b),show:2*(l+b)+' m',t:'Omtrek = alle zijden bij elkaar opgeteld.'}}
+ ]
+};
+
+let SUBJ={},CATS={};
+const dark=h=>{const n=parseInt(h.slice(1),16);const f=x=>Math.round(x*.78);return'#'+[n>>16,n>>8&255,n&255].map(x=>f(x).toString(16).padStart(2,'0')).join('')};
+function buildContent(c){
+ CATS=c.categorieen||{};SUBJ={};
+ for(const k of ['rek','spe']){const v=c.vakken[k];if(!v)continue;
+  SUBJ[k]={n:v.naam,units:v.units.map(u=>({id:u.id,t:u.titel,d:u.omschrijving||'',c:u.kleur||'#ff6a1f',cd:dark(u.kleur||'#ff6a1f'),g:u.generator,tip:u.uitleg||[],items:u.oefeningen||[],nieuw:!!u.nieuw}))}}
+}
+const NPU=4; // knopen per unit: les, les, kist, unittoets
+const nodeKeys=sj=>SUBJ[sj].units.flatMap(u=>[0,1,2,3].map(n=>u.id+':'+n));
+const curIdx=sj=>{const k=nodeKeys(sj);const i=k.findIndex(x=>!S.done[x]);return i<0?k.length:i};
+
+let KLAS=[]; // klasgenoten van de server: {bijnaam,karakter,week_xp,bezit,ik}
+/* ---------- opslag: alleen in deze browser ---------- */
+/* ---------- opslag: Supabase (EU), alleen bijnaam + voortgang ---------- */
+const CFG=window.SLIMVOS||{};const TOK='slimvos-token';
+let TOKEN=null,saveT=null,saving=false;
+const rpc=(fn,args)=>fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':CFG.key,'Content-Type':'application/json'},body:JSON.stringify(args)}).then(r=>{if(!r.ok)throw new Error('server '+r.status);return r.status===204?null:r.json()});
+const pushSave=()=>{if(!S||!TOKEN)return;saving=true;rpc('leerling_opslaan',{p_token:TOKEN,p_data:S,p_week_xp:weekStats().xp,p_karakter:S.char}).then(ok=>{saving=false;if(ok===false)logout('Je bent uitgelogd. Log opnieuw in.')}).catch(()=>{saving=false;toast('Opslaan lukt even niet. We proberen het zo opnieuw.');clearTimeout(saveT);saveT=setTimeout(pushSave,15000)})};
+const save=()=>{clearTimeout(saveT);saveT=setTimeout(pushSave,800)};
+addEventListener('pagehide',()=>{if(S&&TOKEN){clearTimeout(saveT);try{fetch(CFG.url+'/rest/v1/rpc/leerling_opslaan',{method:'POST',keepalive:true,headers:{'apikey':CFG.key,'Content-Type':'application/json'},body:JSON.stringify({p_token:TOKEN,p_data:S,p_week_xp:weekStats().xp,p_karakter:S.char})})}catch(e){}}});
+const loadKlas=()=>TOKEN?rpc('leerling_klas',{p_token:TOKEN}).then(r=>{KLAS=r||[];if(S&&$('#lesson').hidden)render()}).catch(()=>{}):Promise.resolve();
+function logout(msg){clearTimeout(saveT);if(TOKEN)rpc('leerling_uitloggen',{p_token:TOKEN}).catch(()=>{});TOKEN=null;S=null;KLAS=[];try{localStorage.removeItem(TOK)}catch(e){}render();if(msg)toast(msg)}
+
+/* ---------- datums ---------- */
+const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const today=()=>ds(new Date());
+const monday=s=>{const d=pd(s);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return ds(d)};
+const dow=()=>(pd(today()).getDay()+6)%7;
+
+/* ---------- profiel ---------- */
+const newProfile=name=>({v:1,name,char:'vos',owned:['vos'],gems:15,xp:0,streak:0,best:0,last:null,freezes:0,done:{},days:{},claimed:{},ok:0,units:0});
+let S=null;
+const day=(t=today())=>S.days[t]||(S.days[t]={xp:0,les:0,perf:0,rek:0,ww:0,ok:0,combo:0});
+const curStreak=()=>{const t=today();if(S.last===t||S.last===add(t,-1))return S.streak;if(S.freezes>0&&S.last===add(t,-2))return S.streak;return 0};
+const weekStats=()=>{const m=monday(today());let xp=0,days=0;for(let i=0;i<7;i++){const d=S.days[add(m,i)];if(d){xp+=d.xp;if(d.les)days++}}return{xp,days}};
+
+/* ---------- opdrachten ---------- */
+const DAILY=[
+ {id:'xp40',t:'Verdien 40 XP',g:10,n:40,v:d=>d.xp},
+ {id:'les3',t:'Maak 3 lessen af',g:10,n:3,v:d=>d.les},
+ {id:'perf',t:'Maak een les zonder fouten',g:15,n:1,v:d=>d.perf},
+ {id:'rek',t:'Maak een rekenles af',g:5,n:1,v:d=>d.rek},
+ {id:'ww',t:'Maak een werkwoordles af',g:10,n:1,v:d=>d.ww},
+ {id:'ok15',t:'Beantwoord 15 vragen goed',g:10,n:15,v:d=>d.ok},
+ {id:'combo5',t:'Haal 5 goed op een rij',g:10,n:5,v:d=>d.combo}
+];
+const WEEKLY=[
+ {id:'wxp',t:'Verdien 200 XP deze week',g:40,n:200,v:w=>w.xp},
+ {id:'wd',t:'Oefen op 4 dagen deze week',g:40,n:4,v:w=>w.days}
+];
+const MILES=[
+ {id:'unit',t:'Rond je eerste unit af',g:25,n:1,v:()=>S.units},
+ {id:'s3',t:'Haal een streak van 3 dagen',g:20,n:3,v:()=>S.best},
+ {id:'s7',t:'Haal een streak van 7 dagen (+ IJsbeer!)',g:50,n:7,v:()=>S.best},
+ {id:'c3',t:'Verzamel 3 karakters',g:30,n:3,v:()=>S.owned.length},
+ {id:'ok100',t:'Beantwoord 100 vragen goed',g:40,n:100,v:()=>S.ok}
+];
+const hash=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const todaysDaily=()=>{const t=today();const rest=DAILY.slice(1).map(q=>[hash(t+q.id),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return[DAILY[0],rest[0],rest[1]]};
+const questList=()=>{const t=today(),w=monday(t),d=day(t),ws=weekStats();return[
+ ...todaysDaily().map(q=>({...q,key:'d:'+t+':'+q.id,cur:q.v(d),grp:'d'})),
+ ...WEEKLY.map(q=>({...q,key:'w:'+w+':'+q.id,cur:q.v(ws),grp:'w'})),
+ ...MILES.map(q=>({...q,key:'m:'+q.id,cur:q.v(),grp:'m'}))]};
+const claimable=()=>questList().filter(q=>q.cur>=q.n&&!S.claimed[q.key]).length;
+
+/* ---------- toast & modal ---------- */
+let tt;
+const toast=h=>{const e=$('#toast');e.innerHTML=h;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2400)};
+const modal=h=>{const m=$('#modal');m.innerHTML=`<div class="mbox" role="dialog" aria-modal="true">${h}</div>`;m.hidden=false;const b=m.querySelector('button');if(b)b.focus()};
+const closeModal=()=>{$('#modal').hidden=true};
+
+/* ---------- login ---------- */
+function renderLogin(){
+ if(!CFG.url||!CFG.key){$('#app').innerHTML='<p style="padding:24px">Slimvos is nog niet gekoppeld aan de database (config.js).</p>';return}
+ $('#app').innerHTML=`<div class="login">
+ <div class="hero"><div>${FOX}<h1>Slimvos</h1><p>Elke dag een paar minuten rekenen en spelling. Spaar diamanten en verzamel karakters!</p></div></div>
+ <form class="pane" id="lf">
+  <h2 style="font-size:30px">Inloggen</h2>
+  <label for="kc">Klascode</label><input id="kc" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="bijv. K7XQ2" required style="text-transform:uppercase">
+  <label for="nick">Bijnaam</label><input id="nick" maxlength="16" autocomplete="username" required>
+  <label for="pin">Pincode</label><input id="pin" maxlength="6" inputmode="numeric" autocomplete="current-password" type="password" required>
+  <p class="small" id="lerr" role="alert" style="color:var(--bad);margin:0"></p>
+  <button class="btn wide" type="submit" id="lgo">Inloggen</button>
+  <div class="note">${I.shield}<span>Je inlog krijg je van je juf of meester. Slimvos bewaart alleen je bijnaam en je voortgang, geen echte naam.</span></div>
+  <a class="small" href="leraar.html" style="text-align:center">Leraar? Ga naar het leraarscherm</a>
+ </form></div>`;
+ $('#lf').onsubmit=e=>{e.preventDefault();const b=$('#lgo');b.disabled=true;$('#lerr').textContent='';
+  rpc('leerling_login',{p_code:$('#kc').value,p_bijnaam:$('#nick').value,p_pin:$('#pin').value}).then(r=>{b.disabled=false;
+   if(!r||r.fout){$('#lerr').textContent=r&&r.fout==='geblokkeerd'?'Te vaak een verkeerde pincode. Wacht een kwartier of vraag je juf of meester om hulp.':'Dat klopt niet. Kijk je klascode, bijnaam en pincode nog eens na.';return}
+   login(r)}).catch(()=>{b.disabled=false;$('#lerr').textContent='Geen verbinding met Slimvos. Probeer het zo nog eens.'})};
+}
+function login(r){
+ TOKEN=r.token||TOKEN;try{localStorage.setItem(TOK,TOKEN)}catch(e){}
+ const d=r.data||{};S=d&&d.v?d:newProfile(r.bijnaam);S.name=r.bijnaam;S.klas=r.klas;if(!S.done)S.done={};
+ if(!location.hash)location.hash='leren';render();loadKlas();
+}
+/* ---------- app shell ---------- */
+const TABS=[['leren','Leren','home'],['opdrachten','Opdrachten','target'],['ranglijst','Ranglijst','trophy'],['winkel','Winkel','shop'],['profiel','Profiel','user']];
+let subj='rek';
+const tab=()=>{const h=location.hash.slice(1);return TABS.some(t=>t[0]===h)?h:'leren'};
+const statsHTML=()=>{const st=curStreak();return`<span class="stat f ${st?'':'zero'}" title="Streak">${I.flame}${st}</span><span class="stat g" title="Diamanten">${I.gem}${S.gems}</span><span class="stat xpc" title="XP">${I.xp}${S.xp}</span>`};
+function render(){
+ if(!S){renderLogin();return}
+ const t=tab(),cq=claimable();
+ const nav=cls=>TABS.map(x=>`<button class="nav ${t===x[0]?'on':''}" data-t="${x[0]}" aria-label="${x[1]}">${I[x[2]]}<span class="lbl">${x[1]}</span>${x[0]==='opdrachten'&&cq?`<span class="dot">${cq}</span>`:''}</button>`).join('');
+ $('#app').innerHTML=`<div class="shell">
+ <aside class="side"><div class="logo"><svg viewBox="0 0 100 100">${ART.vos}</svg><span>slimvos</span></div>${nav()}</aside>
+ <div><header class="topbar">${av(S.char)}${statsHTML()}</header><main class="main" id="main">${PAGES[t]()}</main></div>
+ <aside class="rail">${railHTML()}</aside>
+ <nav class="bottom">${nav()}</nav></div>`;
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.t});
+ BIND[t]&&BIND[t]();
+ document.querySelectorAll('[data-claim]').forEach(b=>b.onclick=()=>claim(b.dataset.claim));
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go});
+}
+function railHTML(){
+ const qs=questList().filter(q=>q.grp==='d');
+ const lb=board().slice(0,4);
+ return`<div class="box"><div class="statsrow">${statsHTML()}</div></div>
+ <div class="box"><h3>Dagopdrachten <button class="link" data-go="opdrachten">Alles zien</button></h3>${qs.map(questRow).join('')}</div>
+ <div class="box"><h3>Weekklassement <button class="link" data-go="ranglijst">Bekijken</button></h3>${lb.map(rankRow).join('')}</div>`;
+}
+
+/* ---------- pagina's ---------- */
+const PAGES={
+ leren(){
+  const SB=SUBJ[subj];const prog=curIdx(subj);
+  let h=`<div class="subj" role="tablist">${Object.entries(SUBJ).map(([k,v])=>`<button data-s="${k}" class="${k===subj?'on':''}" role="tab" aria-selected="${k===subj}">${v.n}</button>`).join('')}</div>`;
+  SB.units.forEach((u,ui)=>{
+   h+=`<section><div class="unit" style="background:${u.c}"><div><small>${SB.n} · unit ${ui+1}${u.nieuw?' · nieuw!':''}</small><h2>${u.t}</h2><p>${u.d}</p></div><button class="tipb" data-tip="${ui}">${I.bulb}Uitleg</button></div><div class="nodes">`;
+   for(let n=0;n<NPU;n++){
+    const gi=ui*NPU+n,done=!!S.done[u.id+':'+n],cur=gi===prog,lock=!done&&gi>prog;
+    const x=Math.round(Math.sin((n+ui)*1.3)*70);
+    const icon=lock?I.lock:n===2?I.chest:done?(n===3?I.crown:I.check):n===3?I.crown:I.star;
+    const lbl=n===2?'Schatkist':n===3?'Unittoets':'Les '+(n<2?n+1:n);
+    h+=`<button class="node ${done?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="${lock?'':`--c:${u.c};--cd:${u.cd};`}transform:translateX(${x}px)" data-n="${ui},${n}" aria-label="${lbl}${lock?' (op slot)':done?' (klaar)':''}">${cur?`<span class="start">${n===2?'OPENEN':'START'}</span>`:''}${icon}</button>`;
+   }
+   h+=`</div></section>`;
+  });
+  return h;
+ },
+ opdrachten(){
+  const qs=questList();const g=k=>qs.filter(q=>q.grp===k).map(questRow).join('');
+  const hrs=24-new Date().getHours();
+  return`<div class="pagehead"><svg viewBox="0 0 32 32" width="64" height="64">${I.target.replace(/<\/?svg[^>]*>/g,'')}</svg><div><h1>Opdrachten</h1><p>Haal opdrachten en verdien diamanten voor de winkel.</p></div></div>
+  <h2 class="secth">Dagopdrachten <small>nog ${hrs} uur</small></h2><div class="box">${g('d')}</div>
+  <h2 class="secth">Weekopdrachten <small>nog ${7-dow()} ${7-dow()===1?'dag':'dagen'}</small></h2><div class="box">${g('w')}</div>
+  <h2 class="secth">Mijlpalen <small>één keer te halen</small></h2><div class="box">${g('m')}</div>`;
+ },
+ ranglijst(){
+  const b=board();
+  const own={};KLAS.filter(k=>!k.ik).forEach(k=>(k.bezit||[]).forEach(c=>own[c]=(own[c]||0)+1));S.owned.forEach(c=>own[c]=(own[c]||0)+1);const NK=Math.max(1,KLAS.length);
+  const pop=CH.filter(c=>c.id!=='vos').map(c=>[c,own[c.id]||0]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  return`<div class="pagehead"><svg viewBox="0 0 32 32" width="64" height="64">${I.trophy.replace(/<\/?svg[^>]*>/g,'')}</svg><div><h1>Weekklassement</h1><p>Wie verdient deze week de meeste XP? Elke maandag begint het opnieuw.</p></div></div>
+  <div class="box">${b.map(rankRow).join('')}</div>
+  <h2 class="secth">Wie heeft wat? <small>${NK} leerlingen</small></h2>
+  <div class="box">${pop.map(([c,n])=>`<div class="item" style="padding:6px 0">${av(c.id).replace('class="av','style="width:56px;height:56px" class="av')}<div><b>${c.n}</b><div class="bar" style="margin-top:6px"><i style="width:${Math.round(n/NK*100)}%;background:${RAR[c.r][1]}"></i></div></div><span class="small">${n} van ${NK}</span></div>`).join('')}</div>
+  <p class="small">${esc(S.klas||'')}</p>`;
+ },
+ winkel(){
+  const own={};KLAS.filter(k=>!k.ik).forEach(k=>(k.bezit||[]).forEach(c=>own[c]=(own[c]||0)+1));
+  return`<div class="pagehead"><svg viewBox="0 0 32 32" width="64" height="64">${I.shop.replace(/<\/?svg[^>]*>/g,'')}</svg><div><h1>Winkel</h1><p>Je hebt <span class="stat g" style="vertical-align:middle">${I.gem}${S.gems}</span> diamanten.</p></div></div>
+  <h2 class="secth">Hulpmiddelen</h2>
+  <div class="box item"><svg viewBox="0 0 48 48" width="64" height="64">${I.ice.replace(/<\/?svg[^>]*>/g,'')}</svg><div><b>Streakbevriezer</b><div class="small">Mis je een dag? Dan blijft je streak toch staan. Je hebt er ${S.freezes} van de 2.</div></div><button class="btn blue qbtn" id="buyF" ${S.freezes>=2||S.gems<25?'disabled':''}>${I.gem}25</button></div>
+  <h2 class="secth">Karakters <small>${S.owned.length} van ${CH.length} verzameld</small></h2>
+  <div class="grid">${CH.map(c=>{const has=S.owned.includes(c.id),eq=S.char===c.id;const rr=RAR[c.r];
+   const btn=eq?`<button class="btn ghost" disabled>Gekozen</button>`:has?`<button class="btn ghost" data-eq="${c.id}">Kiezen</button>`:c.p==null?`<button class="btn" disabled>Streak 7</button>`:`<button class="btn blue" data-buy="${c.id}" ${S.gems<c.p?'disabled':''}>${I.gem}${c.p}</button>`;
+   return`<div class="char ${has?'':'lockd'} ${eq?'eq':''}">${av(c.id)}<b>${c.n}</b><span class="rar" style="background:${rr[1]}">${rr[0]}</span><span class="who">${c.how?c.how:`${own[c.id]||0} klasgenoten hebben deze`}</span>${btn}</div>`}).join('')}</div>`;
+ },
+ profiel(){
+  const st=curStreak(),m=monday(today());
+  const wk=['ma','di','wo','do','vr','za','zo'].map((l,i)=>{const d=add(m,i);const on=S.days[d]&&S.days[d].les;return`<div>${l}<i class="${on?'on':''} ${d===today()?'today':''}">${on?I.check.replace('<svg','<svg width="18" height="18"'):''}</i></div>`}).join('');
+  return`<div class="hero2">${av(S.char)}<div><h1 style="font-size:34px">${esc(S.name)}</h1><p class="small" style="font-size:15px">Speelt als ${chr(S.char).n} · ${S.owned.length} van ${CH.length} karakters</p></div></div>
+  <div class="tiles">
+   <div class="tile">${I.flame}<div><b>${st}</b><small>dagen streak</small></div></div>
+   <div class="tile">${I.xp}<div><b>${S.xp}</b><small>XP totaal</small></div></div>
+   <div class="tile">${I.gem}<div><b>${S.gems}</b><small>diamanten</small></div></div>
+   <div class="tile">${I.crown.replace('<svg','<svg class="ic"')}<div><b>${S.best}</b><small>langste streak</small></div></div>
+  </div>
+  <h2 class="secth">Deze week</h2><div class="box week">${wk}</div>
+  <h2 class="secth">Mijn verzameling</h2>
+  <div class="grid">${CH.filter(c=>S.owned.includes(c.id)).map(c=>`<div class="char ${S.char===c.id?'eq':''}">${av(c.id)}<b>${c.n}</b><span class="rar" style="background:${RAR[c.r][1]}">${RAR[c.r][0]}</span></div>`).join('')}</div>
+  <div class="demo"><div class="row"><button class="btn ghost" id="dOut">Uitloggen</button></div></div>
+  <div class="note" style="margin-top:16px">${I.shield}<span>Slimvos bewaart alleen je bijnaam en je voortgang. Je juf of meester kan je voortgang zien.</span></div>`;
+ }
+};
+const BIND={
+ leren(){
+  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{subj=b.dataset.s;render()});
+  document.querySelectorAll('[data-tip]').forEach(b=>b.onclick=()=>{const u=SUBJ[subj].units[+b.dataset.tip];modal(`<h2>${u.t}</h2><ul>${u.tip.map(x=>`<li class="ex">${x}</li>`).join('')}</ul><button class="btn wide" id="mc">Begrepen</button>`);$('#mc').onclick=closeModal});
+  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const [ui,n]=b.dataset.n.split(',').map(Number);const gi=ui*NPU+n;if(gi>curIdx(subj)&&!S.done[SUBJ[subj].units[ui].id+':'+n]){toast('Maak eerst de vorige les af');return}if(n===2){openChest(ui,gi);return}startLesson(subj,ui,n)});
+ },
+ winkel(){
+  const f=$('#buyF');if(f)f.onclick=()=>{if(S.gems<25||S.freezes>=2)return;S.gems-=25;S.freezes++;save();toast(`${I.gem} Streakbevriezer gekocht!`);render()};
+  document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const c=chr(b.dataset.buy);modal(`<div style="display:flex;justify-content:center">${av(c.id).replace('class="av','style="width:140px;height:140px" class="av')}</div><h2 style="text-align:center">${c.n} kopen?</h2><p style="text-align:center">Dit kost ${c.p} diamanten. Daarna heb je er nog ${S.gems-c.p}.</p><button class="btn blue wide" id="mok">Ja, kopen!</button><button class="btn ghost wide" id="mc">Nee, toch niet</button>`);$('#mc').onclick=closeModal;$('#mok').onclick=()=>{if(S.gems<c.p)return;S.gems-=c.p;S.owned.push(c.id);S.char=c.id;save();closeModal();celebrate(c);render()}});
+  document.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{S.char=b.dataset.eq;save();toast('Je speelt nu als '+chr(S.char).n);render()});
+ },
+ profiel(){
+  $('#dOut').onclick=()=>{pushSave();logout()};
+ }
+};
+function celebrate(c){modal(`<div style="display:flex;justify-content:center">${av(c.id).replace('class="av','style="width:170px;height:170px" class="av')}</div><h2 style="text-align:center">Je hebt de ${c.n}!</h2><p style="text-align:center">${RAR[c.r][0]} karakter. Wie in de klas heeft hem nog meer?</p><button class="btn wide" id="mc">Super!</button>`);$('#mc').onclick=closeModal}
+
+function questRow(q){
+ const pct=Math.min(100,Math.round(q.cur/q.n*100)),done=q.cur>=q.n,got=S.claimed[q.key];
+ const right=got?`<span class="small">Opgehaald</span>`:done?`<button class="btn blue qbtn" data-claim="${q.key}">Ophalen</button>`:`<span class="reward">${I.gem}${q.g}</span>`;
+ return`<div class="quest"><svg viewBox="0 0 48 48" width="44" height="44">${I.chest.replace(/<\/?svg[^>]*>/g,'')}</svg><div><b>${q.t}</b><div class="bar"><i style="width:${pct}%"></i><span>${Math.min(q.cur,q.n)} / ${q.n}</span></div></div>${right}</div>`;
+}
+function claim(key){const q=questList().find(x=>x.key===key);if(!q||q.cur<q.n||S.claimed[key])return;S.claimed[key]=1;S.gems+=q.g;save();toast(`${I.gem} +${q.g} diamanten!`);render()}
+function board(){
+ const rows=KLAS.filter(k=>!k.ik).map(k=>({n:k.bijnaam,c:CH.some(c=>c.id===k.karakter)?k.karakter:'vos',xp:k.week_xp,me:0}));
+ rows.push({n:S.name,c:S.char,xp:weekStats().xp,me:1});
+ return rows.sort((a,b)=>b.xp-a.xp).map((x,i)=>({...x,i:i+1}));
+}
+function rankRow(x){return`<div class="rank ${x.me?'me':''}"><span class="n ${x.i<4?'m'+x.i:''}">${x.i}</span>${av(x.c)}<div><b>${esc(x.n)}${x.me?' (jij)':''}</b><small>${chr(x.c).n}</small></div><span class="stat xpc" style="font-size:15px">${x.xp} XP</span></div>`}
+
+function openChest(ui,gi){
+ const key=SUBJ[subj].units[ui].id+':2';if(S.done[key]){toast('Deze schatkist heb je al geopend');return}const g=10;S.gems+=g;S.done[key]=1;save();
+ modal(`<div style="display:flex;justify-content:center"><svg viewBox="0 0 48 48" width="140" height="140">${I.chest.replace(/<\/?svg[^>]*>/g,'')}</svg></div><h2 style="text-align:center">Schatkist open!</h2><p style="text-align:center;font-size:22px"><span class="stat g" style="font-size:26px">${I.gem}+${g}</span></p><button class="btn wide" id="mc">Verder</button>`);
+ $('#mc').onclick=()=>{closeModal();render()};
+}
+
+/* ---------- les ---------- */
+let L=null;
+const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+let nlVoice=null;
+const findVoice=()=>{if(!canSpeak)return;const v=speechSynthesis.getVoices();nlVoice=v.find(x=>/^nl[-_]NL/i.test(x.lang))||v.find(x=>/^nl/i.test(x.lang))||null};
+if(canSpeak){findVoice();speechSynthesis.onvoiceschanged=findVoice}
+function speak(text,slow){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='nl-NL';if(nlVoice)u.voice=nlVoice;u.rate=slow?.6:.9;speechSynthesis.speak(u)}catch(e){}}
+function wwQ(it){
+ const full=it.zin.replace('_',it.antwoord);const roll=Math.random();
+ const opts=shuffle([it.antwoord,...(it.fout||[])]);
+ if(canSpeak&&roll<.3)return{s:'Dictee: luister en schrijf het werkwoord',say:full,sayHint:`Welke vorm van <b>${esc(it.ww)}</b> hoor je in de zin?`,k:'text',a:it.antwoord,show:it.antwoord,full,t:it.uitleg||''};
+ const typed=roll<.6||!(it.fout&&it.fout.length);
+ return{s:typed?'Typ de goede vorm van het werkwoord':'Kies de goede vorm',sent:it.zin,v:it.ww,k:typed?'text':'choice',a:it.antwoord,o:opts,show:it.antwoord,t:it.uitleg||''};
+}
+function woordQ(it,unit){
+ const cat=CATS[it.cat]||{naam:'',regel:''};const tip=cat.naam?`<b>${esc(cat.naam)}.</b> ${esc(cat.regel)}`:'';
+ const fout=(it.fout||[]).filter(Boolean);
+ const cats=[...new Set(unit.items.filter(x=>x.type==='woord').map(x=>x.cat))].filter(c=>c!==it.cat&&CATS[c]);
+ const types=[];if(canSpeak)types.push('d','d');if(fout.length)types.push('k');if(cats.length>=2)types.push('c');if(!types.length)types.push('k');
+ const t=pick(types);
+ if(t==='d')return{s:'Dictee: schrijf het woord dat je hoort',say:`${it.woord}. ${it.zin} ${it.woord}.`,sayHint:'Luister goed en denk aan de regel.',k:'text',a:it.woord,show:it.woord,t:tip};
+ if(t==='c'){const o=shuffle([it.cat,...shuffle(cats).slice(0,2)]).map(c=>CATS[c].naam);return{s:'Bij welke categorie hoort het dikgedrukte woord?',p:esc(it.zin).replace(new RegExp(esc(it.woord).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),m=>`<b style="color:var(--fox)">${m}</b>`),k:'choice',o,a:cat.naam,show:cat.naam,t:tip}}
+ if(!fout.length)return{s:'Typ dit woord over en onthoud de regel',p:`<b>${esc(it.woord)}</b><br><span class="hint">${esc(it.zin)}</span>`,k:'text',a:it.woord,show:it.woord,t:tip};
+ return{s:'Welk woord is goed geschreven?',p:`<span class="hint">${esc(it.zin.replace(new RegExp(it.woord.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'…'))}</span>`,k:'choice',o:shuffle([it.woord,...fout.slice(0,2)]).map(esc),a:esc(it.woord),show:it.woord,t:tip};
+}
+function itemQ(it,unit){
+ if(it.type==='werkwoord')return wwQ(it);
+ if(it.type==='woord')return woordQ(it,unit);
+ if(it.type==='kies')return{s:it.vraag,k:'choice',o:shuffle([it.antwoord,...(it.fout||[])]).map(esc),a:esc(it.antwoord),show:it.antwoord,t:esc(it.uitleg||'')};
+ if(it.type==='som')return{s:'Reken uit',p:esc(it.vraag),k:'num',a:+String(it.antwoord).replace(',','.'),show:String(it.antwoord),t:esc(it.uitleg||'')};
+ return{s:'Typ het antwoord',p:esc(it.vraag||''),k:'text',a:String(it.antwoord),show:String(it.antwoord),t:esc(it.uitleg||'')};
+}
+function makeQs(sj,ui,n){
+ const u=SUBJ[sj].units[ui],cnt=n===3?10:8;const out=[];
+ let items=shuffle(u.items);
+ const gens=u.g&&G[u.g]?G[u.g]:[];
+ if(gens.length){const nItems=Math.min(items.length,Math.floor(cnt/3));items=items.slice(0,nItems);let pool=[];while(out.length<cnt-nItems){if(!pool.length)pool=shuffle(gens);out.push(pool.pop()())}}
+ const want=gens.length?out.length+items.length:cnt;let i=0;while(out.length<want&&items.length){out.push(itemQ(items[i%items.length],u));i++}
+ return shuffle(out);
+}
+function startLesson(sj,ui,n){
+ const qs=makeQs(sj,ui,n);
+ L={sj,ui,n,qs,i:0,uniq:qs.length,okFirst:0,okCount:0,combo:0,best:0,miss:0,state:'ask',sel:null,t0:Date.now(),wrongSet:new Set()};
+ $('#lesson').hidden=false;document.body.style.overflow='hidden';drawQ();
+}
+function promptHTML(q){
+ if(q.sent){const blank=`<span class="blank">${L.state!=='ask'?esc(q.a):'&nbsp;'}</span>`;return`<div class="speech"><svg viewBox="0 0 100 100">${ART[S.char]}</svg><div class="bubble">${esc(q.sent).replace('_',blank)} <span class="hint">(${esc(q.v)})</span></div></div>`}
+ if(q.say){const done=L.state!=='ask';return`<div class="speech"><svg viewBox="0 0 100 100">${ART[S.char]}</svg><div class="bubble"><div class="spk"><button class="btn blue" id="spk" aria-label="Luister">${I.speaker}Luister</button><button class="btn ghost" id="slow" aria-label="Luister langzaam">${I.slow}Langzaam</button></div><div class="hint" style="margin-top:10px;font-size:17px">${done?esc(q.full||q.say):q.sayHint}</div>${nlVoice||!canSpeak||!speechSynthesis.getVoices().length?'':'<div class="small" style="margin-top:6px">Geen Nederlandse stem gevonden. Zet in je browser of computer een Nederlandse stem aan voor de beste uitspraak.</div>'}</div></div>`}
+ if(q.pv){const [s,pos]=q.pv;const f=fmt(+s);let k=-1;const html=f.split('').map(c=>{if(/\d/.test(c)){k++;return k===pos?`<b style="color:var(--fox);text-decoration:underline">${c}</b>`:c}return c}).join('');return`<div class="speech"><svg viewBox="0 0 100 100">${ART[S.char]}</svg><div class="bubble" style="font-size:32px">${html}</div></div>`}
+ if(!q.p)return'';
+ return`<div class="speech"><svg viewBox="0 0 100 100">${ART[S.char]}</svg><div class="bubble">${q.p}</div></div>`;
+}
+function drawQ(){
+ const q=L.qs[L.i];const pct=Math.round(L.okCount/L.uniq*100);
+ const u=SUBJ[L.sj].units[L.ui];
+ let body=`<div class="lsub">${q.s}</div>${promptHTML(q)}`;
+ if(q.k==='choice')body+=`<div class="opts" role="radiogroup">${q.o.map((o,i)=>`<button class="opt ${L.sel===i?'sel':''}" data-o="${i}" role="radio" aria-checked="${L.sel===i}" ${L.state!=='ask'?'disabled':''}><kbd>${i+1}</kbd><span>${q.sent&&q.sent.startsWith('_')?cap(o):o}</span></button>`).join('')}</div>`;
+ else body+=`<input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${q.k==='num'?'decimal':'text'}" placeholder="${q.ph||'Typ je antwoord'}" ${L.state!=='ask'?'disabled':''} value="${esc(L.typed||'')}">`;
+ let foot;
+ if(L.state==='ask')foot=`<div class="lfoot"><div class="lfin"><button class="btn ghost" id="skip">Weet ik niet</button><button class="btn ${L.ready?'ok':''}" id="go" ${L.ready?'':'disabled'}>Controleer</button></div></div>`;
+ else{const g=L.state==='good';foot=`<div class="lfoot ${g?'good':'wrong'}"><div class="lfin"><div class="fb"><span class="ring">${g?I.check.replace('stroke="#fff"','stroke="#14a06a"').replace('<svg','<svg width="36" height="36"'):I.x.replace('currentColor','#e5484d')}</span><div><h3>${g?pick(['Goed zo!','Top!','Helemaal goed!','Knap!']):'Juiste antwoord:'}</h3>${g?(L.combo>=3?`<p>${L.combo} goed op een rij!</p>`:''):`<p><b>${q.sent&&q.sent.startsWith('_')?cap(q.show):q.show}</b></p><p>${q.t}</p>`}</div></div><button class="btn ${g?'ok':'bad'}" id="go">Verder</button></div></div>`}
+ $('#lesson').innerHTML=`<div class="lhead"><button class="x" id="quit" aria-label="Stoppen">${I.x}</button><div class="lprog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%;background:${u.c}"></i></div><span class="combo">${L.combo>=2?I.flame.replace('class="ic"','class="ic" style="width:20px;height:20px;display:inline-block;vertical-align:-3px"')+' '+L.combo:''}</span></div><div class="lbody"><div class="lwrap">${body}</div></div>${foot}`;
+ $('#quit').onclick=()=>{modal(`<h2>Wacht, niet stoppen!</h2><p>Als je nu stopt, ben je je voortgang van deze les kwijt.</p><button class="btn wide" id="mc">Doorgaan met leren</button><button class="btn ghost wide" id="mq">Stoppen</button>`);$('#mc').onclick=closeModal;$('#mq').onclick=()=>{closeModal();endLesson()}};
+ if(q.say){$('#spk').onclick=()=>speak(q.say);$('#slow').onclick=()=>speak(q.say,1);if(L.state==='ask'&&!q.said){q.said=1;setTimeout(()=>speak(q.say),250)}}
+ const go=$('#go');go.onclick=()=>L.state==='ask'?check():next();
+ const sk=$('#skip');if(sk)sk.onclick=()=>{L.typed='';L.sel=null;check(true)};
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{L.sel=+b.dataset.o;L.ready=true;drawQ()});
+ const a=$('#ans');if(a){if(L.state==='ask'){a.focus();a.setSelectionRange(a.value.length,a.value.length)}a.oninput=()=>{L.typed=a.value;const was=L.ready;L.ready=!!a.value.trim();if(was!==L.ready){go.disabled=!L.ready;go.classList.toggle('ok',L.ready)}}}
+ else if(L.state!=='ask')go.focus();
+}
+const parseNums=s=>{s=s.toLowerCase().replace(/\s|€|euro/g,'').replace(/(minuten|minuut|min|gram|uur|km|cm|mm|kg|dl|cl|ml|m²|m2|g|l|m|%|procent)$/,'');const out=[];
+ if(/^-?\d+(,\d+)?$/.test(s))out.push(+s.replace(',','.'));
+ if(/^-?\d*\.\d+$/.test(s))out.push(+s);
+ if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))out.push(+s.replace(/\./g,'').replace(',','.'));
+ if(/^,\d+$/.test(s))out.push(+('0'+s.replace(',','.')));
+ return out};
+function judge(q){
+ if(q.k==='choice')return L.sel!=null&&q.o[L.sel]===q.a;
+ const s=(L.typed||'').trim().replace(/\s+/g,' ');if(!s)return false;
+ if(q.k==='text'){const nm=x=>x.toLowerCase().replace(/[‘’'`´]/g,"'").replace(/\s+/g,' ').trim();return nm(s)===nm(q.a)}
+ if(q.k==='frac'){const c=s.replace(/\s/g,'');if(q.exact)return c===q.a;const mx=s.match(/^(\d+) (\d+)\/(\d+)$/);let v=NaN;if(mx)v=+mx[1]+mx[2]/mx[3];else{const m=c.match(/^(\d+)\/(\d+)$/);if(m&&+m[2])v=m[1]/m[2];else{const n=parseNums(c);if(n.length)v=n[0]}}return Math.abs(v-q.v)<1e-9}
+ return parseNums(s).some(x=>Math.abs(x-q.a)<1e-6);
+}
+function check(skip){
+ const q=L.qs[L.i];const ok=!skip&&judge(q);
+ if(ok){L.okCount++;L.combo++;L.best=Math.max(L.best,L.combo);if(!L.wrongSet.has(L.i)&&!q.retry)L.okFirst++}
+ else{L.combo=0;L.miss++;L.qs.push({...q,retry:1,said:0,o:q.o?shuffle(q.o):q.o})}
+ L.state=ok?'good':'wrong';drawQ();
+}
+function next(){L.i++;L.state='ask';L.sel=null;L.typed='';L.ready=false;if(L.i>=L.qs.length)finish();else drawQ()}
+function endLesson(){L=null;$('#lesson').hidden=true;document.body.style.overflow='';render()}
+function finish(){
+ const perfect=L.miss===0,base=L.n===3?15:10,xp=base+(perfect?5:0);
+ const d=day();const before=claimable();
+ d.xp+=xp;d.les++;d.ok+=L.okCount;d.combo=Math.max(d.combo,L.best);if(perfect)d.perf++;
+ if(L.sj==='rek')d.rek++;else if(SUBJ.spe.units[L.ui].id.startsWith('ww'))d.ww++;
+ S.xp+=xp;S.ok+=L.okCount;
+ const key=SUBJ[L.sj].units[L.ui].id+':'+L.n;let unitDone=false;if(!S.done[key]){S.done[key]=1;if(L.n===3){S.units++;unitDone=true}}
+ const t=today();let bumped=false;
+ if(S.last!==t){const y=add(t,-1);if(S.last===y)S.streak++;else if(S.last&&S.last===add(t,-2)&&S.freezes>0){S.freezes--;S.streak++}else S.streak=1;S.last=t;S.best=Math.max(S.best,S.streak);bumped=true}
+ let bear=false;if(S.best>=7&&!S.owned.includes('beer')){S.owned.push('beer');bear=true}
+ save();
+ const acc=Math.round(L.okFirst/L.uniq*100),secs=Math.round((Date.now()-L.t0)/1000);
+ const newQ=claimable()-before;
+ const screens=[];
+ screens.push(`<div class="endc">${FOX}<h1>${perfect?'Foutloos!':unitDone?'Unit afgerond!':'Les voltooid!'}</h1>
+  <div class="endtiles"><div class="et" style="--c:var(--xp)"><small>XP</small><b>${I.xp}+${xp}</b></div><div class="et" style="--c:var(--ok)"><small>${acc>=90?'Geweldig':'Score'}</small><b>${acc}%</b></div><div class="et" style="--c:var(--gem)"><small>Tijd</small><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b></div></div>
+  ${newQ>0?`<p class="small" style="font-size:16px">${newQ} opdracht${newQ>1?'en':''} klaar! Haal je diamanten op bij Opdrachten.</p>`:''}</div>`);
+ if(bumped){const m=monday(t);const wk=['ma','di','wo','do','vr','za','zo'].map((l,i)=>{const dd=add(m,i);const on=S.days[dd]&&S.days[dd].les;return`<div>${l}<i class="${on?'on':''} ${dd===t?'today':''}">${on?I.check.replace('<svg','<svg width="18" height="18"'):''}</i></div>`}).join('');
+  screens.push(`<div class="endc"><svg viewBox="0 0 24 24" class="flamebig">${I.flame.replace(/<\/?svg[^>]*>/g,'')}</svg><div class="streakn">${S.streak}</div><h1 style="color:var(--flame)">${S.streak===1?'dag streak!':'dagen streak!'}</h1><p style="max-width:34ch">${S.streak===1?'Kom morgen terug om je streak te laten groeien.':'Je oefent elke dag. Houd het vol!'}</p><div class="box week" style="width:min(420px,100%)">${wk}</div></div>`)}
+ if(bear)screens.push(`<div class="endc">${av('beer').replace('class="av','style="width:170px;height:170px" class="av')}<h1 style="color:#2f7cf6">Geheim karakter!</h1><p>Je hebt de IJsbeer verdiend met een streak van 7 dagen.</p></div>`);
+ let k=0;const show=()=>{$('#lesson').innerHTML=`<div class="lbody">${screens[k]}</div><div class="lfoot"><div class="lfin" style="justify-content:flex-end"><button class="btn" id="go">Doorgaan</button></div></div>`;const g=$('#go');g.focus();g.onclick=()=>{k++;if(k<screens.length)show();else endLesson()}};
+ L.state='end';show();
+}
+document.addEventListener('keydown',e=>{
+ if(!$('#modal').hidden){if(e.key==='Escape')closeModal();return}
+ if(!L||$('#lesson').hidden||L.state==='end')return;
+ const q=L.qs[L.i];
+ if(L.state==='ask'&&q&&q.k==='choice'&&/^[1-4]$/.test(e.key)&&+e.key<=q.o.length){L.sel=+e.key-1;L.ready=true;drawQ()}
+ if(e.key==='Enter'){e.preventDefault();if(L.state==='ask'){if(L.ready)check()}else next()}
+});
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+addEventListener('hashchange',()=>{if(S){render();const t=tab();if(t==='ranglijst'||t==='winkel')loadKlas()}});
+
+/* ---------- start ---------- */
+function start(){
+ fetch('content.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(c=>{buildContent(c);
+  try{TOKEN=localStorage.getItem(TOK)}catch(e){}
+  if(!TOKEN||!CFG.url){render();return}
+  rpc('leerling_data',{p_token:TOKEN}).then(r=>{if(!r||r.fout){TOKEN=null;try{localStorage.removeItem(TOK)}catch(e){}render();return}login(r)}).catch(()=>{$('#app').innerHTML='<p style="padding:24px">Geen verbinding met Slimvos. Ververs de pagina.</p>'});
+ }).catch(e=>{$('#app').innerHTML='<p style="padding:24px">De lesstof kon niet worden geladen. Ververs de pagina.</p>'});
+}
+start();
+}
+</script>
+</body>
+</html>
