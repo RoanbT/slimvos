@@ -329,7 +329,13 @@ function aanbevolen(sj){
  const kand=SB.units.map((u,ui)=>({u,ui,m:nivM(u.id),z:(ZWAK()[u.id]||[]).length})).filter(x=>open.has(x.u.id)&&x.m!=null&&NIV()[x.u.id].n>=4);
  kand.forEach(x=>x.score=x.m-x.z*3);kand.sort((a,b)=>a.score-b.score);
  const w=kand.find(x=>x.m<60||x.z>=3);
- if(w)return{ui:w.ui,u:w.u,m:w.m,why:w.m<40?'Dit vind je nog lastig. Met een slimme oefening word je er sterker in.':w.z>=3?'Je hebt hier een paar fouten gemaakt. Die gaan we nog eens oefenen.':'Je hebt dit een tijdje niet geoefend. Even herhalen!'};
+ if(w)return{ui:w.ui,u:w.u,n:5,m:w.m,why:w.m<40?'Dit vind je nog lastig. Met een slimme oefening word je er sterker in.':w.z>=3?'Je hebt hier een paar fouten gemaakt. Die gaan we nog eens oefenen.':'Je hebt dit een tijdje niet geoefend. Even herhalen!'};
+ // niets om te herhalen: de volgende stap op het pad
+ if(ci<keys.length){const [uid,nn]=keys[ci].split(':');const ui=SB.units.findIndex(u=>u.id===uid);const n=+nn;const u=SB.units[ui];
+  const wat=n===2?'Open de schatkist':n===3?'Maak de unittoets':n===4?'Maak het dictee-testje':'Ga verder met les '+(n<2?n+1:n);
+  return{ui,u,n,gi:ci,next:1,why:ci===0?'Hier begin je. Slimvos past de vragen aan jouw niveau aan.':wat+'. Je doet het goed!'}}
+ // pad klaar: oefen het zwakste onderwerp
+ if(kand.length)return{ui:kand[0].ui,u:kand[0].u,n:5,why:'Je hebt alles gehaald! Houd dit onderwerp sterk.'};
  return null;
 }
 const weekStats=()=>{const m=monday(today());const w={xp:0,days:0,les:0,rek:0,spe:0,perf:0,ok:0,toets:0};for(let i=0;i<7;i++){const d=S.days[add(m,i)];if(d){for(const k of ['xp','les','rek','spe','perf','ok','toets'])w[k]+=d[k]||0;if(d.les)w.days++}}return w};
@@ -433,7 +439,7 @@ const PAGES={
   const SB=SUBJ[subj];const prog=curIdx(subj);
   let h=`<div class="subj" role="tablist">${Object.entries(SUBJ).map(([k,v])=>`<button data-s="${k}" class="${k===subj?'on':''}" role="tab" aria-selected="${k===subj}">${v.n}</button>`).join('')}</div>`;
   const ab=aanbevolen(subj);
-  if(ab)h+=`<div class="voorjou"><span class="puic">${I.target}</span><div class="vj"><small>Slim oefenen voor jou</small><b>${esc(ab.u.t)}</b><p class="small">${ab.why}</p></div><button class="btn blue" id="vjgo">Oefen</button></div>`;
+  if(ab)h+=`<div class="voorjou"><span class="puic">${I.target}</span><div class="vj"><small>${ab.next?'Volgende stap voor jou':'Slim oefenen voor jou'}</small><b>${esc(ab.u.t)}</b><p class="small">${ab.why}</p></div><button class="btn blue" id="vjgo">${ab.next?(ab.n===2?'Openen':'Start'):'Oefen'}</button></div>`;
   let off=0;
   SB.units.forEach((u,ui)=>{
    h+=`<section><div class="unit" style="background:${u.c}"><div><small>${SB.n} · ${u.dictee?'testje':'unit '+(SB.units.slice(0,ui+1).filter(x=>!x.dictee).length)}${u.nieuw?' · nieuw!':''}</small><h2>${u.t}</h2><p>${u.d}</p></div><button class="tipb" data-tip="${ui}">${I.bulb}Uitleg</button></div><div class="nodes">`;
@@ -500,7 +506,7 @@ const PAGES={
 const BIND={
  leren(){
   document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{subj=b.dataset.s;render()});
-  const vj=$('#vjgo');if(vj)vj.onclick=()=>{const ab=aanbevolen(subj);if(ab)startLesson(subj,ab.ui,5)};
+  const vj=$('#vjgo');if(vj)vj.onclick=()=>{const ab=aanbevolen(subj);if(!ab)return;if(ab.n===2){openChest(ab.ui,ab.gi);return}startLesson(subj,ab.ui,ab.n)};
   document.querySelectorAll('[data-tip]').forEach(b=>b.onclick=()=>{const u=SUBJ[subj].units[+b.dataset.tip];modal(`<h2>${u.t}</h2><ul>${u.tip.map(x=>`<li class="ex">${x}</li>`).join('')}</ul><button class="btn wide" id="mc">Begrepen</button>`);$('#mc').onclick=closeModal});
   document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const [ui,n]=b.dataset.n.split(',').map(Number);const gi=+b.dataset.g;if(gi>curIdx(subj)&&!S.done[SUBJ[subj].units[ui].id+':'+n]){toast('Maak eerst de vorige les af');return}if(n===2){openChest(ui,gi);return}startLesson(subj,ui,n)});
  },
