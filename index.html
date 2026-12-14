@@ -310,9 +310,9 @@ const newProfile=name=>({v:1,name,char:'vos',owned:['vos'],gems:15,xp:0,streak:0
 let S=null;
 const PU=()=>S.pu||(S.pu={xp2:0,hint:0,schild:0});
 const PUS=[
- {id:'xp2',n:'Dubbele XP',d:'Je volgende 3 lessen leveren 2 keer zoveel XP op.',p:40,add:3,max:6,ic:()=>I.xp},
- {id:'hint',n:'Hints',d:'3 hints. Tijdens een les haalt een hint een fout antwoord weg, of laat zien hoe het antwoord begint.',p:15,add:3,max:9,ic:()=>I.bulb.replace(/fill="#fff"/g,'fill="#f5b800"')},
- {id:'schild',n:'Schild',d:'Je eerstvolgende fout in een les telt niet mee. Zo kun je toch foutloos halen!',p:30,add:1,max:3,ic:()=>I.shield}
+ {id:'xp2',n:'Dubbele XP',d:'Je volgende 3 lessen leveren 2 keer zoveel XP op.',p:60,add:3,max:6,ic:()=>I.xp},
+ {id:'hint',n:'Hints',d:'3 hints. Tijdens een les haalt een hint een fout antwoord weg, of laat zien hoe het antwoord begint.',p:25,add:3,max:9,ic:()=>I.bulb.replace(/fill="#fff"/g,'fill="#f5b800"')},
+ {id:'schild',n:'Schild',d:'Je eerstvolgende fout in een les telt niet mee. Zo kun je toch foutloos halen!',p:50,add:1,max:3,ic:()=>I.shield}
 ];
 const day=(t=today())=>S.days[t]||(S.days[t]={xp:0,les:0,perf:0,rek:0,ww:0,ok:0,combo:0});
 const curStreak=()=>{const t=today();if(S.last===t||S.last===add(t,-1))return S.streak;if(S.freezes>0&&S.last===add(t,-2))return S.streak;return 0};
@@ -477,7 +477,7 @@ const PAGES={
   const own={};KLAS.filter(k=>!k.ik).forEach(k=>(k.bezit||[]).forEach(c=>own[c]=(own[c]||0)+1));
   return`<div class="pagehead"><svg viewBox="0 0 32 32" width="64" height="64">${I.shop.replace(/<\/?svg[^>]*>/g,'')}</svg><div><h1>Winkel</h1><p>Je hebt <span class="stat g" style="vertical-align:middle">${I.gem}${S.gems}</span> diamanten.</p></div></div>
   <h2 class="secth">Powerups</h2>
-  <div class="box item"><svg viewBox="0 0 48 48" width="64" height="64">${I.ice.replace(/<\/?svg[^>]*>/g,'')}</svg><div><b>Streakbevriezer</b><div class="small">Mis je een dag? Dan blijft je streak toch staan. Je hebt er ${S.freezes} van de 2.</div></div><button class="btn blue qbtn" id="buyF" ${S.freezes>=2||S.gems<25?'disabled':''}>${I.gem}25</button></div>
+  <div class="box item"><svg viewBox="0 0 48 48" width="64" height="64">${I.ice.replace(/<\/?svg[^>]*>/g,'')}</svg><div><b>Streakbevriezer</b><div class="small">Mis je een dag? Dan blijft je streak toch staan. Je hebt er ${S.freezes} van de 2.</div></div><button class="btn blue qbtn" id="buyF" ${S.freezes>=2||S.gems<30?'disabled':''}>${I.gem}30</button></div>
   ${PUS.map(x=>{const have=PU()[x.id]||0,full=have+x.add>x.max;return`<div class="box item"><span class="puic">${x.ic()}</span><div><b>${x.n}</b><div class="small">${x.d} Je hebt er nu ${have}${x.id==='xp2'?' lessen':''}.</div></div><button class="btn blue qbtn" data-pu="${x.id}" ${full||S.gems<x.p?'disabled':''}>${I.gem}${x.p}</button></div>`}).join('')}
   <h2 class="secth">Karakters <small>${S.owned.length} van ${CH.length} verzameld</small></h2>
   <div class="grid">${CH.map(c=>{const has=S.owned.includes(c.id),eq=S.char===c.id;const rr=RAR[c.r];
@@ -511,7 +511,7 @@ const BIND={
   document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const [ui,n]=b.dataset.n.split(',').map(Number);const gi=+b.dataset.g;if(gi>curIdx(subj)&&!S.done[SUBJ[subj].units[ui].id+':'+n]){toast('Maak eerst de vorige les af');return}if(n===2){openChest(ui,gi);return}startLesson(subj,ui,n)});
  },
  winkel(){
-  const f=$('#buyF');if(f)f.onclick=()=>{if(S.gems<25||S.freezes>=2)return;S.gems-=25;S.freezes++;save();toast(`${I.gem} Streakbevriezer gekocht!`);render()};
+  const f=$('#buyF');if(f)f.onclick=()=>{if(S.gems<30||S.freezes>=2)return;S.gems-=30;S.freezes++;save();toast(`${I.gem} Streakbevriezer gekocht!`);render()};
   document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const c=chr(b.dataset.buy);modal(`<div style="display:flex;justify-content:center">${av(c.id).replace('class="av','style="width:140px;height:140px" class="av')}</div><h2 style="text-align:center">${c.n} kopen?</h2><p style="text-align:center">Dit kost ${c.p} diamanten. Daarna heb je er nog ${S.gems-c.p}.</p><button class="btn blue wide" id="mok">Ja, kopen!</button><button class="btn ghost wide" id="mc">Nee, toch niet</button>`);$('#mc').onclick=closeModal;$('#mok').onclick=()=>{if(S.gems<c.p)return;S.gems-=c.p;S.owned.push(c.id);S.char=c.id;save();closeModal();celebrate(c);render()}});
   document.querySelectorAll('[data-pu]').forEach(b=>b.onclick=()=>{const x=PUS.find(y=>y.id===b.dataset.pu);const pu=PU();if(S.gems<x.p||(pu[x.id]||0)+x.add>x.max)return;S.gems-=x.p;pu[x.id]=(pu[x.id]||0)+x.add;save();toast(`${I.gem} ${x.n} gekocht!`);render()});
   document.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{S.char=b.dataset.eq;save();toast('Je speelt nu als '+chr(S.char).n);render()});
