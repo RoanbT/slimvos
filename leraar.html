@@ -91,7 +91,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CFG=window.SLIMVOS||{};
 const FOX='<svg viewBox="0 0 100 100"><path d="M18 14 46 36 20 56z" fill="#f2731d"/><path d="M82 14 54 36 80 56z" fill="#f2731d"/><ellipse cx="50" cy="60" rx="33" ry="28" fill="#f2731d"/><path d="M17 62Q28 88 50 90 72 88 83 62 66 72 50 67 34 72 17 62z" fill="#fff"/><circle cx="38" cy="56" r="6" fill="#1b1b2f"/><circle cx="62" cy="56" r="6" fill="#1b1b2f"/><ellipse cx="50" cy="70" rx="5.5" ry="4" fill="#1b1b2f"/></svg>';
-const CHN={vos:'Vos',ping:'Pinguïn',panda:'Panda',lama:'Lama',robot:'Robot',octo:'Octopus',haai:'Haai',axo:'Axolotl',een:'Eenhoorn',draak:'Draak',beer:'IJsbeer'};
+const CHN={vos:'Vos',ping:'Pinguïn',panda:'Panda',lama:'Lama',robot:'Robot',octo:'Octopus',haai:'Haai',axo:'Axolotl',een:'Eenhoorn',draak:'Draak',beer:'IJsbeer',feniks:'Feniks'};
 let page='klassen',LP={vak:'rek',c:null,seed:{}},SES=null,KL=[],cur=null,LL=[],newCards=[],view='leerlingen',LV={range:'vandaag',les:[],ant:{},open:new Set(),wie:'',t:null,laatst:null},COL=[];
 try{SES=JSON.parse(sessionStorage.getItem('slimvos-leraar')||'null')}catch(e){}
 const keep=()=>{try{sessionStorage.setItem('slimvos-leraar',JSON.stringify(SES))}catch(e){}};

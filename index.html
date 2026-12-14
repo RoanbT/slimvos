@@ -116,6 +116,8 @@ svg{display:block}
 .char .av{width:96px;height:96px}
 .char.lockd .av{opacity:.85}
 .char.eq{border-color:var(--gem);box-shadow:0 4px 0 var(--gem)}
+.char.ultra{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#ff3d6e,#ff9f1a,#7b5cff,#1bb8e6) border-box;box-shadow:0 0 18px rgba(255,120,60,.35)}
+.puic{flex:none;width:64px;height:64px;display:grid;place-items:center}.puic svg{width:52px;height:52px}
 .rar{font-size:12px;font-weight:900;color:#fff;border-radius:99px;padding:2px 10px}
 .char .who{font-size:13px;color:var(--mute);font-weight:700;line-height:1.3}
 .char .btn{min-height:44px;font-size:14px;padding:6px 12px;width:100%}
@@ -245,6 +247,7 @@ const ART={
  axo:`<g stroke="#ff4fa0" stroke-width="7" stroke-linecap="round"><path d="M26 46 8 30M24 54H4M26 62 8 76M74 46l18-16M76 54h20M74 62l18 14"/></g><ellipse cx="50" cy="56" rx="33" ry="27" fill="#ffb3cf"/><path d="M50 29a33 27 0 0 1 33 27 33 27 0 0 1-33 27z" fill="#f28ab4" opacity=".35"/>${E(34,52,5)}${E(66,52,5)}<path d="M38 64q12 10 24 0" fill="none" stroke="#1b1b2f" stroke-width="2.6" stroke-linecap="round"/>${CK(26,62)}${CK(74,62)}`,
  een:`<circle cx="30" cy="34" r="10" fill="#ff7eb6"/><circle cx="22" cy="50" r="10" fill="#7cc4ff"/><circle cx="24" cy="66" r="10" fill="#ffd84a"/><circle cx="30" cy="80" r="9" fill="#b89cff"/><path d="M36 30 30 12l14 12z" fill="#fff" stroke="#e6def5" stroke-width="2"/><ellipse cx="54" cy="56" rx="27" ry="31" fill="#fff" stroke="#e6def5" stroke-width="2"/><path d="M50 6l9 26H43z" fill="#ffc83d"/><path d="M46 22l9-3M45 28l11-3" stroke="#e8a400" stroke-width="2"/><ellipse cx="57" cy="76" rx="19" ry="13" fill="#ffe0ef"/><circle cx="51" cy="77" r="2.4" fill="#c46b94"/><circle cx="63" cy="77" r="2.4" fill="#c46b94"/>${E(45,54,5)}${E(66,54,5)}`,
  draak:`<path d="M18 52 0 30l8 24-6 12z" fill="#b8323a"/><path d="M82 52l18-22-8 24 6 12z" fill="#b8323a"/><path d="M32 32 22 8l18 18z" fill="#ffcf4a"/><path d="M68 32 78 8 60 26z" fill="#ffcf4a"/><path d="M44 28l6-9 6 9z" fill="#ffcf4a"/><ellipse cx="50" cy="56" rx="33" ry="31" fill="#e5484d"/><path d="M50 25a33 31 0 0 1 33 31 33 31 0 0 1-33 31z" fill="#b8323a" opacity=".3"/><ellipse cx="50" cy="73" rx="20" ry="13" fill="#ffd27a"/><circle cx="44" cy="70" r="2.6" fill="#7a2a2f"/><circle cx="56" cy="70" r="2.6" fill="#7a2a2f"/>${E(38,50)}${E(62,50)}${SM(50,78,5)}`,
+ feniks:`<g fill="#ffcf4a"><path d="M50 3c7 9 3 15 9 21 2-7 7-10 10-14 2 11-3 18-6 23H37c-4-6-7-13-3-23 4 4 6 8 9 10-2-7 1-12 7-17z"/></g><path d="M24 48C6 36 0 62 4 82c6-11 14-14 22-13z" fill="#ff7a1a"/><path d="M76 48c18-12 24 14 20 34-6-11-14-14-22-13z" fill="#ff7a1a"/><path d="M22 56C12 52 10 66 12 74c4-6 9-8 13-7z" fill="#ffcf4a"/><path d="M78 56c10-4 12 10 10 18-4-6-9-8-13-7z" fill="#ffcf4a"/><path d="M36 86 28 99l12-5 10 6 10-6 12 5-8-13z" fill="#ffcf4a"/><ellipse cx="50" cy="60" rx="27" ry="30" fill="#ff4d2e"/><ellipse cx="50" cy="71" rx="15" ry="16" fill="#ffd27a"/><circle cx="40" cy="50" r="7" fill="#fff"/><circle cx="60" cy="50" r="7" fill="#fff"/><circle cx="41" cy="51" r="3.6" fill="#1b1b2f"/><circle cx="61" cy="51" r="3.6" fill="#1b1b2f"/><circle cx="42.3" cy="49.6" r="1.2" fill="#fff"/><circle cx="62.3" cy="49.6" r="1.2" fill="#fff"/><path d="M44 58h12l-6 9z" fill="#ffb000"/><g fill="#5ee0ff"><path d="M12 16l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M88 12l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/><path d="M90 36l1 3 3 1-3 1-1 3-1-3-3-1 3-1z"/></g>`,
  beer:`<circle cx="27" cy="30" r="11" fill="#fff" stroke="#dbe6f2" stroke-width="2"/><circle cx="73" cy="30" r="11" fill="#fff" stroke="#dbe6f2" stroke-width="2"/><circle cx="27" cy="30" r="5" fill="#ffd9e6"/><circle cx="73" cy="30" r="5" fill="#ffd9e6"/><circle cx="50" cy="56" r="33" fill="#fff" stroke="#dbe6f2" stroke-width="2"/><ellipse cx="50" cy="68" rx="15" ry="11" fill="#eef4fb"/><ellipse cx="50" cy="63" rx="6" ry="4" fill="#1b1b2f"/>${SM(50,70,4)}${E(38,52,4.5)}${E(62,52,4.5)}<path d="M22 84q28 12 56 0v9q-28 12-56 0z" fill="#2f7cf6"/>`
 };
 const CH=[
@@ -258,9 +261,10 @@ const CH=[
  {id:'axo',n:'Axolotl',r:2,p:120,bg:'#e4f7f0'},
  {id:'een',n:'Eenhoorn',r:2,p:150,bg:'#f1e8ff'},
  {id:'draak',n:'Draak',r:3,p:250,bg:'#fff1cc'},
+ {id:'feniks',n:'Feniks',r:4,p:600,bg:'#fff0e0'},
  {id:'beer',n:'IJsbeer',r:3,p:null,bg:'#dcefff',how:'Niet te koop: krijg je bij een streak van 7 dagen'}
 ];
-const RAR=[['Gewoon','#7d879a'],['Zeldzaam','#2f7cf6'],['Episch','#a24de0'],['Legendarisch','#e09a00']];
+const RAR=[['Gewoon','#7d879a'],['Zeldzaam','#2f7cf6'],['Episch','#a24de0'],['Legendarisch','#e09a00'],['Ultralegendarisch','linear-gradient(90deg,#ff3d6e,#ff9f1a,#7b5cff,#1bb8e6)']];
 const chr=id=>CH.find(c=>c.id===id)||CH[0];
 const av=(id,cls='')=>`<span class="av ${cls}" style="--avbg:${chr(id).bg}"><svg viewBox="0 0 100 100" width="100%" height="100%">${ART[id]||ART.vos}</svg></span>`;
 const FOX=`<svg viewBox="0 0 100 100" class="big">${ART.vos}</svg>`;
@@ -301,9 +305,15 @@ const dow=()=>(pd(today()).getDay()+6)%7;
 /* ---------- profiel ---------- */
 const newProfile=name=>({v:1,name,char:'vos',owned:['vos'],gems:15,xp:0,streak:0,best:0,last:null,freezes:0,done:{},days:{},claimed:{},ok:0,units:0});
 let S=null;
+const PU=()=>S.pu||(S.pu={xp2:0,hint:0,schild:0});
+const PUS=[
+ {id:'xp2',n:'Dubbele XP',d:'Je volgende 3 lessen leveren 2 keer zoveel XP op.',p:40,add:3,max:6,ic:()=>I.xp},
+ {id:'hint',n:'Hints',d:'3 hints. Tijdens een les haalt een hint een fout antwoord weg, of laat zien hoe het antwoord begint.',p:15,add:3,max:9,ic:()=>I.bulb.replace(/fill="#fff"/g,'fill="#f5b800"')},
+ {id:'schild',n:'Schild',d:'Je eerstvolgende fout in een les telt niet mee. Zo kun je toch foutloos halen!',p:30,add:1,max:3,ic:()=>I.shield}
+];
 const day=(t=today())=>S.days[t]||(S.days[t]={xp:0,les:0,perf:0,rek:0,ww:0,ok:0,combo:0});
 const curStreak=()=>{const t=today();if(S.last===t||S.last===add(t,-1))return S.streak;if(S.freezes>0&&S.last===add(t,-2))return S.streak;return 0};
-const weekStats=()=>{const m=monday(today());let xp=0,days=0;for(let i=0;i<7;i++){const d=S.days[add(m,i)];if(d){xp+=d.xp;if(d.les)days++}}return{xp,days}};
+const weekStats=()=>{const m=monday(today());const w={xp:0,days:0,les:0,rek:0,spe:0,perf:0,ok:0,toets:0};for(let i=0;i<7;i++){const d=S.days[add(m,i)];if(d){for(const k of ['xp','les','rek','spe','perf','ok','toets'])w[k]+=d[k]||0;if(d.les)w.days++}}return w};
 
 /* ---------- opdrachten ---------- */
 const DAILY=[
@@ -316,8 +326,14 @@ const DAILY=[
  {id:'combo5',t:'Haal 5 goed op een rij',g:10,n:5,v:d=>d.combo}
 ];
 const WEEKLY=[
+ {id:'wd',t:'Oefen op 5 dagen deze week',g:50,n:5,v:w=>w.days},
  {id:'wxp',t:'Verdien 200 XP deze week',g:40,n:200,v:w=>w.xp},
- {id:'wd',t:'Oefen op 4 dagen deze week',g:40,n:4,v:w=>w.days}
+ {id:'wles',t:'Maak 12 lessen af',g:30,n:12,v:w=>w.les},
+ {id:'wrek',t:'Maak 4 rekenlessen af',g:25,n:4,v:w=>w.rek},
+ {id:'wspe',t:'Maak 4 spellinglessen af',g:25,n:4,v:w=>w.spe},
+ {id:'wperf',t:'Maak 3 lessen zonder fouten',g:30,n:3,v:w=>w.perf},
+ {id:'wok',t:'Beantwoord 100 vragen goed',g:35,n:100,v:w=>w.ok},
+ {id:'wtoets',t:'Haal 2 unittoetsen of dictee-testjes',g:30,n:2,v:w=>w.toets}
 ];
 const MILES=[
  {id:'unit',t:'Rond je eerste unit af',g:25,n:1,v:()=>S.units},
@@ -433,12 +449,13 @@ const PAGES={
  winkel(){
   const own={};KLAS.filter(k=>!k.ik).forEach(k=>(k.bezit||[]).forEach(c=>own[c]=(own[c]||0)+1));
   return`<div class="pagehead"><svg viewBox="0 0 32 32" width="64" height="64">${I.shop.replace(/<\/?svg[^>]*>/g,'')}</svg><div><h1>Winkel</h1><p>Je hebt <span class="stat g" style="vertical-align:middle">${I.gem}${S.gems}</span> diamanten.</p></div></div>
-  <h2 class="secth">Hulpmiddelen</h2>
+  <h2 class="secth">Powerups</h2>
   <div class="box item"><svg viewBox="0 0 48 48" width="64" height="64">${I.ice.replace(/<\/?svg[^>]*>/g,'')}</svg><div><b>Streakbevriezer</b><div class="small">Mis je een dag? Dan blijft je streak toch staan. Je hebt er ${S.freezes} van de 2.</div></div><button class="btn blue qbtn" id="buyF" ${S.freezes>=2||S.gems<25?'disabled':''}>${I.gem}25</button></div>
+  ${PUS.map(x=>{const have=PU()[x.id]||0,full=have+x.add>x.max;return`<div class="box item"><span class="puic">${x.ic()}</span><div><b>${x.n}</b><div class="small">${x.d} Je hebt er nu ${have}${x.id==='xp2'?' lessen':''}.</div></div><button class="btn blue qbtn" data-pu="${x.id}" ${full||S.gems<x.p?'disabled':''}>${I.gem}${x.p}</button></div>`}).join('')}
   <h2 class="secth">Karakters <small>${S.owned.length} van ${CH.length} verzameld</small></h2>
   <div class="grid">${CH.map(c=>{const has=S.owned.includes(c.id),eq=S.char===c.id;const rr=RAR[c.r];
    const btn=eq?`<button class="btn ghost" disabled>Gekozen</button>`:has?`<button class="btn ghost" data-eq="${c.id}">Kiezen</button>`:c.p==null?`<button class="btn" disabled>Streak 7</button>`:`<button class="btn blue" data-buy="${c.id}" ${S.gems<c.p?'disabled':''}>${I.gem}${c.p}</button>`;
-   return`<div class="char ${has?'':'lockd'} ${eq?'eq':''}">${av(c.id)}<b>${c.n}</b><span class="rar" style="background:${rr[1]}">${rr[0]}</span><span class="who">${c.how?c.how:`${own[c.id]||0} klasgenoten hebben deze`}</span>${btn}</div>`}).join('')}</div>`;
+   return`<div class="char ${has?'':'lockd'} ${eq?'eq':''} ${c.r===4?'ultra':''}">${av(c.id)}<b>${c.n}</b><span class="rar" style="background:${rr[1]}">${rr[0]}</span><span class="who">${c.how?c.how:`${own[c.id]||0} klasgenoten hebben deze`}</span>${btn}</div>`}).join('')}</div>`;
  },
  profiel(){
   const st=curStreak(),m=monday(today());
@@ -467,6 +484,7 @@ const BIND={
  winkel(){
   const f=$('#buyF');if(f)f.onclick=()=>{if(S.gems<25||S.freezes>=2)return;S.gems-=25;S.freezes++;save();toast(`${I.gem} Streakbevriezer gekocht!`);render()};
   document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const c=chr(b.dataset.buy);modal(`<div style="display:flex;justify-content:center">${av(c.id).replace('class="av','style="width:140px;height:140px" class="av')}</div><h2 style="text-align:center">${c.n} kopen?</h2><p style="text-align:center">Dit kost ${c.p} diamanten. Daarna heb je er nog ${S.gems-c.p}.</p><button class="btn blue wide" id="mok">Ja, kopen!</button><button class="btn ghost wide" id="mc">Nee, toch niet</button>`);$('#mc').onclick=closeModal;$('#mok').onclick=()=>{if(S.gems<c.p)return;S.gems-=c.p;S.owned.push(c.id);S.char=c.id;save();closeModal();celebrate(c);render()}});
+  document.querySelectorAll('[data-pu]').forEach(b=>b.onclick=()=>{const x=PUS.find(y=>y.id===b.dataset.pu);const pu=PU();if(S.gems<x.p||(pu[x.id]||0)+x.add>x.max)return;S.gems-=x.p;pu[x.id]=(pu[x.id]||0)+x.add;save();toast(`${I.gem} ${x.n} gekocht!`);render()});
   document.querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>{S.char=b.dataset.eq;save();toast('Je speelt nu als '+chr(S.char).n);render()});
  },
  profiel(){
@@ -562,16 +580,19 @@ function drawQ(){
  const q=L.qs[L.i];const pct=Math.round(L.okCount/L.uniq*100);
  const u=SUBJ[L.sj].units[L.ui];
  let body=`<div class="lsub">${q.s}</div>${promptHTML(q)}`;
- if(q.k==='choice')body+=`<div class="opts" role="radiogroup">${q.o.map((o,i)=>`<button class="opt ${L.sel===i?'sel':''}" data-o="${i}" role="radio" aria-checked="${L.sel===i}" ${L.state!=='ask'?'disabled':''}><kbd>${i+1}</kbd><span>${q.sent&&q.sent.startsWith('_')?cap(o):o}</span></button>`).join('')}</div>`;
- else body+=`<input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${q.k==='num'?'decimal':'text'}" placeholder="${q.ph||'Typ je antwoord'}" ${L.state!=='ask'?'disabled':''} value="${esc(L.typed||'')}">`;
+ if(q.k==='choice')body+=`<div class="opts" role="radiogroup">${q.o.map((o,i)=>`<button class="opt ${L.sel===i?'sel':''}" data-o="${i}" role="radio" aria-checked="${L.sel===i}" ${L.state!=='ask'||(q.weg&&q.weg.includes(i))?'disabled':''} ${q.weg&&q.weg.includes(i)?'style="opacity:.3;text-decoration:line-through"':''}><kbd>${i+1}</kbd><span>${q.sent&&q.sent.startsWith('_')?cap(o):o}</span></button>`).join('')}</div>`;
+ else body+=`<input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${q.k==='num'?'decimal':'text'}" placeholder="${q.ph||'Typ je antwoord'}" ${L.state!=='ask'?'disabled':''} value="${esc(L.typed||'')}">${q.tip&&L.state==='ask'?`<p class="hint" style="margin-top:10px;font-size:17px">${I.bulb.replace(/fill="#fff"/g,'fill="#f5b800"').replace('class="ic"','class="ic" style="width:20px;height:20px;vertical-align:-4px;display:inline-block"')} ${esc(q.tip)}</p>`:''}`;
  let foot;
- if(L.state==='ask')foot=`<div class="lfoot"><div class="lfin"><button class="btn ghost" id="skip">Weet ik niet</button><button class="btn ${L.ready?'ok':''}" id="go" ${L.ready?'':'disabled'}>Controleer</button></div></div>`;
+ if(L.state==='ask')foot=`<div class="lfoot"><div class="lfin"><button class="btn ghost" id="skip">Weet ik niet</button>${PU().hint>0&&!q.hinted&&!(q.k==='choice'&&q.o.length<3)?`<button class="btn ghost" id="hintb" title="Gebruik een hint">${I.bulb.replace(/fill="#fff"/g,'fill="#f5b800"')}Hint (${PU().hint})</button>`:''}<button class="btn ${L.ready?'ok':''}" id="go" ${L.ready?'':'disabled'}>Controleer</button></div></div>`;
  else{const g=L.state==='good';foot=`<div class="lfoot ${g?'good':'wrong'}"><div class="lfin"><div class="fb"><span class="ring">${g?I.check.replace('stroke="#fff"','stroke="#14a06a"').replace('<svg','<svg width="36" height="36"'):I.x.replace('currentColor','#e5484d')}</span><div><h3>${g?pick(['Goed zo!','Top!','Helemaal goed!','Knap!']):'Juiste antwoord:'}</h3>${g?(L.combo>=3?`<p>${L.combo} goed op een rij!</p>`:''):`<p><b>${q.sent&&q.sent.startsWith('_')?cap(q.show):q.show}</b></p><p>${q.t}</p>`}</div></div><button class="btn ${g?'ok':'bad'}" id="go">Verder</button></div></div>`}
  $('#lesson').innerHTML=`<div class="lhead"><button class="x" id="quit" aria-label="Stoppen">${I.x}</button><div class="lprog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%;background:${u.c}"></i></div><span class="combo">${L.combo>=2?I.flame.replace('class="ic"','class="ic" style="width:20px;height:20px;display:inline-block;vertical-align:-3px"')+' '+L.combo:''}</span></div><div class="lbody"><div class="lwrap">${body}</div></div>${foot}`;
  $('#quit').onclick=()=>{modal(`<h2>Wacht, niet stoppen!</h2><p>Als je nu stopt, ben je je voortgang van deze les kwijt.</p><button class="btn wide" id="mc">Doorgaan met leren</button><button class="btn ghost wide" id="mq">Stoppen</button>`);$('#mc').onclick=closeModal;$('#mq').onclick=()=>{live('leerling_les_einde',{p_les:L.sid,p_status:'gestopt',p_xp:0});closeModal();endLesson()}};
  if(q.say){$('#spk').onclick=()=>speak(q.say);$('#slow').onclick=()=>speak(q.say,1);if(L.state==='ask'&&!q.said){q.said=1;setTimeout(()=>speak(q.say),250)}}
  const go=$('#go');go.onclick=()=>L.state==='ask'?check():next();
  const sk=$('#skip');if(sk)sk.onclick=()=>{L.typed='';L.sel=null;check(true)};
+ const hb=$('#hintb');if(hb)hb.onclick=()=>{const pu=PU();if(pu.hint<1||q.hinted)return;q.hinted=1;pu.hint--;save();
+  if(q.k==='choice'){const wrong=q.o.map((o,i)=>i).filter(i=>String(q.o[i])!==String(q.a));q.weg=[pick(wrong)];if(q.weg.includes(L.sel)){L.sel=null;L.ready=false}}
+  else{const a=String(q.show??q.a).replace(/^€\s*/,'');const d=a.replace(/\D/g,'');q.tip=q.k==='num'&&/^[\d.]+$/.test(a)?`Het antwoord heeft ${d.length} cijfers en begint met ${d.slice(0,Math.max(1,Math.floor(d.length/2)))}.`:`Het antwoord begint met: ${a.slice(0,Math.max(1,Math.ceil(a.length/3)))}…`}drawQ()};
  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{L.sel=+b.dataset.o;L.ready=true;drawQ()});
  const a=$('#ans');if(a){if(L.state==='ask'){a.focus();a.setSelectionRange(a.value.length,a.value.length)}a.oninput=()=>{L.typed=a.value;const was=L.ready;L.ready=!!a.value.trim();if(was!==L.ready){go.disabled=!L.ready;go.classList.toggle('ok',L.ready)}}}
  else if(L.state!=='ask')go.focus();
@@ -592,7 +613,7 @@ function judge(q){
 function check(skip){
  const q=L.qs[L.i];const ok=!skip&&judge(q);
  if(ok){L.okCount++;L.combo++;L.best=Math.max(L.best,L.combo);if(!L.wrongSet.has(L.i)&&!q.retry)L.okFirst++}
- else{L.combo=0;L.miss++;L.qs.push({...q,retry:1,said:0,o:q.o?shuffle(q.o):q.o})}
+ else{L.combo=0;const pu=PU();if(!skip&&!L.schild&&pu.schild>0){pu.schild--;L.schild=1;save();toast(`${I.shield} Je schild vangt deze fout op!`)}else L.miss++;L.qs.push({...q,retry:1,said:0,hinted:0,tip:0,weg:0,o:q.o?shuffle(q.o):q.o})}
  live('leerling_antwoord',{p_les:L.sid,p_nr:L.i,p_vraag:qText(q),p_gegeven:skip?'(weet ik niet)':q.k==='choice'?plain(q.o[L.sel]??''):(L.typed||'').trim(),p_juist:plain(q.show??q.a),p_goed:!!ok});
  L.state=ok?'good':'wrong';drawQ();
 }
@@ -605,10 +626,10 @@ function qText(q){let t=q.s+': ';if(q.sent)t+=q.sent.replace('_','…')+' ('+q.v
 function next(){L.i++;L.state='ask';L.sel=null;L.typed='';L.ready=false;if(L.i>=L.qs.length)finish();else drawQ()}
 function endLesson(){L=null;$('#lesson').hidden=true;document.body.style.overflow='';render()}
 function finish(){
- const perfect=L.miss===0,base=L.n>=3?15:10,xp=base+(perfect?5:0);live('leerling_les_einde',{p_les:L.sid,p_status:'klaar',p_xp:xp});
+ const perfect=L.miss===0,base=L.n>=3?15:10;const pu=PU();const dbl=pu.xp2>0;if(dbl)pu.xp2--;const xp=(base+(perfect?5:0))*(dbl?2:1);live('leerling_les_einde',{p_les:L.sid,p_status:'klaar',p_xp:xp});
  const d=day();const before=claimable();
  d.xp+=xp;d.les++;d.ok+=L.okCount;d.combo=Math.max(d.combo,L.best);if(perfect)d.perf++;
- if(L.sj==='rek')d.rek++;else if(/(^|-)ww-/.test(SUBJ.spe.units[L.ui].id))d.ww++;
+ if(L.sj==='rek')d.rek++;else{d.spe=(d.spe||0)+1;if(/(^|-)ww-/.test(SUBJ.spe.units[L.ui].id))d.ww++}if(L.n>=3)d.toets=(d.toets||0)+1;
  S.xp+=xp;S.ok+=L.okCount;
  const key=SUBJ[L.sj].units[L.ui].id+':'+L.n;let unitDone=false;if(!S.done[key]){S.done[key]=1;if(L.n===3){S.units++;unitDone=true}}
  const t=today();let bumped=false;
@@ -619,7 +640,7 @@ function finish(){
  const newQ=claimable()-before;
  const screens=[];
  screens.push(`<div class="endc">${FOX}<h1>${perfect?'Foutloos!':unitDone?'Unit afgerond!':'Les voltooid!'}</h1>
-  <div class="endtiles"><div class="et" style="--c:var(--xp)"><small>XP</small><b>${I.xp}+${xp}</b></div><div class="et" style="--c:var(--ok)"><small>${acc>=90?'Geweldig':'Score'}</small><b>${acc}%</b></div><div class="et" style="--c:var(--gem)"><small>Tijd</small><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b></div></div>
+  <div class="endtiles"><div class="et" style="--c:var(--xp)"><small>${dbl?'Dubbele XP!':'XP'}</small><b>${I.xp}+${xp}</b></div><div class="et" style="--c:var(--ok)"><small>${acc>=90?'Geweldig':'Score'}</small><b>${acc}%</b></div><div class="et" style="--c:var(--gem)"><small>Tijd</small><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b></div></div>
   ${newQ>0?`<p class="small" style="font-size:16px">${newQ} opdracht${newQ>1?'en':''} klaar! Haal je diamanten op bij Opdrachten.</p>`:''}</div>`);
  if(bumped){const m=monday(t);const wk=['ma','di','wo','do','vr','za','zo'].map((l,i)=>{const dd=add(m,i);const on=S.days[dd]&&S.days[dd].les;return`<div>${l}<i class="${on?'on':''} ${dd===t?'today':''}">${on?I.check.replace('<svg','<svg width="18" height="18"'):''}</i></div>`}).join('');
   screens.push(`<div class="endc"><svg viewBox="0 0 24 24" class="flamebig">${I.flame.replace(/<\/?svg[^>]*>/g,'')}</svg><div class="streakn">${S.streak}</div><h1 style="color:var(--flame)">${S.streak===1?'dag streak!':'dagen streak!'}</h1><p style="max-width:34ch">${S.streak===1?'Kom morgen terug om je streak te laten groeien.':'Je oefent elke dag. Houd het vol!'}</p><div class="box week" style="width:min(420px,100%)">${wk}</div></div>`)}
