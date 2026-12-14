@@ -1,6 +1,10 @@
 // Slimvos: rekengeneratoren en hulpfuncties (gedeeld door leerlingensite en leraarscherm)
 window.SV=(()=>{
-const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+// Niveau 1 (makkelijker), 2 (normaal) of 3 (moeilijker). 0 = alles door elkaar (leraarscherm).
+// Op niveau 1 kiest r() uit het onderste deel van het bereik (kleinere getallen), op niveau 3 uit het bovenste deel.
+let LV=0;
+const setLv=n=>{LV=n};
+const r=(a,b)=>{if(LV===1||LV===3){const sp=b-a;if(sp>=2){const h=Math.floor(sp*.55);if(LV===1)b=a+h;else a=b-h}}return a+Math.floor(Math.random()*(b-a+1))};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const fmt=n=>{const s=(Math.round(n*1e6)/1e6).toString();let [i,d]=s.split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,'.');return d?i+','+d:i};
@@ -99,5 +103,16 @@ const G={
  ]
 };
 
-return{r,pick,shuffle,fmt,money,fr,gcd,G};
+/* ---------- niveau per leerling per unit (gedeeld met leraarscherm) ---------- */
+// niv[unitId] = {m: 0-100, n: aantal antwoorden, t: 'jjjj-mm-dd' laatst geoefend}
+// Na 3 dagen niet oefenen zakt het niveau langzaam (1,5 punt per dag): dan is herhalen slim.
+const pdate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const effM=(x,vandaag)=>{if(!x||!x.n)return null;const dg=x.t?Math.max(0,Math.round((pdate(vandaag)-pdate(x.t))/864e5)):0;return Math.max(0,Math.round(x.m-Math.max(0,dg-3)*1.5))};
+const lvFor=m=>m==null?2:m<40?1:m<70?2:3;
+// Elo-achtig: goed op een moeilijk niveau levert meer op, fout op een makkelijk niveau kost meer.
+const updM=(m,lv,score)=>{const p=1/(1+Math.pow(10,(lv*30-m)/40));return Math.max(0,Math.min(100,m+8*(score-p)))};
+const nivLabel=m=>m==null?'nog niet geoefend':m<40?'nog lastig':m<70?'gaat goed':'sterk';
+const nivKleur=m=>m==null?'#c9c9d6':m<40?'#e5484d':m<70?'#f5a524':'#14a06a';
+
+return{r,pick,shuffle,fmt,money,fr,gcd,G,setLv,effM,lvFor,updM,nivLabel,nivKleur};
 })();

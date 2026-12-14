@@ -8,6 +8,8 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#121a27);--ink:light-dark(#283042,#eef1f6);--mute:light-dark(#6f7889,#9aa5b8);--line:light-dark(#e5e8ef,#2a3548);--soft:light-dark(#f5f7fb,#1a2435);--fox:#ff6a1f;--foxd:#cc4e0a;--gem:#1ba3e6;--bad:#e5484d;--ok:#14a06a}
 *{box-sizing:border-box;min-width:0}
+.nvc{display:inline-block;min-width:34px;padding:3px 6px;border-radius:8px;color:#fff;font-weight:900;text-align:center;font-size:14px} .nvc.leeg{background:var(--soft);color:var(--mute)}
+.nvt{width:auto} td.nv{text-align:center;padding:4px 8px} .nvt th.vh{vertical-align:bottom;padding:4px;height:150px} .nvt th.vh span{writing-mode:vertical-rl;transform:rotate(180deg);display:inline-block;max-height:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px} .nvt tr.gem td{border-top:2px solid var(--line)}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.5 Nunito,"Segoe UI",system-ui,sans-serif}
 button,input,textarea{font:inherit;color:inherit}
@@ -143,8 +145,8 @@ function stats(l){const d=l.data||{};const t=new Date();const ds=x=>x.getFullYea
  return{xp:d.xp||0,st,les,owned:(d.owned||[]).length,gems:d.gems||0}}
 function klasHTML(k){
  return`<div class="box"><div class="row" style="justify-content:space-between"><div><h1 style="font-size:28px">${esc(k.naam)}</h1><p class="small" style="margin:4px 0 0">Klascode voor het inloggen</p><div class="code">${esc(k.code)}</div></div><button class="btn bad sm noprint" id="delk">Klas verwijderen</button></div></div>
-<div class="tabs noprint" role="tablist">${[['leerlingen','Leerlingen'],['live','Live meekijken'],['collegas','Collega’s']].map(t=>`<button role="tab" aria-selected="${view===t[0]}" class="tab ${view===t[0]?'on':''}" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>
- ${view==='live'?liveHTML():view==='collegas'?colHTML(k):''}${view!=='leerlingen'?'':` ${newCards.length?`<div class="box"><div class="row noprint" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:20px">Nieuwe inlogkaartjes</h2><button class="btn sm" id="pr">Printen</button></div><p class="small noprint">Schrijf de pincodes op of print ze nu. Ze worden versleuteld opgeslagen en zijn hierna niet meer te zien. Kwijt? Maak dan een nieuwe pincode.</p><div class="cards">${newCards.map(c=>`<div class="card"><span class="small">Slimvos · klascode</span><b>${esc(k.code)}</b><span class="small">Bijnaam</span><b>${esc(c.n)}</b><span class="small">Pincode</span><div class="pin">${esc(c.p)}</div></div>`).join('')}</div></div>`:''}
+<div class="tabs noprint" role="tablist">${[['leerlingen','Leerlingen'],['niveau','Niveau per onderwerp'],['live','Live meekijken'],['collegas','Collega’s']].map(t=>`<button role="tab" aria-selected="${view===t[0]}" class="tab ${view===t[0]?'on':''}" data-v="${t[0]}">${t[1]}</button>`).join('')}</div>
+ ${view==='live'?liveHTML():view==='collegas'?colHTML(k):view==='niveau'?nivHTML():''}${view!=='leerlingen'?'':` ${newCards.length?`<div class="box"><div class="row noprint" style="justify-content:space-between;margin-bottom:12px"><h2 style="font-size:20px">Nieuwe inlogkaartjes</h2><button class="btn sm" id="pr">Printen</button></div><p class="small noprint">Schrijf de pincodes op of print ze nu. Ze worden versleuteld opgeslagen en zijn hierna niet meer te zien. Kwijt? Maak dan een nieuwe pincode.</p><div class="cards">${newCards.map(c=>`<div class="card"><span class="small">Slimvos · klascode</span><b>${esc(k.code)}</b><span class="small">Bijnaam</span><b>${esc(c.n)}</b><span class="small">Pincode</span><div class="pin">${esc(c.p)}</div></div>`).join('')}</div></div>`:''}
  <div class="box noprint"><h2 style="font-size:20px">Leerlingen toevoegen</h2><p class="small">Eén bijnaam per regel, maximaal 16 tekens. Gebruik geen achternamen.</p><textarea id="nm" rows="5" placeholder="Vosje12&#10;Sterretje&#10;Kaasje"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="add">Toevoegen en pincodes maken</button><span class="small" id="addm"></span></div></div>
  <div class="box noprint"><div class="row" style="justify-content:space-between"><h2 style="font-size:20px">Voortgang (${LL.length})</h2><button class="btn ghost sm" id="ref">Vernieuwen</button></div>
  <div class="scroll"><table><thead><tr><th>Bijnaam</th><th>XP deze week</th><th>XP totaal</th><th>Streak</th><th>Lessen</th><th>Karakters</th><th>Laatst actief</th><th></th></tr></thead><tbody>
@@ -240,10 +242,36 @@ function bindLeerpad(){
 }
 function monday(){const d=new Date();const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function alertBox(msg){modal(`<h2>Dat lukte niet</h2><p>${esc(msg)}</p><button class="btn" id="mc">Oké</button>`);$('#mc').onclick=close}
+/* ---------- niveau per onderwerp (adaptief leren) ---------- */
+let NV={vak:'rek'};
+async function loadLP(){if(!LP.c){try{LP.c=await fetch('content.json',{cache:'no-cache'}).then(r=>r.json())}catch(e){}}}
+function nivHTML(){
+ const c=LP.c;if(!c)return'<div class="box"><p>De lesstof kon niet geladen worden. Ververs de pagina.</p></div>';
+const d=new Date();const vandaag=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const units=c.vakken[NV.vak].units;
+ const M=LL.map(l=>{const nv=(l.data&&l.data.niv)||{};const zw=(l.data&&l.data.zwak)||{};return{l,m:Object.fromEntries(units.map(u=>[u.id,SV.effM(nv[u.id],vandaag)])),nv,zw}});
+ const cols=units.filter(u=>M.some(x=>x.m[u.id]!=null));
+ const naam=u=>u.dictee?'Dictee '+(units.find(x=>x.id===(u.bron||[])[0])?.titel||''):u.titel;
+ const cel=(x,u)=>{const m=x.m[u.id];if(m==null)return'<td class="nv"><span class="nvc leeg">–</span></td>';const z=(x.zw[u.id]||[]).length;const n=x.nv[u.id];
+  return`<td class="nv"><span class="nvc" style="background:${SV.nivKleur(m)}" title="${esc(naam(u))}: ${SV.nivLabel(m)} (${m}/100). ${n.n} antwoorden, laatst geoefend ${esc(n.t||'')}${z?'. '+z+' fouten om te herhalen':''}">${m}</span></td>`};
+ const gem=u=>{const v=M.map(x=>x.m[u.id]).filter(m=>m!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null};
+ const aandacht=cols.map(u=>({u,g:gem(u),w:M.filter(x=>x.m[u.id]!=null&&x.m[u.id]<40).map(x=>x.l.bijnaam)})).filter(x=>x.w.length);
+ return`<div class="box"><h2 style="font-size:20px">Niveau per onderwerp</h2>
+ <p class="small">Slimvos past de vragen aan elke leerling aan. Gaat het goed, dan worden de sommen groter en de spellingvragen lastiger (meer typen en dictee). Gaat het fout, dan worden ze makkelijker en komen fouten later terug. Hieronder zie je per leerling hoe sterk die is in elk onderwerp (0 tot 100). Als een leerling een onderwerp een paar dagen niet oefent, zakt het getal langzaam en raadt Slimvos herhalen aan.</p>
+ <p class="small"><span class="nvc" style="background:${SV.nivKleur(20)}">&lt;40</span> nog lastig &nbsp; <span class="nvc" style="background:${SV.nivKleur(55)}">40-69</span> gaat goed &nbsp; <span class="nvc" style="background:${SV.nivKleur(80)}">70+</span> sterk</p>
+ <div class="tabs" role="tablist" style="margin-top:12px">${Object.keys(c.vakken).map(k=>`<button role="tab" aria-selected="${NV.vak===k}" class="tab ${NV.vak===k?'on':''}" data-nvak="${k}">${esc(c.vakken[k].naam||VAKN[k]||k)}</button>`).join('')}</div>
+ ${cols.length?`<div class="scroll"><table class="nvt"><thead><tr><th>Bijnaam</th>${cols.map(u=>`<th class="vh" title="${esc(naam(u))}"><span>${esc(naam(u))}</span></th>`).join('')}</tr></thead><tbody>
+ ${M.map(x=>`<tr><td><b>${esc(x.l.bijnaam)}</b></td>${cols.map(u=>cel(x,u)).join('')}</tr>`).join('')}
+ <tr class="gem"><td><b>Klasgemiddelde</b></td>${cols.map(u=>{const g=gem(u);return`<td class="nv"><span class="nvc" style="background:${SV.nivKleur(g)}">${g}</span></td>`}).join('')}</tr></tbody></table></div>`:'<p class="small" style="margin-top:12px">Nog geen gegevens. Zodra leerlingen lessen maken, verschijnt hier hun niveau.</p>'}
+ </div>
+ ${aandacht.length?`<div class="box"><h2 style="font-size:20px">Wie heeft extra hulp nodig?</h2>${aandacht.sort((a,b)=>b.w.length-a.w.length).map(x=>`<p><b>${esc(naam(x.u))}</b> <span class="small">(klas gemiddeld ${x.g})</span><br>${x.w.map(esc).join(', ')}</p>`).join('')}<p class="small">Tip: deze leerlingen krijgen in Slimvos zelf ook een slimme oefening voor dit onderwerp aangeboden.</p></div>`:''}`;
+}
+function bindNiv(){document.querySelectorAll('[data-nvak]').forEach(b=>b.onclick=()=>{NV.vak=b.dataset.nvak;render()})}
 function bindKlas(k){
- document.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{view=b.dataset.v;stopLive();if(view==='live'){await loadLive()}if(view==='collegas'){await loadCol()}render();if(view==='live')startLive()});
+ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=async()=>{view=b.dataset.v;stopLive();if(view==='live'){await loadLive()}if(view==='collegas'){await loadCol()}if(view==='niveau'){await loadLL();await loadLP()}render();if(view==='live')startLive()});
  if(view==='live'){bindLive();return}
  if(view==='collegas'){bindCol(k);return}
+ if(view==='niveau'){bindNiv();return}
  const pr=$('#pr');if(pr)pr.onclick=()=>window.print();
  $('#ref').onclick=async()=>{await loadLL();render()};
  $('#add').onclick=async()=>{const names=[...new Set($('#nm').value.split('\n').map(x=>x.trim().replace(/\s+/g,' ')).filter(Boolean))];if(!names.length)return;
