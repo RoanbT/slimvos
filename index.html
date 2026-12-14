@@ -144,6 +144,8 @@ svg{display:block}
 .x{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
 .lprog{flex:1;height:18px;border-radius:99px;background:var(--lock);overflow:hidden}
 .lprog i{display:block;height:100%;background:var(--fox);border-radius:99px;transition:width .3s;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12)}
+.hearts{display:flex;gap:2px;align-items:center} .hearts .ic{width:22px;height:22px;transition:transform .2s} .hearts .ic.leeg{filter:grayscale(1);opacity:.3} .hearts .ic.weg{animation:hartweg .5s} @keyframes hartweg{0%{transform:scale(1.5)}100%{transform:scale(1)}} .hearts.herh{font-weight:900;color:var(--gem);font-size:14px;white-space:nowrap}
+@media (max-width:520px){.hearts .ic{width:17px;height:17px}.lhead{gap:10px}}
 .combo{color:var(--flame);font-weight:900;white-space:nowrap;min-width:60px;text-align:right}
 .lvl{display:flex;gap:3px;align-items:flex-end;height:22px} .lvl i{width:7px;border-radius:3px;background:var(--lock)} .lvl i:nth-child(1){height:9px}.lvl i:nth-child(2){height:15px}.lvl i:nth-child(3){height:21px} .lvl i.on{background:var(--gem)}
 .voorjou{display:flex;gap:14px;align-items:center;border:2px solid var(--line);border-bottom-width:5px;border-radius:18px;padding:14px 16px;margin:0 0 22px;background:var(--card,transparent)} .voorjou .vj{flex:1;min-width:0} .voorjou small{font-weight:900;color:var(--gem);text-transform:uppercase;letter-spacing:.04em} .voorjou b{display:block;font-size:19px;margin:2px 0} .voorjou p{margin:0}
@@ -228,6 +230,7 @@ const I={
  chest:'<svg viewBox="0 0 48 48"><rect x="6" y="20" width="36" height="20" rx="4" fill="#b8692a"/><path d="M6 20a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8z" fill="#d98a3d"/><rect x="6" y="19" width="36" height="4" fill="#ffc83d"/><rect x="20" y="20" width="8" height="10" rx="2" fill="#ffc83d"/></svg>',
  crown:'<svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="#ffd23f"/></svg>',
  bulb:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" fill="#fff"/><path d="M9 19h6v2H9z" fill="#fff"/></svg>',
+ heart:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11.2C4 6.6 6.4 4.5 9 4.5c1.4 0 2.4.6 3 1.6.6-1 1.6-1.6 3-1.6 2.6 0 5 2.1 5 5.3C20 15.8 12 21 12 21z" fill="#e5484d"/><path d="M7.5 8.5c.3-1 1-1.6 2-1.7" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/></svg>',
  shield:'<svg class="ic" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#14a06a"/><path d="M8 12l3 3 5-6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
  ice:'<svg viewBox="0 0 48 48"><path d="M24 4c3 6 12 8 12 20a12 12 0 0 1-24 0C12 12 21 10 24 4z" fill="#7fd3fb"/><path d="M24 14v22M16 22l16 8M32 22l-16 8" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>',
  speaker:'<svg class="ic" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z" fill="#fff"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>',
@@ -312,7 +315,7 @@ const PU=()=>S.pu||(S.pu={xp2:0,hint:0,schild:0});
 const PUS=[
  {id:'xp2',n:'Dubbele XP',d:'Je volgende 3 lessen leveren 2 keer zoveel XP op.',p:60,add:3,max:6,ic:()=>I.xp},
  {id:'hint',n:'Hints',d:'3 hints. Tijdens een les haalt een hint een fout antwoord weg, of laat zien hoe het antwoord begint.',p:25,add:3,max:9,ic:()=>I.bulb.replace(/fill="#fff"/g,'fill="#f5b800"')},
- {id:'schild',n:'Schild',d:'Je eerstvolgende fout in een les telt niet mee. Zo kun je toch foutloos halen!',p:50,add:1,max:3,ic:()=>I.shield}
+ {id:'schild',n:'Schild',d:'Je eerstvolgende fout in een les kost geen leven en telt niet mee. Zo kun je toch foutloos halen!',p:50,add:1,max:3,ic:()=>I.shield}
 ];
 const day=(t=today())=>S.days[t]||(S.days[t]={xp:0,les:0,perf:0,rek:0,ww:0,ok:0,combo:0});
 const curStreak=()=>{const t=today();if(S.last===t||S.last===add(t,-1))return S.streak;if(S.freezes>0&&S.last===add(t,-2))return S.streak;return 0};
@@ -608,9 +611,46 @@ function startLesson(sj,ui,n){
  let lv=lvFor(nivM(u.id));if(nivM(u.id)==null&&ui>0){const pm=nivM(SUBJ[sj].units[ui-1].id);if(pm!=null&&pm<40)lv=1}
  if(n===5&&lv>1&&nivM(u.id)<40)lv=1;
  QLV=lv;const qs=makeQs(sj,ui,n).map(q=>({...q,lv}));
- L={sj,ui,n,qs,i:0,uniq:qs.length,okFirst:0,okCount:0,combo:0,best:0,miss:0,state:'ask',sel:null,t0:Date.now(),wrongSet:new Set(),sid:uuid(),lv,lv0:lv,up:0,m0:nivM(u.id)};
- live('leerling_les_start',{p_les:L.sid,p_vak:SUBJ[sj].n,p_unit:u.t,p_les_naam:n===5?'Slimme oefening':n===4?'Dictee-testje':n===3?'Unittoets':'Les '+(n+1)});
+ L={sj,ui,n,qs,lives:5,fout:{},i:0,uniq:qs.length,okFirst:0,okCount:0,combo:0,best:0,miss:0,state:'ask',sel:null,t0:Date.now(),wrongSet:new Set(),sid:uuid(),lv,lv0:lv,up:0,m0:nivM(u.id)};
+ live('leerling_les_start',{p_les:L.sid,p_vak:SUBJ[sj].n,p_unit:u.t,p_les_naam:LES_NAAM(n)});
  $('#lesson').hidden=false;document.body.style.overflow='hidden';drawQ();
+}
+const LES_NAAM=n=>n===5?'Slimme oefening':n===4?'Dictee-testje':n===3?'Unittoets':'Les '+(n+1);
+/* herhaalronde: de vragen die fout gingen nog eens, zonder levens */
+function startHerh(prev){
+ const u=SUBJ[prev.sj].units[prev.ui];let qs=[];
+ Object.values(prev.fout).forEach(q=>{const b={...q,retry:0,said:0,hinted:0,tip:0,weg:0,o:q.o?shuffle(q.o):q.o};qs.push(b);
+  if(q.mk){QLV=q.lv||prev.lv;qs.push({...mkQ(q.mk,{key:q.key}),lv:q.lv||prev.lv})}});
+ qs=shuffle(qs).slice(0,10);
+ if(qs.length<4){QLV=prev.lv;qs=qs.concat(makeQs(prev.sj,prev.ui,prev.n).slice(0,4-qs.length).map(q=>({...q,lv:prev.lv})))}
+ L={sj:prev.sj,ui:prev.ui,n:prev.n,herh:1,qs,lives:null,fout:{},i:0,uniq:qs.length,okFirst:0,okCount:0,combo:0,best:0,miss:0,state:'ask',sel:null,t0:Date.now(),wrongSet:new Set(),sid:uuid(),lv:prev.lv,lv0:prev.lv,up:0,m0:nivM(u.id)};
+ live('leerling_les_start',{p_les:L.sid,p_vak:SUBJ[L.sj].n,p_unit:u.t,p_les_naam:('Herhaalronde · '+LES_NAAM(L.n)).slice(0,40)});
+ $('#lesson').hidden=false;document.body.style.overflow='hidden';drawQ();
+}
+function heartsHTML(){
+ if(L.lives==null)return`<span class="hearts herh" title="Herhaalronde: geen levens">Herhaalronde</span>`;
+ return`<span class="hearts" role="img" aria-label="${L.lives} van 5 levens over" title="${L.lives} van 5 levens over">${[0,1,2,3,4].map(i=>I.heart.replace('class="ic"',`class="ic ${i<L.lives?'':'leeg'} ${i===L.lives&&L.justLost?'weg':''}"`)).join('')}</span>`;
+}
+/* levens op: kiezen tussen de les opnieuw of eerst een herhaalronde */
+function outOfLives(){
+ const prev=L;save();
+ live('leerling_les_einde',{p_les:prev.sid,p_status:'levens_op',p_xp:0});live('leerling_les_levens',{p_les:prev.sid,p_levens:0,p_keuze:null});
+ const nf=Object.keys(prev.fout).length;L.state='end';
+ $('#lesson').innerHTML=`<div class="lbody"><div class="endc"><span class="hearts" style="justify-content:center;margin-bottom:8px">${[0,1,2,3,4].map(()=>I.heart.replace('class="ic"','class="ic leeg" style="width:40px;height:40px"')).join('')}</span><h1>Je levens zijn op!</h1>
+  <p style="max-width:40ch;font-size:18px">Geen zorgen, zo leer je juist. Je kunt de les opnieuw doen, of eerst de ${nf>1?nf+' vragen':'vraag'} die je lastig vond nog eens oefenen.</p>
+  <div style="display:grid;gap:12px;width:min(420px,100%);margin-top:10px"><button class="btn blue wide" id="kh">Lastige vragen herhalen</button><button class="btn wide" id="ko">Les opnieuw doen</button></div></div></div>`;
+ $('#kh').onclick=()=>{live('leerling_les_levens',{p_les:prev.sid,p_levens:0,p_keuze:'herhaald'});startHerh(prev)};
+ $('#ko').onclick=()=>{live('leerling_les_levens',{p_les:prev.sid,p_levens:0,p_keuze:'opnieuw'});startLesson(prev.sj,prev.ui,prev.n)};
+ $('#kh').focus();
+}
+function finishHerh(){
+ const xp=5;live('leerling_les_einde',{p_les:L.sid,p_status:'klaar',p_xp:xp});
+ const d=day();d.xp+=xp;d.ok+=L.okCount;S.xp+=xp;S.ok+=L.okCount;save();
+ const prev={sj:L.sj,ui:L.ui,n:L.n};L.state='end';
+ $('#lesson').innerHTML=`<div class="lbody"><div class="endc">${FOX}<h1>Herhaling klaar!</h1><div class="endtiles"><div class="et" style="--c:var(--xp)"><small>XP</small><b>${I.xp}+${xp}</b></div></div>
+  <p style="max-width:38ch;font-size:18px">Goed geoefend! Probeer nu de les opnieuw. Je hebt weer 5 levens.</p>
+  <div style="display:grid;gap:12px;width:min(420px,100%);margin-top:10px"><button class="btn wide" id="ko">Les opnieuw doen</button><button class="btn ghost wide" id="kl">Terug naar het pad</button></div></div></div>`;
+ $('#ko').onclick=()=>startLesson(prev.sj,prev.ui,prev.n);$('#kl').onclick=endLesson;$('#ko').focus();
 }
 function promptHTML(q){
  if(q.sent){const blank=`<span class="blank">${L.state!=='ask'?esc(q.a):'&nbsp;'}</span>`;return`<div class="speech"><svg viewBox="0 0 100 100">${ART[S.char]}</svg><div class="bubble">${esc(q.sent).replace('_',blank)} <span class="hint">(${esc(q.v)})</span></div></div>`}
@@ -628,8 +668,8 @@ function drawQ(){
  let foot;
  if(L.state==='ask')foot=`<div class="lfoot"><div class="lfin"><button class="btn ghost" id="skip">Weet ik niet</button>${PU().hint>0&&!q.hinted&&!(q.k==='choice'&&q.o.length<3)?`<button class="btn ghost" id="hintb" title="Gebruik een hint">${I.bulb.replace(/fill="#fff"/g,'fill="#f5b800"')}Hint (${PU().hint})</button>`:''}<button class="btn ${L.ready?'ok':''}" id="go" ${L.ready?'':'disabled'}>Controleer</button></div></div>`;
  else{const g=L.state==='good';foot=`<div class="lfoot ${g?'good':'wrong'}"><div class="lfin"><div class="fb"><span class="ring">${g?I.check.replace('stroke="#fff"','stroke="#14a06a"').replace('<svg','<svg width="36" height="36"'):I.x.replace('currentColor','#e5484d')}</span><div><h3>${g?pick(['Goed zo!','Top!','Helemaal goed!','Knap!']):'Juiste antwoord:'}</h3>${g?(L.combo>=3?`<p>${L.combo} goed op een rij!</p>`:''):`<p><b>${q.sent&&q.sent.startsWith('_')?cap(q.show):q.show}</b></p><p>${q.t}</p>`}</div></div><button class="btn ${g?'ok':'bad'}" id="go">Verder</button></div></div>`}
- $('#lesson').innerHTML=`<div class="lhead"><button class="x" id="quit" aria-label="Stoppen">${I.x}</button><div class="lprog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%;background:${u.c}"></i></div><span class="lvl" title="Niveau ${L.lv} van 3" aria-label="Niveau ${L.lv} van 3">${[1,2,3].map(i=>`<i class="${i<=L.lv?'on':''}"></i>`).join('')}</span><span class="combo">${L.combo>=2?I.flame.replace('class="ic"','class="ic" style="width:20px;height:20px;display:inline-block;vertical-align:-3px"')+' '+L.combo:''}</span></div><div class="lbody"><div class="lwrap">${body}</div></div>${foot}`;
- $('#quit').onclick=()=>{modal(`<h2>Wacht, niet stoppen!</h2><p>Als je nu stopt, ben je je voortgang van deze les kwijt.</p><button class="btn wide" id="mc">Doorgaan met leren</button><button class="btn ghost wide" id="mq">Stoppen</button>`);$('#mc').onclick=closeModal;$('#mq').onclick=()=>{live('leerling_les_einde',{p_les:L.sid,p_status:'gestopt',p_xp:0});closeModal();endLesson()}};
+ $('#lesson').innerHTML=`<div class="lhead"><button class="x" id="quit" aria-label="Stoppen">${I.x}</button><div class="lprog" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%;background:${u.c}"></i></div>${heartsHTML()}<span class="lvl" title="Niveau ${L.lv} van 3" aria-label="Niveau ${L.lv} van 3">${[1,2,3].map(i=>`<i class="${i<=L.lv?'on':''}"></i>`).join('')}</span><span class="combo">${L.combo>=2?I.flame.replace('class="ic"','class="ic" style="width:20px;height:20px;display:inline-block;vertical-align:-3px"')+' '+L.combo:''}</span></div><div class="lbody"><div class="lwrap">${body}</div></div>${foot}`;
+ $('#quit').onclick=()=>{modal(`<h2>Wacht, niet stoppen!</h2><p>Als je nu stopt, ben je je voortgang van deze les kwijt.</p><button class="btn wide" id="mc">Doorgaan met leren</button><button class="btn ghost wide" id="mq">Stoppen</button>`);$('#mc').onclick=closeModal;$('#mq').onclick=()=>{live('leerling_les_einde',{p_les:L.sid,p_status:'gestopt',p_xp:0});if(L.lives!=null)live('leerling_les_levens',{p_les:L.sid,p_levens:L.lives,p_keuze:null});closeModal();endLesson()}};
  if(q.say){$('#spk').onclick=()=>speak(q.say);$('#slow').onclick=()=>speak(q.say,1);if(L.state==='ask'&&!q.said){q.said=1;setTimeout(()=>speak(q.say),250)}}
  const go=$('#go');go.onclick=()=>L.state==='ask'?check():next();
  const sk=$('#skip');if(sk)sk.onclick=()=>{L.typed='';L.sel=null;check(true)};
@@ -665,7 +705,10 @@ function check(skip){
    if(L.lv!==old)toast(L.lv>old?`${I.xp} Goed bezig! De vragen worden iets moeilijker.`:'Geen zorgen, we oefenen het even rustiger.')}
  }
  if(ok){L.okCount++;L.combo++;L.best=Math.max(L.best,L.combo);if(!L.wrongSet.has(L.i)&&!q.retry)L.okFirst++}
- else{L.combo=0;const pu=PU();if(!skip&&!L.schild&&pu.schild>0){pu.schild--;L.schild=1;save();toast(`${I.shield} Je schild vangt deze fout op!`)}else L.miss++;L.qs.push({...q,retry:1,said:0,hinted:0,tip:0,weg:0,o:q.o?shuffle(q.o):q.o})}
+ else{L.combo=0;const pu=PU();L.fout[q.key||('i'+L.i)]=L.fout[q.key||('i'+L.i)]||q;
+  if(!skip&&!L.schild&&pu.schild>0){pu.schild--;L.schild=1;save();toast(`${I.shield} Je schild vangt deze fout op! Je houdt je leven.`)}
+  else{L.miss++;if(L.lives!=null){L.lives=Math.max(0,L.lives-1);L.justLost=1}}
+  if(L.lives!==0)L.qs.push({...q,retry:1,said:0,hinted:0,tip:0,weg:0,o:q.o?shuffle(q.o):q.o})}
  live('leerling_antwoord',{p_les:L.sid,p_nr:L.i,p_vraag:qText(q),p_gegeven:skip?'(weet ik niet)':q.k==='choice'?plain(q.o[L.sel]??''):(L.typed||'').trim(),p_juist:plain(q.show??q.a),p_goed:!!ok});
  L.state=ok?'good':'wrong';drawQ();
 }
@@ -675,9 +718,11 @@ let liveQ=Promise.resolve();
 function live(fn,args){if(!TOKEN)return;liveQ=liveQ.then(()=>rpc(fn,{p_token:TOKEN,...args})).catch(()=>{})}
 const plain=h=>String(h??'').replace(/<span class="fr"><span>([^<]*)<\/span><span>([^<]*)<\/span><\/span>/g,'$1/$2').replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\s+/g,' ').trim();
 function qText(q){let t=q.s+': ';if(q.sent)t+=q.sent.replace('_','…')+' ('+q.v+')';else if(q.say)t+='(dictee) '+(q.full||q.say);else if(q.pv)t+=fmt(+q.pv[0])+' (cijfer '+q.pv[0][q.pv[1]]+')';else t+=plain(q.p||'');return t.slice(0,400)}
-function next(){L.i++;L.state='ask';L.sel=null;L.typed='';L.ready=false;if(L.i>=L.qs.length){finish();return}const q=L.qs[L.i];if(q.mk&&!q.retry&&L.n!==4&&q.lv!==L.lv){QLV=L.lv;L.qs[L.i]={...mkQ(q.mk,{key:q.key}),lv:L.lv}}drawQ()}
+function next(){L.justLost=0;if(L.lives===0){outOfLives();return}L.i++;L.state='ask';L.sel=null;L.typed='';L.ready=false;if(L.i>=L.qs.length){finish();return}const q=L.qs[L.i];if(q.mk&&!q.retry&&L.n!==4&&q.lv!==L.lv){QLV=L.lv;L.qs[L.i]={...mkQ(q.mk,{key:q.key}),lv:L.lv}}drawQ()}
 function endLesson(){L=null;$('#lesson').hidden=true;document.body.style.overflow='';render()}
 function finish(){
+ if(L.herh){finishHerh();return}
+ live('leerling_les_levens',{p_les:L.sid,p_levens:L.lives,p_keuze:null});
  const perfect=L.miss===0,base=L.n>=3?15:10;const pu=PU();const dbl=pu.xp2>0;if(dbl)pu.xp2--;const xp=(base+(perfect?5:0))*(dbl?2:1);live('leerling_les_einde',{p_les:L.sid,p_status:'klaar',p_xp:xp});
  const d=day();const before=claimable();
  d.xp+=xp;d.les++;d.ok+=L.okCount;d.combo=Math.max(d.combo,L.best);if(perfect)d.perf++;
@@ -694,6 +739,7 @@ function finish(){
  screens.push(`<div class="endc">${FOX}<h1>${perfect?'Foutloos!':unitDone?'Unit afgerond!':L.n===5?'Slimme oefening klaar!':'Les voltooid!'}</h1>
   <div class="endtiles"><div class="et" style="--c:var(--xp)"><small>${dbl?'Dubbele XP!':'XP'}</small><b>${I.xp}+${xp}</b></div><div class="et" style="--c:var(--ok)"><small>${acc>=90?'Geweldig':'Score'}</small><b>${acc}%</b></div><div class="et" style="--c:var(--gem)"><small>Tijd</small><b>${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}</b></div></div>
   ${(()=>{const m1=nivM(SUBJ[L.sj].units[L.ui].id);if(m1==null)return'';const up=L.m0!=null&&m1>L.m0+2;return`<p style="font-size:17px;font-weight:800;margin:6px 0">${up?'Je bent sterker geworden in':'Jouw niveau in'} ${esc(SUBJ[L.sj].units[L.ui].t)}: <span style="color:${nivKleur(m1)}">${nivLabel(m1)}</span></p>`})()}
+  <p style="font-size:17px;font-weight:800;margin:6px 0">${I.heart.replace('class="ic"','class="ic" style="width:22px;height:22px;vertical-align:-5px;display:inline-block"')} ${L.lives===5?'Alle 5 levens nog over!':`Nog ${L.lives} van de 5 levens over`}</p>
   ${newQ>0?`<p class="small" style="font-size:16px">${newQ} opdracht${newQ>1?'en':''} klaar! Haal je diamanten op bij Opdrachten.</p>`:''}</div>`);
  if(bumped){const m=monday(t);const wk=['ma','di','wo','do','vr','za','zo'].map((l,i)=>{const dd=add(m,i);const on=S.days[dd]&&S.days[dd].les;return`<div>${l}<i class="${on?'on':''} ${dd===t?'today':''}">${on?I.check.replace('<svg','<svg width="18" height="18"'):''}</i></div>`}).join('');
   screens.push(`<div class="endc"><svg viewBox="0 0 24 24" class="flamebig">${I.flame.replace(/<\/?svg[^>]*>/g,'')}</svg><div class="streakn">${S.streak}</div><h1 style="color:var(--flame)">${S.streak===1?'dag streak!':'dagen streak!'}</h1><p style="max-width:34ch">${S.streak===1?'Kom morgen terug om je streak te laten groeien.':'Je oefent elke dag. Houd het vol!'}</p><div class="box week" style="width:min(420px,100%)">${wk}</div></div>`)}

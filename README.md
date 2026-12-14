@@ -8,6 +8,10 @@ Een speelse oefensite voor groep 8: rekenen en spelling (veel werkwoordspelling)
 - `content.json`: alle lesstof. Nieuwe oefeningen of units voeg je hier toe (zie `_soorten` bovenin het bestand).
 - `config.js`: het adres en de openbare sleutel van de Supabase-database.
 - `supabase/schema.sql`: de database-opzet. Eén keer uitvoeren in Supabase > SQL Editor.
+- `supabase/update-N.sql`: latere uitbreidingen, op volgorde uitvoeren in de SQL Editor (update-3: levens per les in Live meekijken).
+
+## Levens
+Elke les start met 5 levens. Een fout kost een leven (een schild uit de winkel vangt de eerste fout op). Zijn de levens op, dan kiest de leerling: de les opnieuw doen, of eerst een herhaalronde met de vragen die fout gingen. Een herhaalronde heeft geen levens. In het leraarscherm (Live meekijken) zie je per les hoeveel levens er over waren en wat de leerling koos.
 
 ## Privacy
 - Er worden alleen een bijnaam, een versleutelde pincode en de spelvoortgang opgeslagen. Geen echte namen, e-mailadressen of andere persoonsgegevens van leerlingen.

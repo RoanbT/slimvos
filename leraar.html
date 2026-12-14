@@ -59,7 +59,7 @@ select{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:2p
 .les{border-top:2px solid var(--line)}
 .lesk{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;width:100%;text-align:left;background:none;border:0;padding:12px 4px}
 .dots{display:flex;flex-wrap:wrap;gap:4px}.dots i{width:14px;height:14px;border-radius:50%;display:block}.dots i.g{background:var(--ok)}.dots i.f{background:var(--bad)}
-.st{font-weight:900}.st.b{color:var(--gem)}.st.k{color:var(--ok)}.st.s{color:var(--mute)}
+.st{font-weight:900}.st.b{color:var(--gem)}.st.k{color:var(--ok)}.st.s{color:var(--mute)}.st.f{color:var(--bad)}.lv{font-weight:800;white-space:nowrap}
 table.ant td.w{white-space:normal;min-width:240px}
 .chip{border:2px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1;font-size:.85em;margin:0 2px}
@@ -157,7 +157,10 @@ function klasHTML(k){
 function sinds(){const d=new Date();if(LV.range==='week')d.setDate(d.getDate()-7);else if(LV.range==='maand')d.setDate(d.getDate()-30);d.setHours(0,0,0,0);return d.toISOString()}
 async function loadLive(){
  if(!cur)return;
- LV.les=await api('/rest/v1/lessen?select=id,leerling,vak,unit,les,gestart,status,einde,xp&klas=eq.'+encodeURIComponent(cur)+'&gestart=gte.'+encodeURIComponent(sinds())+'&order=gestart.desc&limit=150')||[];
+ const q=c=>api('/rest/v1/lessen?select='+c+'&klas=eq.'+encodeURIComponent(cur)+'&gestart=gte.'+encodeURIComponent(sinds())+'&order=gestart.desc&limit=150');
+ // levens/keuze bestaan pas na update-3.sql; zonder die update werkt het overzicht gewoon zonder levens
+ if(LV.levens!==false){try{LV.les=await q('id,leerling,vak,unit,les,gestart,status,einde,xp,levens,keuze')||[];LV.levens=true}catch(e){if(!/levens|keuze|column/i.test(e.message||''))throw e;LV.levens=false}}
+ if(LV.levens===false)LV.les=await q('id,leerling,vak,unit,les,gestart,status,einde,xp')||[];
  const ids=LV.les.map(l=>l.id);LV.ant={};
  for(let i=0;i<ids.length;i+=40){const part=ids.slice(i,i+40);const rows=await api('/rest/v1/antwoorden?select=les,nr,vraag,gegeven,juist,goed,tijd&les=in.('+part.join(',')+')&order=nr')||[];rows.forEach(r=>(LV.ant[r.les]=LV.ant[r.les]||[]).push(r))}
  LV.laatst=new Date();
@@ -168,19 +171,29 @@ const naam=id=>(LL.find(l=>l.id===id)||{}).bijnaam||'?';
 const tijd=t=>new Date(t).toLocaleTimeString('nl-NL',{hour:'2-digit',minute:'2-digit'});
 const dag=t=>{const d=new Date(t),n=new Date();return d.toDateString()===n.toDateString()?'vandaag '+tijd(t):d.toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'short'})+' '+tijd(t)};
 function dots(a){return`<span class="dots">${a.map(x=>`<i class="${x.goed?'g':'f'}" title="${x.goed?'goed':'fout'}"></i>`).join('')}</span>`}
+const HART='<svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px"><path d="M12 21s-8-5.2-8-11.2C4 6.6 6.4 4.5 9 4.5c1.4 0 2.4.6 3 1.6.6-1 1.6-1.6 3-1.6 2.6 0 5 2.1 5 5.3C20 15.8 12 21 12 21z" fill="#e5484d"/></svg>';
+function levensHTML(l){
+ let t='';
+ if(l.levens!=null)t+=` · <span class="lv" title="${l.levens} van 5 levens over, ${5-l.levens} verloren">${HART} ${l.levens}/5</span>`;
+ if(l.status==='levens_op')t+=l.keuze==='herhaald'?' · <b>daarna eerst herhaald</b>':l.keuze==='opnieuw'?' · <b>daarna les opnieuw gedaan</b>':' · nog geen keuze gemaakt';
+ return t;
+}
 function liveHTML(){
  const ls=LV.les.filter(l=>!LV.wie||l.leerling===LV.wie);
  const actief=ls.filter(l=>l.status==='bezig'&&Date.now()-new Date((LV.ant[l.id]||[]).slice(-1)[0]?.tijd||l.gestart)<15*60000);
  const row=l=>{const a=LV.ant[l.id]||[],g=a.filter(x=>x.goed).length,open=LV.open.has(l.id);
-  return`<div class="les"><button class="lesk" data-open="${l.id}" aria-expanded="${open}"><span><b>${esc(naam(l.leerling))}</b> <span class="small">${esc(l.vak)} · ${esc(l.unit)} · ${esc(l.les)}</span></span><span class="small">${dag(l.gestart)} · ${l.status==='bezig'?'<span class="st b">bezig</span>':l.status==='klaar'?'<span class="st k">klaar</span>':'<span class="st s">gestopt</span>'} · ${g} van ${a.length} goed</span>${dots(a)}</button>
+  return`<div class="les"><button class="lesk" data-open="${l.id}" aria-expanded="${open}"><span><b>${esc(naam(l.leerling))}</b> <span class="small">${esc(l.vak)} · ${esc(l.unit)} · ${esc(l.les)}</span></span><span class="small">${dag(l.gestart)} · ${l.status==='bezig'?'<span class="st b">bezig</span>':l.status==='klaar'?'<span class="st k">klaar</span>':l.status==='levens_op'?'<span class="st f">levens op</span>':'<span class="st s">gestopt</span>'}${levensHTML(l)} · ${g} van ${a.length} goed</span>${dots(a)}</button>
   ${open?`<div class="scroll"><table class="ant"><thead><tr><th>#</th><th>Vraag</th><th>Antwoord</th><th>Juist</th><th></th></tr></thead><tbody>${a.map((x,i)=>`<tr><td>${i+1}</td><td class="w">${esc(x.vraag)}</td><td>${esc(x.gegeven)}</td><td>${esc(x.juist)}</td><td>${x.goed?'<b style="color:var(--ok)">goed</b>':'<b style="color:var(--bad)">fout</b>'}</td></tr>`).join('')||'<tr><td colspan="5" class="small">Nog geen antwoorden.</td></tr>'}</tbody></table></div>`:''}</div>`};
  const fouten={};ls.forEach(l=>(LV.ant[l.id]||[]).filter(x=>!x.goed).forEach(x=>{const k=x.juist;fouten[k]=(fouten[k]||0)+1}));
+ const op=ls.filter(l=>l.status==='levens_op');
  const top=Object.entries(fouten).sort((a,b)=>b[1]-a[1]).slice(0,8);
  return`<div class="box"><div class="row" style="justify-content:space-between"><h2 style="font-size:20px">Nu bezig (${actief.length})</h2><span class="small">Ververst elke paar seconden${LV.laatst?' · '+tijd(LV.laatst):''}</span></div>
   ${actief.length?actief.map(row).join(''):'<p class="small">Er is nu niemand met een les bezig.</p>'}</div>
  <div class="box"><div class="row" style="justify-content:space-between;margin-bottom:8px"><h2 style="font-size:20px">Gemaakte lessen</h2>
   <div class="row"><select id="wie" aria-label="Leerling"><option value="">Alle leerlingen</option>${LL.map(l=>`<option value="${l.id}" ${LV.wie===l.id?'selected':''}>${esc(l.bijnaam)}</option>`).join('')}</select>
   <select id="rng" aria-label="Periode">${[['vandaag','Vandaag'],['week','Afgelopen 7 dagen'],['maand','Afgelopen 30 dagen']].map(o=>`<option value="${o[0]}" ${LV.range===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div></div>
+  ${LV.levens&&op.length?`<p class="small" style="margin:0 0 8px">Levens op in deze periode: <b>${op.length}×</b>, waarvan ${op.filter(l=>l.keuze==='herhaald').length}× eerst herhaald en ${op.filter(l=>l.keuze==='opnieuw').length}× meteen opnieuw.</p>`:''}
+  ${LV.levens===false?'<p class="small" style="margin:0 0 8px">Levens per les worden zichtbaar zodra update-3.sql is uitgevoerd in Supabase.</p>':''}
   ${ls.length?ls.map(row).join(''):'<p class="small">Geen lessen in deze periode.</p>'}</div>
  ${top.length?`<div class="box"><h2 style="font-size:20px;margin-bottom:8px">Vaak fout gemaakt</h2><p class="small">Juiste antwoorden die in deze periode het vaakst fout gingen.</p><div class="row">${top.map(([w,n])=>`<span class="chip">${esc(w)} <b>${n}×</b></span>`).join('')}</div></div>`:''}
  <p class="small">Antwoorden worden 30 dagen bewaard en daarna automatisch gewist.</p>`;
