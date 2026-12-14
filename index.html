@@ -271,10 +271,12 @@ const dark=h=>{const n=parseInt(h.slice(1),16);const f=x=>Math.round(x*.78);retu
 function buildContent(c){
  CATS=c.categorieen||{};SUBJ={};
  for(const k of ['rek','spe']){const v=c.vakken[k];if(!v)continue;
-  SUBJ[k]={n:v.naam,units:v.units.map(u=>({id:u.id,t:u.titel,d:u.omschrijving||'',c:u.kleur||'#ff6a1f',cd:dark(u.kleur||'#ff6a1f'),g:u.generator,tip:u.uitleg||[],items:u.oefeningen||[],nieuw:!!u.nieuw}))}}
+  const byId=Object.fromEntries(v.units.map(u=>[u.id,u]));
+  SUBJ[k]={n:v.naam,units:v.units.map(u=>({id:u.id,t:u.titel,d:u.omschrijving||'',c:u.kleur||'#ff6a1f',cd:dark(u.kleur||'#ff6a1f'),g:u.generator,tip:u.uitleg||[],nieuw:!!u.nieuw,dictee:!!u.dictee,ns:u.dictee?[4]:[0,1,2,3],
+   items:u.dictee?(u.bron||[]).flatMap(b=>(byId[b]&&byId[b].oefeningen)||[]).filter(x=>x.type==='woord'||x.type==='werkwoord'):(u.oefeningen||[])}))}}
 }
 const NPU=4; // knopen per unit: les, les, kist, unittoets
-const nodeKeys=sj=>SUBJ[sj].units.flatMap(u=>[0,1,2,3].map(n=>u.id+':'+n));
+const nodeKeys=sj=>SUBJ[sj].units.flatMap(u=>u.ns.map(n=>u.id+':'+n));
 const curIdx=sj=>{const k=nodeKeys(sj);const i=k.findIndex(x=>!S.done[x]);return i<0?k.length:i};
 
 let KLAS=[]; // klasgenoten van de server: {bijnaam,karakter,week_xp,bezit,ik}
@@ -396,15 +398,17 @@ const PAGES={
  leren(){
   const SB=SUBJ[subj];const prog=curIdx(subj);
   let h=`<div class="subj" role="tablist">${Object.entries(SUBJ).map(([k,v])=>`<button data-s="${k}" class="${k===subj?'on':''}" role="tab" aria-selected="${k===subj}">${v.n}</button>`).join('')}</div>`;
+  let off=0;
   SB.units.forEach((u,ui)=>{
-   h+=`<section><div class="unit" style="background:${u.c}"><div><small>${SB.n} · unit ${ui+1}${u.nieuw?' · nieuw!':''}</small><h2>${u.t}</h2><p>${u.d}</p></div><button class="tipb" data-tip="${ui}">${I.bulb}Uitleg</button></div><div class="nodes">`;
-   for(let n=0;n<NPU;n++){
-    const gi=ui*NPU+n,done=!!S.done[u.id+':'+n],cur=gi===prog,lock=!done&&gi>prog;
+   h+=`<section><div class="unit" style="background:${u.c}"><div><small>${SB.n} · ${u.dictee?'testje':'unit '+(SB.units.slice(0,ui+1).filter(x=>!x.dictee).length)}${u.nieuw?' · nieuw!':''}</small><h2>${u.t}</h2><p>${u.d}</p></div><button class="tipb" data-tip="${ui}">${I.bulb}Uitleg</button></div><div class="nodes">`;
+   u.ns.forEach((n,j)=>{
+    const gi=off+j,done=!!S.done[u.id+':'+n],cur=gi===prog,lock=!done&&gi>prog;
     const x=Math.round(Math.sin((n+ui)*1.3)*70);
-    const icon=lock?I.lock:n===2?I.chest:done?(n===3?I.crown:I.check):n===3?I.crown:I.star;
-    const lbl=n===2?'Schatkist':n===3?'Unittoets':'Les '+(n<2?n+1:n);
-    h+=`<button class="node ${done?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="${lock?'':`--c:${u.c};--cd:${u.cd};`}transform:translateX(${x}px)" data-n="${ui},${n}" aria-label="${lbl}${lock?' (op slot)':done?' (klaar)':''}">${cur?`<span class="start">${n===2?'OPENEN':'START'}</span>`:''}${icon}</button>`;
-   }
+    const icon=lock?I.lock:n===4?I.speaker:n===2?I.chest:done?(n===3?I.crown:I.check):n===3?I.crown:I.star;
+    const lbl=n===4?'Testje: dictee':n===2?'Schatkist':n===3?'Unittoets':'Les '+(n<2?n+1:n);
+    h+=`<button class="node ${done?'done':''} ${cur?'cur':''} ${lock?'lock':''}" style="${lock?'':`--c:${u.c};--cd:${u.cd};`}transform:translateX(${x}px)" data-n="${ui},${n}" data-g="${gi}" aria-label="${lbl}${lock?' (op slot)':done?' (klaar)':''}">${cur?`<span class="start">${n===2?'OPENEN':'START'}</span>`:''}${icon}</button>`;
+   });
+   off+=u.ns.length;
    h+=`</div></section>`;
   });
   return h;
@@ -458,7 +462,7 @@ const BIND={
  leren(){
   document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{subj=b.dataset.s;render()});
   document.querySelectorAll('[data-tip]').forEach(b=>b.onclick=()=>{const u=SUBJ[subj].units[+b.dataset.tip];modal(`<h2>${u.t}</h2><ul>${u.tip.map(x=>`<li class="ex">${x}</li>`).join('')}</ul><button class="btn wide" id="mc">Begrepen</button>`);$('#mc').onclick=closeModal});
-  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const [ui,n]=b.dataset.n.split(',').map(Number);const gi=ui*NPU+n;if(gi>curIdx(subj)&&!S.done[SUBJ[subj].units[ui].id+':'+n]){toast('Maak eerst de vorige les af');return}if(n===2){openChest(ui,gi);return}startLesson(subj,ui,n)});
+  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const [ui,n]=b.dataset.n.split(',').map(Number);const gi=+b.dataset.g;if(gi>curIdx(subj)&&!S.done[SUBJ[subj].units[ui].id+':'+n]){toast('Maak eerst de vorige les af');return}if(n===2){openChest(ui,gi);return}startLesson(subj,ui,n)});
  },
  winkel(){
   const f=$('#buyF');if(f)f.onclick=()=>{if(S.gems<25||S.freezes>=2)return;S.gems-=25;S.freezes++;save();toast(`${I.gem} Streakbevriezer gekocht!`);render()};
@@ -522,8 +526,15 @@ function itemQ(it,unit){
  if(it.type==='som')return{s:'Reken uit',p:esc(it.vraag),k:'num',a:+String(it.antwoord).replace(',','.'),show:String(it.antwoord),t:esc(it.uitleg||'')};
  return{s:'Typ het antwoord',p:esc(it.vraag||''),k:'text',a:String(it.antwoord),show:String(it.antwoord),t:esc(it.uitleg||'')};
 }
+function dicteeQ(it,unit){
+ if(!canSpeak)return itemQ(it,unit);
+ if(it.type==='werkwoord'){const full=it.zin.replace('_',it.antwoord);return{s:'Dictee: luister en schrijf het werkwoord',say:full,sayHint:`Welke vorm van <b>${esc(it.ww)}</b> hoor je in de zin?`,k:'text',a:it.antwoord,show:it.antwoord,full,t:it.uitleg||''}}
+ const cat=CATS[it.cat]||{naam:'',regel:''};
+ return{s:'Dictee: schrijf het woord dat je hoort',say:`${it.woord}. ${it.zin} ${it.woord}.`,sayHint:'Luister goed en denk aan de regel.',k:'text',a:it.woord,show:it.woord,t:cat.naam?`<b>${esc(cat.naam)}.</b> ${esc(cat.regel)}`:''};
+}
 function makeQs(sj,ui,n){
  const u=SUBJ[sj].units[ui],cnt=n===3?10:8;const out=[];
+ if(n===4)return shuffle(u.items).slice(0,8).map(it=>dicteeQ(it,u));
  let items=shuffle(u.items);
  const gens=u.g&&G[u.g]?G[u.g]:[];
  if(gens.length){const nItems=Math.min(items.length,Math.floor(cnt/3));items=items.slice(0,nItems);let pool=[];while(out.length<cnt-nItems){if(!pool.length)pool=shuffle(gens);out.push(pool.pop()())}}
@@ -533,7 +544,7 @@ function makeQs(sj,ui,n){
 function startLesson(sj,ui,n){
  const qs=makeQs(sj,ui,n);
  L={sj,ui,n,qs,i:0,uniq:qs.length,okFirst:0,okCount:0,combo:0,best:0,miss:0,state:'ask',sel:null,t0:Date.now(),wrongSet:new Set(),sid:uuid()};
- const u=SUBJ[sj].units[ui];live('leerling_les_start',{p_les:L.sid,p_vak:SUBJ[sj].n,p_unit:u.t,p_les_naam:n===3?'Unittoets':'Les '+(n+1)});
+ const u=SUBJ[sj].units[ui];live('leerling_les_start',{p_les:L.sid,p_vak:SUBJ[sj].n,p_unit:u.t,p_les_naam:n===4?'Dictee-testje':n===3?'Unittoets':'Les '+(n+1)});
  $('#lesson').hidden=false;document.body.style.overflow='hidden';drawQ();
 }
 function promptHTML(q){
@@ -590,10 +601,10 @@ function qText(q){let t=q.s+': ';if(q.sent)t+=q.sent.replace('_','…')+' ('+q.v
 function next(){L.i++;L.state='ask';L.sel=null;L.typed='';L.ready=false;if(L.i>=L.qs.length)finish();else drawQ()}
 function endLesson(){L=null;$('#lesson').hidden=true;document.body.style.overflow='';render()}
 function finish(){
- const perfect=L.miss===0,base=L.n===3?15:10,xp=base+(perfect?5:0);live('leerling_les_einde',{p_les:L.sid,p_status:'klaar',p_xp:xp});
+ const perfect=L.miss===0,base=L.n>=3?15:10,xp=base+(perfect?5:0);live('leerling_les_einde',{p_les:L.sid,p_status:'klaar',p_xp:xp});
  const d=day();const before=claimable();
  d.xp+=xp;d.les++;d.ok+=L.okCount;d.combo=Math.max(d.combo,L.best);if(perfect)d.perf++;
- if(L.sj==='rek')d.rek++;else if(SUBJ.spe.units[L.ui].id.startsWith('ww'))d.ww++;
+ if(L.sj==='rek')d.rek++;else if(/(^|-)ww-/.test(SUBJ.spe.units[L.ui].id))d.ww++;
  S.xp+=xp;S.ok+=L.okCount;
  const key=SUBJ[L.sj].units[L.ui].id+':'+L.n;let unitDone=false;if(!S.done[key]){S.done[key]=1;if(L.n===3){S.units++;unitDone=true}}
  const t=today();let bumped=false;

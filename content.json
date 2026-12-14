@@ -7,7 +7,8 @@
   "kies": "meerkeuzevraag: vraag, antwoord, fout, uitleg.",
   "typ": "open vraag: vraag, antwoord, uitleg.",
   "som": "rekenvraag met getal als antwoord: vraag, antwoord (getal), uitleg.",
-  "generator": "Rekenunits kunnen 'generator' hebben (mul, div, fdiv, kdiv, gew, pi, big, frac, dec, pct, ver, met): dan maakt lesstof.js steeds nieuwe sommen."
+  "generator": "Rekenunits kunnen 'generator' hebben (mul, div, fdiv, kdiv, gew, pi, big, frac, dec, pct, ver, met): dan maakt lesstof.js steeds nieuwe sommen.",
+  "dictee": "Een unit met \"dictee\": true en \"bron\": [unit-ids] is een testje: 1 stap met 8 dictee-woorden uit de bron-units (geen eigen oefeningen nodig)."
  },
  "categorieen": {
   "1": {
@@ -420,6 +421,22 @@
      ]
     },
     {
+     "id": "dictee-ww-tt",
+     "titel": "Testje: dictee",
+     "omschrijving": "8 werkwoorden uit “Werkwoorden: tegenwoordige tijd”",
+     "kleur": "#ec4899",
+     "dictee": true,
+     "bron": [
+      "ww-tt"
+     ],
+     "uitleg": [
+      "Je hoort een zin. Schrijf het woord op dat je hoort (de goede vorm van het werkwoord).",
+      "Druk op Luister om het nog eens te horen, of op Langzaam om het rustiger te horen.",
+      "Denk aan de regels uit de unit hiervoor."
+     ],
+     "oefeningen": []
+    },
+    {
      "id": "ww-vt-zwak",
      "titel": "Verleden tijd: zwakke werkwoorden",
      "omschrijving": "’t Kofschip-x: -te(n) of -de(n)",
@@ -651,6 +668,22 @@
      ]
     },
     {
+     "id": "dictee-ww-vt-zwak",
+     "titel": "Testje: dictee",
+     "omschrijving": "8 werkwoorden uit “Verleden tijd: zwakke werkwoorden”",
+     "kleur": "#2f7cf6",
+     "dictee": true,
+     "bron": [
+      "ww-vt-zwak"
+     ],
+     "uitleg": [
+      "Je hoort een zin. Schrijf het woord op dat je hoort (de goede vorm van het werkwoord).",
+      "Druk op Luister om het nog eens te horen, of op Langzaam om het rustiger te horen.",
+      "Denk aan de regels uit de unit hiervoor."
+     ],
+     "oefeningen": []
+    },
+    {
      "id": "ww-vt-sterk",
      "titel": "Verleden tijd: sterke werkwoorden",
      "omschrijving": "De klank verandert: lopen, liep",
@@ -877,6 +910,22 @@
      ]
     },
     {
+     "id": "dictee-ww-vt-sterk",
+     "titel": "Testje: dictee",
+     "omschrijving": "8 werkwoorden uit “Verleden tijd: sterke werkwoorden”",
+     "kleur": "#14a06a",
+     "dictee": true,
+     "bron": [
+      "ww-vt-sterk"
+     ],
+     "uitleg": [
+      "Je hoort een zin. Schrijf het woord op dat je hoort (de goede vorm van het werkwoord).",
+      "Druk op Luister om het nog eens te horen, of op Langzaam om het rustiger te horen.",
+      "Denk aan de regels uit de unit hiervoor."
+     ],
+     "oefeningen": []
+    },
+    {
      "id": "ww-vd",
      "titel": "Voltooid deelwoord",
      "omschrijving": "ge- + ik-vorm + t of d, ook Engelse werkwoorden",
@@ -1079,6 +1128,22 @@
      ]
     },
     {
+     "id": "dictee-ww-vd",
+     "titel": "Testje: dictee",
+     "omschrijving": "8 werkwoorden uit “Voltooid deelwoord”",
+     "kleur": "#ff6a1f",
+     "dictee": true,
+     "bron": [
+      "ww-vd"
+     ],
+     "uitleg": [
+      "Je hoort een zin. Schrijf het woord op dat je hoort (de goede vorm van het werkwoord).",
+      "Druk op Luister om het nog eens te horen, of op Langzaam om het rustiger te horen.",
+      "Denk aan de regels uit de unit hiervoor."
+     ],
+     "oefeningen": []
+    },
+    {
      "id": "ww-bn",
      "titel": "Voltooid deelwoord als bijvoeglijk naamwoord",
      "omschrijving": "de verbrande taart, de gestolen fiets",
@@ -1214,6 +1279,22 @@
      ]
     },
     {
+     "id": "dictee-ww-bn",
+     "titel": "Testje: dictee",
+     "omschrijving": "8 werkwoorden uit “Voltooid deelwoord als bijvoeglijk naamwoord”",
+     "kleur": "#a24de0",
+     "dictee": true,
+     "bron": [
+      "ww-bn"
+     ],
+     "uitleg": [
+      "Je hoort een zin. Schrijf het woord op dat je hoort (de goede vorm van het werkwoord).",
+      "Druk op Luister om het nog eens te horen, of op Langzaam om het rustiger te horen.",
+      "Denk aan de regels uit de unit hiervoor."
+     ],
+     "oefeningen": []
+    },
+    {
      "id": "ww-tijden",
      "titel": "Tijden herkennen",
      "omschrijving": "Tegenwoordige, verleden en voltooide tijd",
@@ -1307,6 +1388,26 @@
      ]
     },
     {
+     "id": "dictee-ww-tijden",
+     "titel": "Testje: dictee",
+     "omschrijving": "8 werkwoorden uit alle werkwoordunits (herhaling)",
+     "kleur": "#e5484d",
+     "dictee": true,
+     "bron": [
+      "ww-tt",
+      "ww-vt-zwak",
+      "ww-vt-sterk",
+      "ww-vd",
+      "ww-bn"
+     ],
+     "uitleg": [
+      "Je hoort een zin. Schrijf het woord op dat je hoort (de goede vorm van het werkwoord).",
+      "Druk op Luister om het nog eens te horen, of op Langzaam om het rustiger te horen.",
+      "Denk aan de regels uit de unit hiervoor."
+     ],
+     "oefeningen": []
+    },
+    {
      "id": "cat-1-8",
      "titel": "Categorie 1 t/m 8",
      "omschrijving": "Hakwoord tot langermaakwoord",
@@ -1320,242 +1421,291 @@
      "oefeningen": [
       {
        "type": "woord",
-       "woord": "film",
-       "zin": "We kijken vanavond een film.",
+       "woord": "herfst",
+       "zin": "In de herfst vallen de bladeren van de bomen.",
        "cat": "1",
        "fout": [
-        "fillum",
-        "fiellm"
+        "herrefst",
+        "herfts"
        ]
       },
       {
        "type": "woord",
-       "woord": "melk",
-       "zin": "Ik drink een glas melk.",
+       "woord": "alarm",
+       "zin": "Het alarm ging midden in de nacht af.",
        "cat": "1",
        "fout": [
-        "mellek",
-        "melluk"
+        "allarm",
+        "alarrem"
        ]
       },
       {
        "type": "woord",
-       "woord": "wolk",
-       "zin": "Er schuift een wolk voor de zon.",
+       "woord": "zwemvest",
+       "zin": "Op de boot draagt iedereen een zwemvest.",
        "cat": "1",
        "fout": [
-        "wollek",
-        "wolluk"
+        "zwemmvest",
+        "zwemfest"
        ]
       },
       {
        "type": "woord",
-       "woord": "stoep",
-       "zin": "De kat zit op de stoep.",
+       "woord": "kalmte",
+       "zin": "De juf bewaarde haar kalmte tijdens de brandoefening.",
        "cat": "1",
-       "fout": []
+       "fout": [
+        "kallemte",
+        "kalmmte"
+       ]
       },
       {
        "type": "woord",
-       "woord": "koning",
-       "zin": "De koning woont in een paleis.",
+       "woord": "tekening",
+       "zin": "Mijn tekening hangt in de gang van school.",
        "cat": "2",
        "fout": [
-        "konink",
-        "konig"
+        "tekenink",
+        "tekenig"
        ]
       },
       {
        "type": "woord",
-       "woord": "slang",
-       "zin": "In de dierentuin zag ik een slang.",
+       "woord": "verzameling",
+       "zin": "Hij heeft een grote verzameling voetbalplaatjes.",
        "cat": "2",
        "fout": [
-        "slank",
-        "slagn"
+        "verzamelink",
+        "verzammeling"
        ]
       },
       {
        "type": "woord",
-       "woord": "lucht",
-       "zin": "De lucht is vandaag helemaal blauw.",
+       "woord": "aanbieding",
+       "zin": "Deze fiets is deze week in de aanbieding.",
+       "cat": "2",
+       "fout": [
+        "aanbiedink",
+        "aanbiedieng"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "zachtjes",
+       "zin": "Praat zachtjes, de baby slaapt.",
        "cat": "3",
        "fout": [
-        "lugt",
-        "luct"
+        "zagtjes",
+        "zachjes"
        ]
       },
       {
        "type": "woord",
-       "woord": "nacht",
-       "zin": "Uilen jagen in de nacht.",
+       "woord": "verlichting",
+       "zin": "De verlichting in de sporthal is kapot.",
        "cat": "3",
        "fout": [
-        "nagt",
-        "nakt"
+        "verligting",
+        "verlichtink"
        ]
       },
       {
        "type": "woord",
-       "woord": "ligt",
-       "zin": "Het boek ligt op tafel.",
+       "woord": "toezicht",
+       "zin": "Op het schoolplein is altijd toezicht.",
        "cat": "3",
        "fout": [
-        "licht",
-        "ligd"
+        "toezigt",
+        "toezich"
        ]
       },
       {
        "type": "woord",
-       "woord": "plank",
-       "zin": "Mijn pet ligt op de plank.",
+       "woord": "gevecht",
+       "zin": "Het gevecht tussen de ridders duurde lang.",
+       "cat": "3",
+       "fout": [
+        "geveckt",
+        "gevegt"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "verdrinken",
+       "zin": "Zonder zwemdiploma kun je verdrinken.",
        "cat": "4",
        "fout": [
-        "plangk",
-        "plang"
+        "verdringken",
+        "verdrinnken"
        ]
       },
       {
        "type": "woord",
-       "woord": "drinken",
-       "zin": "Na de gym moet je veel drinken.",
+       "woord": "denkbeeldig",
+       "zin": "Mijn broertje heeft een denkbeeldig vriendje.",
        "cat": "4",
        "fout": [
-        "dringken",
-        "drinnken"
+        "dengkbeeldig",
+        "denkbeeldug"
        ]
       },
       {
        "type": "woord",
-       "woord": "kleur",
-       "zin": "Wat is jouw lievelingskleur?",
+       "woord": "bankstel",
+       "zin": "We kochten een nieuw bankstel voor in de kamer.",
+       "cat": "4",
+       "fout": [
+        "bangkstel",
+        "bankstell"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "teleurgesteld",
+       "zin": "Ze was teleurgesteld over haar cijfer.",
        "cat": "5",
        "fout": [
-        "kleuer",
-        "kleuhr"
+        "teleuergesteld",
+        "teluurgesteld"
        ]
       },
       {
        "type": "woord",
-       "woord": "spoor",
-       "zin": "De trein rijdt over het spoor.",
+       "woord": "voorkeur",
+       "zin": "Mijn voorkeur gaat uit naar de groene jas.",
        "cat": "5",
        "fout": [
-        "spoer",
-        "spor"
+        "voerkeur",
+        "voorkuur"
        ]
       },
       {
        "type": "woord",
-       "woord": "geel",
-       "zin": "Een banaan is geel.",
+       "woord": "beoordeling",
+       "zin": "De beoordeling van je werkstuk krijg je volgende week.",
        "cat": "5",
        "fout": [
-        "gel",
-        "geil"
+        "beoerdeling",
+        "beordeling"
        ]
       },
       {
        "type": "woord",
-       "woord": "haai",
-       "zin": "Een haai heeft scherpe tanden.",
+       "woord": "vermoeiend",
+       "zin": "De wandeltocht door de bergen was vermoeiend.",
        "cat": "6",
        "fout": [
-        "haaj",
-        "haay"
+        "vermoejend",
+        "vermoeijend"
        ]
       },
       {
        "type": "woord",
-       "woord": "mooi",
-       "zin": "Wat een mooi schilderij!",
+       "woord": "kooien",
+       "zin": "In de dierenwinkel staan de kooien vol vogels.",
        "cat": "6",
        "fout": [
-        "mooj",
-        "mooie"
+        "koojen",
+        "kooijen"
        ]
       },
       {
        "type": "woord",
-       "woord": "groei",
-       "zin": "Ik zit midden in de groei.",
+       "woord": "draaien",
+       "zin": "De wieken van de molen draaien snel.",
        "cat": "6",
        "fout": [
-        "groej",
-        "groeij"
+        "draajen",
+        "draaijen"
        ]
       },
       {
        "type": "woord",
-       "woord": "sneeuw",
-       "zin": "In de winter valt er sneeuw.",
+       "woord": "schreeuwen",
+       "zin": "Je hoeft niet zo te schreeuwen, ik hoor je wel.",
        "cat": "7",
        "fout": [
-        "sneew",
-        "sneeu"
+        "schreewen",
+        "schreeuen"
        ]
       },
       {
        "type": "woord",
-       "woord": "nieuw",
-       "zin": "Ik heb een nieuw schrift.",
+       "woord": "nieuwsgierig",
+       "zin": "Ik ben nieuwsgierig naar mijn cadeau.",
        "cat": "7",
        "fout": [
-        "niew",
-        "nieu"
+        "niewsgierig",
+        "nieuwsgierug"
        ]
       },
       {
        "type": "woord",
-       "woord": "leeuw",
-       "zin": "De leeuw is de koning van de dieren.",
+       "woord": "kieuwen",
+       "zin": "Een vis ademt met zijn kieuwen.",
        "cat": "7",
        "fout": [
-        "leew",
-        "leeu"
+        "kiewen",
+        "kieuen"
        ]
       },
       {
        "type": "woord",
-       "woord": "hond",
-       "zin": "De hond blaft naar de postbode.",
+       "woord": "geduld",
+       "zin": "Bij het vissen heb je veel geduld nodig.",
        "cat": "8",
        "fout": [
-        "hont",
-        "hondt"
+        "gedult",
+        "geduldt"
        ]
       },
       {
        "type": "woord",
-       "woord": "paard",
-       "zin": "Zij rijdt elke week op een paard.",
+       "woord": "vriendschap",
+       "zin": "Hun vriendschap begon in groep 3.",
        "cat": "8",
        "fout": [
-        "paart",
-        "paardt"
+        "vrientschap",
+        "vriendtschap"
        ]
       },
       {
        "type": "woord",
-       "woord": "brood",
-       "zin": "Ik eet brood met kaas.",
+       "woord": "landschap",
+       "zin": "Het landschap in Zwitserland is prachtig.",
        "cat": "8",
        "fout": [
-        "broot",
-        "broodt"
+        "lantschap",
+        "landtschap"
        ]
       },
       {
        "type": "woord",
-       "woord": "web",
-       "zin": "De spin maakt een web.",
+       "woord": "hoofdpijn",
+       "zin": "Van het harde geluid kreeg ik hoofdpijn.",
        "cat": "8",
        "fout": [
-        "wep",
-        "webb"
+        "hooftpijn",
+        "hoovdpijn"
        ]
       }
      ]
+    },
+    {
+     "id": "dictee-cat-1-8",
+     "titel": "Testje: dictee",
+     "omschrijving": "8 woorden uit “Categorie 1 t/m 8”",
+     "kleur": "#2f7cf6",
+     "dictee": true,
+     "bron": [
+      "cat-1-8"
+     ],
+     "uitleg": [
+      "Je hoort een zin. Schrijf het woord op dat je hoort.",
+      "Druk op Luister om het nog eens te horen, of op Langzaam om het rustiger te horen.",
+      "Denk aan de regels uit de unit hiervoor."
+     ],
+     "oefeningen": []
     },
     {
      "id": "cat-9-17",
@@ -1571,255 +1721,341 @@
      "oefeningen": [
       {
        "type": "woord",
-       "woord": "gebak",
-       "zin": "Bij de koffie eten we gebak.",
+       "woord": "herinnering",
+       "zin": "Het schoolkamp is een mooie herinnering.",
        "cat": "9",
        "fout": [
-        "gubak",
-        "gibak"
+        "hurinnering",
+        "herinering"
        ]
       },
       {
        "type": "woord",
-       "woord": "verhaal",
-       "zin": "De juf leest een spannend verhaal voor.",
+       "woord": "ontevreden",
+       "zin": "De trainer was ontevreden over de wedstrijd.",
        "cat": "9",
        "fout": [
-        "vurhaal",
-        "verhal"
+        "ontuvreden",
+        "ondevreden"
        ]
       },
       {
        "type": "woord",
-       "woord": "bezoek",
-       "zin": "Oma komt op bezoek.",
+       "woord": "gebeurtenis",
+       "zin": "De opening van het zwembad was een grote gebeurtenis.",
        "cat": "9",
        "fout": [
-        "buzoek",
-        "bezoeck"
+        "gebuurtenis",
+        "geburtenis"
        ]
       },
       {
        "type": "woord",
-       "woord": "bakker",
-       "zin": "De bakker bakt vers brood.",
+       "woord": "verantwoordelijk",
+       "zin": "Jij bent verantwoordelijk voor de klassenplanten.",
+       "cat": "9",
+       "fout": [
+        "verandwoordelijk",
+        "vurantwoordelijk"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "regelmatig",
+       "zin": "Je moet regelmatig je tanden laten controleren.",
        "cat": "10",
        "fout": [
-        "baker",
-        "bakkr"
+        "reggelmatig",
+        "regelmattig"
        ]
       },
       {
        "type": "woord",
-       "woord": "bomen",
-       "zin": "In het bos staan hoge bomen.",
+       "woord": "onmiddellijk",
+       "zin": "Kom onmiddellijk naar beneden!",
        "cat": "10",
        "fout": [
-        "boomen",
-        "bommen"
+        "onmiddelijk",
+        "onmidellijk"
        ]
       },
       {
        "type": "woord",
-       "woord": "lepel",
-       "zin": "Ik eet mijn soep met een lepel.",
+       "woord": "sommige",
+       "zin": "Sommige kinderen fietsen elke dag naar school.",
        "cat": "10",
        "fout": [
-        "leepel",
-        "leppel"
+        "somige",
+        "sommigge"
        ]
       },
       {
        "type": "woord",
-       "woord": "kikker",
-       "zin": "De kikker springt in de sloot.",
+       "woord": "allemaal",
+       "zin": "We gaan allemaal mee naar het museum.",
        "cat": "10",
        "fout": [
-        "kiker",
-        "kieker"
+        "alemaal",
+        "allemmaal"
        ]
       },
       {
        "type": "woord",
-       "woord": "houten",
-       "zin": "We zitten aan een houten tafel.",
+       "woord": "zilveren",
+       "zin": "Oma draagt een zilveren armband.",
        "cat": "10b",
        "fout": [
-        "houte",
-        "hauten"
+        "zilvere",
+        "zillveren"
        ]
       },
       {
        "type": "woord",
-       "woord": "gouden",
-       "zin": "De winnaar krijgt een gouden medaille.",
+       "woord": "wollen",
+       "zin": "In de winter draag ik een wollen muts.",
        "cat": "10b",
        "fout": [
-        "goude",
-        "gauden"
+        "wolle",
+        "wolen"
        ]
       },
       {
        "type": "woord",
-       "woord": "balletje",
-       "zin": "De hond speelt met een balletje.",
+       "woord": "glazen",
+       "zin": "Pas op met die glazen schaal.",
+       "cat": "10b",
+       "fout": [
+        "glaze",
+        "glassen"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "kettinkje",
+       "zin": "Ze kreeg een gouden kettinkje voor haar verjaardag.",
        "cat": "11",
        "fout": [
-        "baltje",
-        "baletje"
+        "kettingje",
+        "kettingkje"
        ]
       },
       {
        "type": "woord",
-       "woord": "autootje",
-       "zin": "Mijn broertje speelt met een autootje.",
+       "woord": "cadeautje",
+       "zin": "Er ligt een cadeautje onder de kerstboom.",
        "cat": "11",
        "fout": [
-        "autotje",
-        "autoatje"
+        "cadeaudje",
+        "kadootje"
        ]
       },
       {
        "type": "woord",
-       "woord": "koninkje",
-       "zin": "In het sprookje woonde een klein koninkje.",
+       "woord": "sleuteltje",
+       "zin": "Met dit sleuteltje open je het kluisje.",
        "cat": "11",
        "fout": [
-        "koningkje",
-        "koningje"
+        "sleutelje",
+        "sleutelltje"
        ]
       },
       {
        "type": "woord",
-       "woord": "boompje",
-       "zin": "In de tuin staat een klein boompje.",
+       "woord": "bloemetje",
+       "zin": "Ik geef de juf een bloemetje.",
        "cat": "11",
        "fout": [
-        "boomtje",
-        "boompjen"
+        "bloempje",
+        "bloemmetje"
        ]
       },
       {
        "type": "woord",
-       "woord": "gezellig",
-       "zin": "Het was een gezellig feest.",
+       "woord": "eigenlijk",
+       "zin": "Eigenlijk wilde ik liever thuisblijven.",
        "cat": "12",
        "fout": [
-        "gezellug",
-        "gezelig"
+        "eigenluk",
+        "eigelijk"
        ]
       },
       {
        "type": "woord",
-       "woord": "vrolijk",
-       "zin": "Zij zingt een vrolijk liedje.",
+       "woord": "zorgvuldig",
+       "zin": "Lees de vragen zorgvuldig door.",
        "cat": "12",
        "fout": [
-        "vroluk",
-        "vrolek"
+        "zorgvuldug",
+        "zorgfuldig"
        ]
       },
       {
        "type": "woord",
-       "woord": "kilo",
-       "zin": "Ik koop een kilo appels.",
+       "woord": "afschuwelijk",
+       "zin": "Wat een afschuwelijk weer vandaag!",
+       "cat": "12",
+       "fout": [
+        "afschuwelluk",
+        "afschuwlijk"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "kilometer",
+       "zin": "Ik fiets elke dag drie kilometer naar school.",
        "cat": "13",
        "fout": [
-        "kielo",
-        "killo"
+        "kielometer",
+        "killometer"
        ]
       },
       {
        "type": "woord",
-       "woord": "piloot",
-       "zin": "De piloot landt het vliegtuig.",
+       "woord": "definitief",
+       "zin": "De datum van de musical is nu definitief.",
        "cat": "13",
        "fout": [
-        "pieloot",
-        "pilood"
+        "definietief",
+        "deffinitief"
        ]
       },
       {
        "type": "woord",
-       "woord": "'s avonds",
-       "zin": "'s Avonds lees ik in bed.",
+       "woord": "kritiek",
+       "zin": "Hij kon niet goed tegen kritiek.",
+       "cat": "13",
+       "fout": [
+        "krietiek",
+        "krittiek"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "'s nachts",
+       "zin": "'s Nachts hoor ik de uil in de tuin.",
        "cat": "14",
        "fout": [
-        "s'avonds",
-        "savonds"
+        "s'nachts",
+        "snachts"
        ]
       },
       {
        "type": "woord",
-       "woord": "'s morgens",
-       "zin": "'s Morgens eet ik een boterham.",
+       "woord": "'s middags",
+       "zin": "'s Middags eten we op school.",
        "cat": "14",
        "fout": [
-        "s'morgens",
-        "smorgens"
+        "s'middags",
+        "smiddags"
        ]
       },
       {
        "type": "woord",
-       "woord": "cirkel",
-       "zin": "Teken een cirkel op je blad.",
+       "woord": "procent",
+       "zin": "Twintig procent van de klas heeft een huisdier.",
        "cat": "15",
        "fout": [
-        "sirkel",
-        "cierkel"
+        "prosent",
+        "procendt"
        ]
       },
       {
        "type": "woord",
-       "woord": "citroen",
-       "zin": "Een citroen is zuur.",
+       "woord": "concert",
+       "zin": "We gaan naar een concert in de grote zaal.",
        "cat": "15",
        "fout": [
-        "sitroen",
-        "citroenn"
+        "konsert",
+        "consert"
        ]
       },
       {
        "type": "woord",
-       "woord": "pizza's",
-       "zin": "We bestellen twee pizza's.",
+       "woord": "centimeter",
+       "zin": "De plant is tien centimeter gegroeid.",
+       "cat": "15",
+       "fout": [
+        "sentimeter",
+        "centiemeter"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "foto's",
+       "zin": "Op de computer staan honderden foto's.",
        "cat": "16",
        "fout": [
-        "pizzas",
-        "pizza'tjes"
+        "fotos",
+        "foto'os"
        ]
       },
       {
        "type": "woord",
-       "woord": "baby's",
-       "zin": "In het ziekenhuis liggen drie baby's.",
+       "woord": "menu's",
+       "zin": "De ober brengt de menu's naar onze tafel.",
        "cat": "16",
        "fout": [
-        "babys",
-        "baby'es"
+        "menus",
+        "menu'es"
        ]
       },
       {
        "type": "woord",
-       "woord": "politie",
-       "zin": "De politie regelt het verkeer.",
-       "cat": "17",
+       "woord": "hobby's",
+       "zin": "Lezen en tekenen zijn mijn hobby's.",
+       "cat": "16",
        "fout": [
-        "polietsie",
-        "politsie"
+        "hobbys",
+        "hobbies"
        ]
       },
       {
        "type": "woord",
-       "woord": "vakantie",
-       "zin": "In de vakantie gaan we kamperen.",
+       "woord": "informatie",
+       "zin": "Zoek informatie op voor je spreekbeurt.",
        "cat": "17",
        "fout": [
-        "vakansie",
-        "vakantsie"
+        "informasie",
+        "informatsie"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "advertentie",
+       "zin": "In de krant staat een advertentie voor een fiets.",
+       "cat": "17",
+       "fout": [
+        "advertensie",
+        "advertentsie"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "situatie",
+       "zin": "Dat was een lastige situatie.",
+       "cat": "17",
+       "fout": [
+        "situasie",
+        "sietuatie"
        ]
       }
      ]
+    },
+    {
+     "id": "dictee-cat-9-17",
+     "titel": "Testje: dictee",
+     "omschrijving": "8 woorden uit “Categorie 9 t/m 17”",
+     "kleur": "#14a06a",
+     "dictee": true,
+     "bron": [
+      "cat-9-17"
+     ],
+     "uitleg": [
+      "Je hoort een zin. Schrijf het woord op dat je hoort.",
+      "Druk op Luister om het nog eens te horen, of op Langzaam om het rustiger te horen.",
+      "Denk aan de regels uit de unit hiervoor."
+     ],
+     "oefeningen": []
     },
     {
      "id": "cat-18-27",
@@ -1834,215 +2070,291 @@
      "oefeningen": [
       {
        "type": "woord",
-       "woord": "camping",
-       "zin": "We slapen op een camping in Frankrijk.",
+       "woord": "cultuur",
+       "zin": "In Japan leer je veel over een andere cultuur.",
        "cat": "18",
        "fout": [
-        "kamping",
-        "campink"
+        "kultuur",
+        "cultuer"
        ]
       },
       {
        "type": "woord",
-       "woord": "computer",
-       "zin": "Ik maak mijn werkstuk op de computer.",
+       "woord": "contact",
+       "zin": "Ik heb nog contact met mijn oude buurmeisje.",
        "cat": "18",
        "fout": [
-        "kompjoeter",
-        "computter"
+        "kontakt",
+        "contackt"
        ]
       },
       {
        "type": "woord",
-       "woord": "logisch",
-       "zin": "Dat antwoord is logisch.",
+       "woord": "cursus",
+       "zin": "Mijn vader volgt een cursus koken.",
+       "cat": "18",
+       "fout": [
+        "kursus",
+        "cursis"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "elektrisch",
+       "zin": "Onze nieuwe auto is elektrisch.",
        "cat": "19",
        "fout": [
-        "logies",
-        "logiesch"
+        "elektries",
+        "elecktrisch"
        ]
       },
       {
        "type": "woord",
-       "woord": "fantastisch",
-       "zin": "Het schoolkamp was fantastisch.",
+       "woord": "praktisch",
+       "zin": "Een rugzak is praktisch op schoolreis.",
        "cat": "19",
        "fout": [
-        "fantasties",
-        "fantastiesch"
+        "prakties",
+        "praktiesch"
        ]
       },
       {
        "type": "woord",
-       "woord": "taxi",
-       "zin": "We nemen een taxi naar het station.",
+       "woord": "allergisch",
+       "zin": "Mijn zus is allergisch voor pinda's.",
+       "cat": "19",
+       "fout": [
+        "allergies",
+        "alergisch"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "expert",
+       "zin": "Hij is een expert in dinosaurussen.",
        "cat": "20",
        "fout": [
-        "taksi",
-        "tacksi"
+        "ekspert",
+        "exspert"
        ]
       },
       {
        "type": "woord",
-       "woord": "examen",
-       "zin": "Mijn zus heeft morgen examen.",
+       "woord": "explosie",
+       "zin": "De explosie was kilometers ver te horen.",
        "cat": "20",
        "fout": [
-        "eksamen",
-        "exsamen"
+        "eksplosie",
+        "exsplosie"
        ]
       },
       {
        "type": "woord",
-       "woord": "machine",
-       "zin": "Die machine maakt veel lawaai.",
+       "woord": "luxe",
+       "zin": "Het hotel was heel luxe.",
+       "cat": "20",
+       "fout": [
+        "lukse",
+        "luxs"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "chauffeur",
+       "zin": "De chauffeur van de bus stopt bij school.",
        "cat": "21",
        "fout": [
-        "masjine",
-        "machiene"
+        "sjoffeur",
+        "chaufeur"
        ]
       },
       {
        "type": "woord",
-       "woord": "douche",
-       "zin": "Na het sporten ga ik onder de douche.",
+       "woord": "parachute",
+       "zin": "De parachute ging gelukkig op tijd open.",
        "cat": "21",
        "fout": [
-        "doesj",
-        "douse"
+        "parasjuut",
+        "parachuut"
        ]
       },
       {
        "type": "woord",
-       "woord": "thee",
-       "zin": "Wil je een kopje thee?",
+       "woord": "machinist",
+       "zin": "De machinist rijdt de trein naar Utrecht.",
+       "cat": "21",
+       "fout": [
+        "masjinist",
+        "machienist"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "theater",
+       "zin": "We gaan met de klas naar het theater.",
        "cat": "22",
        "fout": [
-        "tee",
-        "thé"
+        "teater",
+        "theather"
        ]
       },
       {
        "type": "woord",
-       "woord": "apotheek",
-       "zin": "Mama haalt medicijnen bij de apotheek.",
+       "woord": "thermometer",
+       "zin": "De thermometer wijst twintig graden aan.",
        "cat": "22",
        "fout": [
-        "apoteek",
-        "apotheck"
+        "termometer",
+        "thermomether"
        ]
       },
       {
        "type": "woord",
-       "woord": "café",
-       "zin": "Op de hoek zit een klein café.",
+       "woord": "methode",
+       "zin": "Met deze methode leer je snel rekenen.",
+       "cat": "22",
+       "fout": [
+        "metode",
+        "methoode"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "privé",
+       "zin": "Mijn dagboek is privé.",
        "cat": "23",
        "fout": [
-        "cafee",
-        "kafee"
+        "privee",
+        "prive"
        ]
       },
       {
        "type": "woord",
-       "woord": "comité",
-       "zin": "Het comité regelt het feest.",
+       "woord": "cliché",
+       "zin": "Dat einde van de film was een cliché.",
        "cat": "23",
        "fout": [
-        "comitee",
-        "komitee"
+        "clichee",
+        "kliesjee"
        ]
       },
       {
        "type": "woord",
-       "woord": "cadeau",
-       "zin": "Ik krijg een cadeau voor mijn verjaardag.",
+       "woord": "niveau",
+       "zin": "Deze opdracht is van een hoog niveau.",
        "cat": "24",
        "fout": [
-        "kado",
-        "cado"
+        "nivo",
+        "niveaux"
        ]
       },
       {
        "type": "woord",
-       "woord": "bureau",
-       "zin": "Mijn schriften liggen op mijn bureau.",
+       "woord": "plateau",
+       "zin": "Op het plateau stonden de koekjes klaar.",
        "cat": "24",
        "fout": [
-        "buro",
-        "bureaux"
+        "plato",
+        "platau"
        ]
       },
       {
        "type": "woord",
-       "woord": "route",
-       "zin": "Welke route nemen we naar huis?",
+       "woord": "routine",
+       "zin": "Tandenpoetsen is een vaste routine.",
        "cat": "25",
        "fout": [
-        "roete",
-        "rout"
+        "roetine",
+        "routiene"
        ]
       },
       {
        "type": "woord",
-       "woord": "souvenir",
-       "zin": "Ik neem een souvenir mee uit Spanje.",
+       "woord": "douane",
+       "zin": "Bij de douane moesten we onze paspoorten laten zien.",
        "cat": "25",
        "fout": [
-        "soevenier",
-        "suvenir"
+        "doeane",
+        "douaane"
        ]
       },
       {
        "type": "woord",
-       "woord": "garage",
-       "zin": "De auto staat in de garage.",
+       "woord": "horloge",
+       "zin": "Ik kreeg een horloge voor mijn verjaardag.",
        "cat": "26",
        "fout": [
-        "garaasje",
-        "garazje"
+        "horlosje",
+        "horlooge"
        ]
       },
       {
        "type": "woord",
-       "woord": "bagage",
-       "zin": "Onze bagage past niet in de kofferbak.",
+       "woord": "etage",
+       "zin": "We wonen op de derde etage.",
        "cat": "26",
        "fout": [
-        "bagaasje",
-        "bagazje"
+        "etaasje",
+        "etazje"
        ]
       },
       {
        "type": "woord",
-       "woord": "pony",
-       "zin": "Mijn nichtje rijdt op een pony.",
-       "cat": "27",
+       "woord": "massage",
+       "zin": "Na het sporten kreeg hij een massage.",
+       "cat": "26",
        "fout": [
-        "ponie",
-        "ponny"
+        "massaasje",
+        "masage"
        ]
       },
       {
        "type": "woord",
-       "woord": "gym",
-       "zin": "Op dinsdag hebben we gym.",
+       "woord": "systeem",
+       "zin": "Het nieuwe systeem werkt nog niet goed.",
        "cat": "27",
        "fout": [
-        "gim",
-        "jim"
+        "sisteem",
+        "systheem"
        ]
       },
       {
        "type": "woord",
-       "woord": "symbool",
-       "zin": "Een hartje is een symbool voor liefde.",
+       "woord": "typisch",
+       "zin": "Dat is typisch iets voor mijn broer.",
        "cat": "27",
        "fout": [
-        "simbool",
-        "symbol"
+        "tipisch",
+        "typies"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "dyslexie",
+       "zin": "Door dyslexie leest zij wat langzamer.",
+       "cat": "27",
+       "fout": [
+        "dislexie",
+        "dyslecksie"
        ]
       }
      ]
+    },
+    {
+     "id": "dictee-cat-18-27",
+     "titel": "Testje: dictee",
+     "omschrijving": "8 woorden uit “Categorie 18 t/m 27”",
+     "kleur": "#ff6a1f",
+     "dictee": true,
+     "bron": [
+      "cat-18-27"
+     ],
+     "uitleg": [
+      "Je hoort een zin. Schrijf het woord op dat je hoort.",
+      "Druk op Luister om het nog eens te horen, of op Langzaam om het rustiger te horen.",
+      "Denk aan de regels uit de unit hiervoor."
+     ],
+     "oefeningen": []
     },
     {
      "id": "cat-28-35",
@@ -2068,12 +2380,32 @@
       },
       {
        "type": "woord",
-       "woord": "egoïst",
-       "zin": "Een egoïst denkt alleen aan zichzelf.",
+       "woord": "naïef",
+       "zin": "Het was naïef om dat zomaar te geloven.",
        "cat": "28",
        "fout": [
-        "egoist",
-        "egooïst"
+        "naief",
+        "naïf"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "geïnteresseerd",
+       "zin": "Ik ben erg geïnteresseerd in sterrenkunde.",
+       "cat": "28",
+       "fout": [
+        "geinteresseerd",
+        "geïntresseerd"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "coördinatie",
+       "zin": "Voor jongleren heb je een goede coördinatie nodig.",
+       "cat": "28",
+       "fout": [
+        "coordinatie",
+        "cöordinatie"
        ]
       },
       {
@@ -2088,22 +2420,42 @@
       },
       {
        "type": "woord",
-       "woord": "militair",
-       "zin": "Mijn oom werkt als militair.",
+       "woord": "miljonair",
+       "zin": "Als ik miljonair was, kocht ik een eiland.",
        "cat": "29",
        "fout": [
-        "militèr",
-        "militer"
+        "miljonèr",
+        "miljoner"
        ]
       },
       {
        "type": "woord",
-       "woord": "weekend",
-       "zin": "In het weekend slaap ik uit.",
+       "woord": "solitair",
+       "zin": "Een tijger leeft solitair.",
+       "cat": "29",
+       "fout": [
+        "solitèr",
+        "soliter"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "workshop",
+       "zin": "We doen een workshop graffiti.",
        "cat": "30",
        "fout": [
-        "wiekend",
-        "weekent"
+        "wurksjop",
+        "werkshop"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "interview",
+       "zin": "De journalist neemt een interview af.",
+       "cat": "30",
+       "fout": [
+        "intervjoe",
+        "interfiew"
        ]
       },
       {
@@ -2158,12 +2510,32 @@
       },
       {
        "type": "woord",
-       "woord": "pannenkoek",
-       "zin": "Ik eet een pannenkoek met stroop.",
+       "woord": "reservoir",
+       "zin": "Het reservoir van de koffiemachine is leeg.",
+       "cat": "32",
+       "fout": [
+        "reservwaar",
+        "reservoar"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "boekenkast",
+       "zin": "De boekenkast in de klas staat vol.",
        "cat": "33",
        "fout": [
-        "pannekoek",
-        "pankoek"
+        "boekekast",
+        "boekkast"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "ruggengraat",
+       "zin": "Je ruggengraat houdt je lichaam rechtop.",
+       "cat": "33",
+       "fout": [
+        "ruggegraat",
+        "rugengraat"
        ]
       },
       {
@@ -2178,32 +2550,22 @@
       },
       {
        "type": "woord",
-       "woord": "kippensoep",
-       "zin": "Als ik ziek ben, eet ik kippensoep.",
-       "cat": "33",
+       "woord": "ideeën",
+       "zin": "Heb jij goede ideeën voor het feest?",
+       "cat": "34",
        "fout": [
-        "kippesoep",
-        "kipsoep"
+        "ideeen",
+        "idee's"
        ]
       },
       {
        "type": "woord",
-       "woord": "zeeën",
-       "zin": "Er zijn veel zeeën op de wereld.",
+       "woord": "industrieën",
+       "zin": "In die stad zijn veel industrieën.",
        "cat": "34",
        "fout": [
-        "zeeen",
-        "zeeëen"
-       ]
-      },
-      {
-       "type": "woord",
-       "woord": "knieën",
-       "zin": "Na de val deden mijn knieën pijn.",
-       "cat": "34",
-       "fout": [
-        "knieen",
-        "knien"
+        "industrieen",
+        "industrien"
        ]
       },
       {
@@ -2218,12 +2580,32 @@
       },
       {
        "type": "woord",
-       "woord": "absurd",
-       "zin": "Dat is een absurd verhaal.",
+       "woord": "absoluut",
+       "zin": "Dat is absoluut niet waar!",
        "cat": "35",
        "fout": [
-        "apsurd",
-        "absurt"
+        "apsoluut",
+        "absolut"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "obstakel",
+       "zin": "De paarden springen over elk obstakel.",
+       "cat": "35",
+       "fout": [
+        "opstakel",
+        "obstackel"
+       ]
+      },
+      {
+       "type": "woord",
+       "woord": "subtiel",
+       "zin": "Ze gaf een subtiel hintje.",
+       "cat": "35",
+       "fout": [
+        "suptiel",
+        "subtiell"
        ]
       },
       {
@@ -2235,18 +2617,24 @@
         "atvies",
         "advis"
        ]
-      },
-      {
-       "type": "woord",
-       "woord": "object",
-       "zin": "Wat is dat vreemde object in de lucht?",
-       "cat": "35",
-       "fout": [
-        "opject",
-        "objekt"
-       ]
       }
      ]
+    },
+    {
+     "id": "dictee-cat-28-35",
+     "titel": "Testje: dictee",
+     "omschrijving": "8 woorden uit “Categorie 28 t/m 35”",
+     "kleur": "#a24de0",
+     "dictee": true,
+     "bron": [
+      "cat-28-35"
+     ],
+     "uitleg": [
+      "Je hoort een zin. Schrijf het woord op dat je hoort.",
+      "Druk op Luister om het nog eens te horen, of op Langzaam om het rustiger te horen.",
+      "Denk aan de regels uit de unit hiervoor."
+     ],
+     "oefeningen": []
     },
     {
      "id": "extra-regels",
@@ -2399,6 +2787,22 @@
        ]
       }
      ]
+    },
+    {
+     "id": "dictee-extra-regels",
+     "titel": "Testje: dictee",
+     "omschrijving": "8 woorden uit “Extra regels”",
+     "kleur": "#e09a00",
+     "dictee": true,
+     "bron": [
+      "extra-regels"
+     ],
+     "uitleg": [
+      "Je hoort een zin. Schrijf het woord op dat je hoort.",
+      "Druk op Luister om het nog eens te horen, of op Langzaam om het rustiger te horen.",
+      "Denk aan de regels uit de unit hiervoor."
+     ],
+     "oefeningen": []
     }
    ]
   },
