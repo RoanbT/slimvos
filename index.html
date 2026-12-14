@@ -454,6 +454,7 @@ const PAGES={
   <h2 class="secth">Deze week</h2><div class="box week">${wk}</div>
   <h2 class="secth">Mijn verzameling</h2>
   <div class="grid">${CH.filter(c=>S.owned.includes(c.id)).map(c=>`<div class="char ${S.char===c.id?'eq':''}">${av(c.id)}<b>${c.n}</b><span class="rar" style="background:${RAR[c.r][1]}">${RAR[c.r][0]}</span></div>`).join('')}</div>
+  ${canSpeak?`<h2 class="secth">Voorleesstem bij dictee</h2><div class="box">${nlVoices().length?`<label for="stem" style="font-weight:900">Kies de stem die het fijnst klinkt</label><div class="row" style="margin-top:8px;gap:10px;flex-wrap:wrap"><select id="stem" style="width:100%;max-width:100%;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:6px 10px">${nlVoices().map((v,i)=>`<option value="${esc(v.name)}" ${nlVoice&&nlVoice.name===v.name?'selected':''}>${esc(v.name.replace(/^(Microsoft|Google)\s+/,'').replace(/\s*-\s*Dutch.*$/,'').replace(/\s*\((Natural|Netherlands)\)/g,'')+(/natural|neural/i.test(v.name)?' · natuurlijk':''))}${i===0?' (aanbevolen)':''}</option>`).join('')}</select><button class="btn blue" id="stemTest">${I.speaker}Probeer</button></div>${voiceScore(nlVoices()[0])<30?'<p class="small" style="margin-bottom:0">Tip: in de browser Microsoft Edge klinken de stemmen veel menselijker.</p>':''}`:'<p class="small" style="margin:0">Er is geen Nederlandse stem gevonden op dit apparaat.</p>'}</div>`:''}
   <div class="demo"><div class="row"><button class="btn ghost" id="dOut">Uitloggen</button></div></div>
   <div class="note" style="margin-top:16px">${I.shield}<span>Slimvos bewaart alleen je bijnaam en je voortgang. Je juf of meester kan zien wat je in een les hebt gedaan.</span></div>`;
  }
@@ -471,6 +472,7 @@ const BIND={
  },
  profiel(){
   $('#dOut').onclick=()=>{pushSave();logout()};
+  const st=$('#stem');if(st){st.onchange=()=>{try{localStorage.setItem('slimvos-stem',st.value)}catch(e){}findVoice()};$('#stemTest').onclick=()=>speak('Hallo! Zo klink ik als ik woorden voorlees voor het dictee.')}
  }
 };
 function celebrate(c){modal(`<div style="display:flex;justify-content:center">${av(c.id).replace('class="av','style="width:170px;height:170px" class="av')}</div><h2 style="text-align:center">Je hebt de ${c.n}!</h2><p style="text-align:center">${RAR[c.r][0]} karakter. Wie in de klas heeft hem nog meer?</p><button class="btn wide" id="mc">Super!</button>`);$('#mc').onclick=closeModal}
@@ -498,9 +500,12 @@ function openChest(ui,gi){
 let L=null;
 const canSpeak='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
 let nlVoice=null;
-const findVoice=()=>{if(!canSpeak)return;const v=speechSynthesis.getVoices();nlVoice=v.find(x=>/^nl[-_]NL/i.test(x.lang))||v.find(x=>/^nl/i.test(x.lang))||null};
+// kies de meest menselijke Nederlandse stem: 'Natural'/'Online'/'Neural' (Edge, Windows), Siri/Premium (Apple), Google (Chrome)
+const voiceScore=x=>(/^nl[-_]NL/i.test(x.lang)?10:/^nl/i.test(x.lang)?5:-99)+(/natural|neural/i.test(x.name)?40:0)+(/online/i.test(x.name)?15:0)+(/premium|enhanced|verbeterd|siri/i.test(x.name)?30:0)+(/google/i.test(x.name)?20:0)+(x.localService===false?3:0)+(/espeak|compact/i.test(x.name)?-30:0);
+const nlVoices=()=>canSpeak?speechSynthesis.getVoices().filter(x=>/^nl/i.test(x.lang)).sort((a,b)=>voiceScore(b)-voiceScore(a)):[];
+const findVoice=()=>{if(!canSpeak)return;const v=nlVoices();let keuze=null;try{keuze=localStorage.getItem('slimvos-stem')}catch(e){}nlVoice=v.find(x=>x.name===keuze)||v[0]||null;if(S&&tab()==='profiel'&&$('#stem'))render()};
 if(canSpeak){findVoice();speechSynthesis.onvoiceschanged=findVoice}
-function speak(text,slow){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='nl-NL';if(nlVoice)u.voice=nlVoice;u.rate=slow?.6:.9;speechSynthesis.speak(u)}catch(e){}}
+function speak(text,slow){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='nl-NL';if(nlVoice)u.voice=nlVoice;u.rate=slow?.65:(nlVoice&&voiceScore(nlVoice)>=30?1:.92);u.pitch=1;speechSynthesis.speak(u)}catch(e){}}
 function wwQ(it){
  const full=it.zin.replace('_',it.antwoord);const roll=Math.random();
  const opts=shuffle([it.antwoord,...(it.fout||[])]);
